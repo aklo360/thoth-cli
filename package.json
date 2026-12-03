@@ -1,0 +1,22 @@
+{
+  "name": "thoth",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Thoth: open-source Hermetic calculation engine, API and CLI. Install the engine from git: github:aklo360/thoth-cli#<commit>.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    "./astrology": "./packages/engine/src/astrology.ts",
+    "./tarot": "./packages/engine/src/tarot.ts",
+    "./numerology": "./packages/engine/src/numerology.ts",
+    "./gematria": "./packages/engine/src/gematria.ts",
+    "./thoth": "./packages/engine/src/thoth.ts",
+    "./tarot-data.json": "./packages/engine/src/tarot-data.json",
+    "./tarot-glyphs": "./packages/engine/src/shared/tarot-glyphs.mjs",
+    "./swisseph.wasm": "./packages/engine/src/vendor/swisseph.wasm",
+    "./ephe/sepl_18.se1": "./packages/engine/vendor/swisseph/ephe/sepl_18.se1",
+    "./ephe/semo_18.se1": "./packages/engine/vendor/swisseph/ephe/semo_18.se1",
+    "./SKILL.md": "./packages/engine/src/SKILL.md"
+  },
+  "files": ["packages/engine/src", "packages/engine/vendor/swisseph/ephe", "packages/engine/vendor/manifest.json", "LICENSE"]
+}
