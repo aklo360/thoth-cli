@@ -28,6 +28,7 @@
     "vendor/swisseph/swephlib.c": "19a30e5310498249edb9c1915ddc8f8a5bc9b59f74f90f34f281b174ea9e04eb",
     "vendor/swisseph/swephlib.h": "29a151bb0c6adcb73fa73eff805b498c26bdffbb81e82d55e1b50f79218ea82a",
     "vendor/swisseph/swetest.c": "b83726c08879ccdc130120b21320248dbd10377c7a0684783c4d44c9bd5962a1",
+    "vendor/swisseph/ephe/seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
     "vendor/swisseph/ephe/semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
     "vendor/swisseph/ephe/sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66",
     "src/engine/vendor/swisseph.js": "d9f7bd6a725e9ef882dbbea93616f226e588f7911d3821e825436e55eb24b2aa",

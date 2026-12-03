@@ -4,6 +4,18 @@ All notable changes to thoth-cli will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- Engine (`packages/engine`): every CLI command in TypeScript on the Swiss Ephemeris WebAssembly build. New files `subject.ts` (charts, aspects, composite, score), `events.ts` (returns, lunar phases, sunrise and sunset, eclipses), `commands.ts` (one function per command) and `key.ts`.
+- API (`packages/api`): one route per CLI command: `/v1/chart`, `/v1/transit`, `/v1/transit-scan`, `/v1/solar-return`, `/v1/lunar-return`, `/v1/synastry`, `/v1/composite`, `/v1/score`, `/v1/progressions`, `/v1/solar-arc`, `/v1/horary`, `/v1/electional`, `/v1/ephemeris`, `/v1/ephemeris-range`, `/v1/ephemeris-multi`, `/v1/moon`, `/v1/tarot/card`, `/v1/tarot/deck`, `/v1/tarot/spreads`, `/v1/gematria/lookup`, `/v1/numerology/year`, `/v1/key`, `/v1/version`. `/v1/tarot` takes `count` and `/v1/gematria` takes `compare`. Documented in `packages/api/README.md`.
+- Chiron in the engine, from the Swiss Ephemeris asteroid file `seas_18.se1`.
+- Engine tests that compare each command with output of the Python core and of thoth-cli 0.2.27 (`packages/engine/tests/commands.test.mjs`, reference data in `tests/fixtures/`).
+- SYS.md: container diagram.
+
+### Changed
+
+- Engine: the new commands refuse instants before 06:00 UT on 1 January 1800, where the planet data does not reach. `sky`, `horizon`, `natal` and `transits` behave as before.
+
 ### Fixed
 
 - Engine: `zonedTimeToUtc(date, time, timeZone, longitude)` takes the birthplace's longitude. For a date before the zone had standard time it then uses the place's own local mean time; without it the zone's reference city is used, as before. Einstein in Ulm, 1879: 10:50:03 UTC with the longitude, 10:36:32 without. Callers (Ask Sophy) must pass the longitude to get the corrected time.

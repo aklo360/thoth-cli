@@ -1,0 +1,85 @@
+// thoth key: the CLI's symbol reference as data. Text and colours are those printed by packages/cli/src/bin.ts.
+const C={sun:'#FFD700',moon:'#C0C0C0',mercury:'#FF8C00',venus:'#00FF7F',mars:'#FF0000',jupiter:'#4169E1',saturn:'#4B0082',uranus:'#00FFFF',neptune:'#20B2AA',pluto:'#8B0000',chiron:'#9932CC',lilith:'#800020'};
+const planet=(symbol:string,name:string,meaning:string,rules:string[],sephira:string|null,color:string)=>({symbol,name,meaning,rules,sephira,color});
+const sign=(symbol:string,name:string,modality:string,element:string,traits:string,ruler:string,motto:string,color:string)=>({symbol,name,modality,element,traits,ruler,motto,color});
+const aspect=(symbol:string,name:string,angle:number,meaning:string,sephira:string|null)=>({symbol,name,angle,meaning,sephira});
+export const thothKey=()=>({
+  title:'THOTH KEY — Complete Reference',
+  planets:[
+    planet('☉','Sun','Identity, vitality, ego, life force',['Leo'],'Tiphareth',C.sun),
+    planet('☽','Moon','Emotions, instincts, the unconscious, mother',['Cancer'],'Yesod',C.moon),
+    planet('☿','Mercury','Mind, communication, learning, commerce',['Gemini','Virgo'],'Hod',C.mercury),
+    planet('♀','Venus','Love, beauty, values, attraction, harmony',['Taurus','Libra'],'Netzach',C.venus),
+    planet('♂','Mars','Action, desire, aggression, courage, drive',['Aries'],'Geburah',C.mars),
+    planet('♃','Jupiter','Expansion, luck, wisdom, abundance, faith',['Sagittarius'],'Chesed',C.jupiter),
+    planet('♄','Saturn','Structure, limits, time, karma, discipline',['Capricorn'],'Binah',C.saturn),
+    planet('♅','Uranus','Revolution, awakening, innovation, freedom',['Aquarius'],'Chokmah',C.uranus),
+    planet('♆','Neptune','Dreams, illusion, spirituality, dissolution',['Pisces'],null,C.neptune),
+    planet('♇','Pluto','Transformation, death/rebirth, power, shadow',['Scorpio'],null,C.pluto),
+  ],
+  points:[
+    {symbol:'⚷',name:'Chiron',meaning:'The wounded healer. Core wound & gift of healing.',color:C.chiron},
+    {symbol:'⚸',name:'Lilith',meaning:'Black Moon. Primal feminine, shadow, rejection.',color:C.lilith},
+    {symbol:'☊',name:'North Node',meaning:"Soul's direction. Growth edge. Future karma.",color:C.sun},
+    {symbol:'☋',name:'South Node',meaning:'Past life gifts. Comfort zone. Past karma.',color:C.moon},
+  ],
+  signs:[
+    sign('♈','Aries','Cardinal','Fire','Initiative, courage, impatience','Mars','I AM',C.mars),
+    sign('♉','Taurus','Fixed','Earth','Stability, sensuality, stubborn','Venus','I HAVE',C.venus),
+    sign('♊','Gemini','Mutable','Air','Curiosity, duality, scattered','Mercury','I THINK',C.mercury),
+    sign('♋','Cancer','Cardinal','Water','Nurturing, protective, moody','Moon','I FEEL',C.moon),
+    sign('♌','Leo','Fixed','Fire','Creative, proud, dramatic','Sun','I WILL',C.sun),
+    sign('♍','Virgo','Mutable','Earth','Analytical, service, critical','Mercury','I ANALYZE',C.mercury),
+    sign('♎','Libra','Cardinal','Air','Balance, partnership, indecisive','Venus','I BALANCE',C.venus),
+    sign('♏','Scorpio','Fixed','Water','Intensity, depth, secretive','Pluto','I DESIRE',C.pluto),
+    sign('♐','Sagittarius','Mutable','Fire','Adventure, truth, reckless','Jupiter','I SEE',C.jupiter),
+    sign('♑','Capricorn','Cardinal','Earth','Ambition, mastery, cold','Saturn','I USE',C.saturn),
+    sign('♒','Aquarius','Fixed','Air','Humanitarian, eccentric, detached','Uranus','I KNOW',C.uranus),
+    sign('♓','Pisces','Mutable','Water','Compassion, dreams, escapist','Neptune','I BELIEVE',C.neptune),
+  ],
+  houses:[
+    {house:1,angle:'Ascendant',meaning:'Self, identity, appearance, first impressions'},
+    {house:2,angle:null,meaning:'Money, possessions, values, self-worth'},
+    {house:3,angle:null,meaning:'Communication, siblings, short travel, learning'},
+    {house:4,angle:'IC',meaning:'Home, family, roots, private self, mother'},
+    {house:5,angle:null,meaning:'Creativity, romance, children, pleasure, play'},
+    {house:6,angle:null,meaning:'Health, work, service, daily routines, pets'},
+    {house:7,angle:'Descendant',meaning:'Partnerships, marriage, open enemies, others'},
+    {house:8,angle:null,meaning:'Death, sex, shared resources, transformation'},
+    {house:9,angle:null,meaning:'Philosophy, long travel, higher education, beliefs'},
+    {house:10,angle:'MC',meaning:'Career, reputation, public self, father'},
+    {house:11,angle:null,meaning:'Friends, groups, hopes, wishes, humanity'},
+    {house:12,angle:null,meaning:'Unconscious, isolation, secrets, karma, dreams'},
+  ],
+  aspects:[
+    aspect('☌','Conjunction',0,'Fusion, intensification, new cycle','Tiphareth (Sun) — creative union'),
+    aspect('☍','Opposition',180,'Awareness, tension, projection','Yesod (Moon) — polarity, reflection'),
+    aspect('△','Trine',120,'Harmony, ease, natural talent','Chesed (Jupiter) — grace, flow'),
+    aspect('□','Square',90,'Friction, challenge, forced growth','Geburah (Mars) — strength through struggle'),
+    aspect('⚹','Sextile',60,'Opportunity, cooperation, ease','Netzach (Venus) — gentle harmony'),
+    aspect('⍟','Quintile',72,'Creativity, talent, genius','Hod (Mercury) — mental brilliance'),
+    aspect('⚻','Quincunx',150,'Adjustment, awkwardness, recalibration',null),
+  ],
+  elements:[
+    {symbol:'🜂',name:'Fire',signs:['Aries','Leo','Sagittarius'],meaning:'Spirit, will, action, enthusiasm',temperament:'Hot & Dry — Choleric — Intuitive function'},
+    {symbol:'🜃',name:'Earth',signs:['Taurus','Virgo','Capricorn'],meaning:'Matter, stability, practicality, form',temperament:'Cold & Dry — Melancholic — Sensation function'},
+    {symbol:'🜁',name:'Air',signs:['Gemini','Libra','Aquarius'],meaning:'Mind, communication, connection, ideas',temperament:'Hot & Wet — Sanguine — Thinking function'},
+    {symbol:'🜄',name:'Water',signs:['Cancer','Scorpio','Pisces'],meaning:'Emotion, intuition, the unconscious, soul',temperament:'Cold & Wet — Phlegmatic — Feeling function'},
+  ],
+  modalities:[
+    {name:'Cardinal',signs:['Aries','Cancer','Libra','Capricorn'],meaning:'Initiating, leadership, action',note:'The spark. Begins seasons. "I start."'},
+    {name:'Fixed',signs:['Taurus','Leo','Scorpio','Aquarius'],meaning:'Stabilizing, persistence, stubborn',note:'The sustainer. Mid-season. "I maintain."'},
+    {name:'Mutable',signs:['Gemini','Virgo','Sagittarius','Pisces'],meaning:'Adapting, flexible, changeable',note:'The dissolver. End of season. "I change."'},
+  ],
+  other:[
+    {symbol:'℞',name:'Retrograde',meaning:'Planet appears to move backward. Internalized energy.'},
+    {symbol:'H',name:'House',meaning:'Area of life. e.g., 4H = home, roots, private self'},
+    {symbol:'→',name:'Flow',meaning:'Direction. e.g., 2H→4H (transit house → natal house)'},
+  ],
+  dignities:[
+    {name:'Domicile',meaning:'Planet in sign it rules. Full power.',example:'♂ in Aries'},
+    {name:'Exaltation',meaning:'Planet in sign of peak expression.',example:'☉ in Aries'},
+    {name:'Detriment',meaning:'Planet opposite its home. Challenged.',example:'♂ in Libra'},
+    {name:'Fall',meaning:'Planet opposite exaltation. Weakened.',example:'☉ in Libra'},
+  ],
+});

@@ -40,3 +40,22 @@ export function zonedTimeToUtc(date,time,timeZone,longitude){
   let utc=wall-offset(wall);utc=wall-offset(utc);
   return new Date(utc);
 }
+// The zone's offset from UTC in seconds at an instant, from the same sources as zonedTimeToUtc.
+export function zoneOffset(at,timeZone){
+  const zone=resolveTimeZone(timeZone);if(!zone)throw new RangeError('Give a timezone, such as America/New_York.');
+  const ms=+at;if(!Number.isFinite(ms))throw new RangeError('Invalid date.');
+  if(ms<SEVENTY){
+    const id=[timeZone,zone].find(name=>Object.hasOwn(history.zones,name));
+    if(id!==undefined){const t=history.tables[history.zones[id]];let offset=t[0];for(let k=1;k<t.length&&ms/1000>=t[k];k+=2)offset=t[k+1];return offset;}
+  }
+  const format=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+  const p=Object.fromEntries(format.formatToParts(new Date(ms)).map(x=>[x.type,+x.value])),whole=Math.floor(ms/1000)*1000;
+  return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-whole)/1000;
+}
+// The clock reading in a zone at an instant, with an ISO string that carries the offset (2026-06-15T07:23:26-04:00).
+export function utcToZoned(at,timeZone){
+  const offset=zoneOffset(at,timeZone),w=new Date(Math.floor(+at/1000)*1000+offset*1000),two=n=>String(n).padStart(2,'0');
+  const a=Math.abs(offset),tail=(offset<0?'-':'+')+two(Math.floor(a/3600))+':'+two(Math.floor(a/60)%60)+(a%60?':'+two(a%60):'');
+  const date=`${w.getUTCFullYear()}-${two(w.getUTCMonth()+1)}-${two(w.getUTCDate())}`,time=`${two(w.getUTCHours())}:${two(w.getUTCMinutes())}`;
+  return {year:w.getUTCFullYear(),month:w.getUTCMonth()+1,day:w.getUTCDate(),hour:w.getUTCHours(),minute:w.getUTCMinutes(),second:w.getUTCSeconds(),weekday:w.getUTCDay(),offset,date,time,iso:`${date}T${time}:${two(w.getUTCSeconds())}${tail}`};
+}

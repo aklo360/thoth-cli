@@ -29,6 +29,33 @@ export async function createAstrology(wasm:WebAssembly.Module,files:Record<strin
     if(at.getUTCFullYear()<1800||at.getUTCFullYear()>=2400)throw new RangeError('Installed ephemeris covers 1800–2399.');
     return m.ccall('swe_julday','number',Array(5).fill('number'),[at.getUTCFullYear(),at.getUTCMonth()+1,at.getUTCDate(),at.getUTCHours()+at.getUTCMinutes()/60+at.getUTCSeconds()/3600+at.getUTCMilliseconds()/3600000,1]);
   }
+  // Low-level access for subject.ts, events.ts and commands.ts. Same rules as sky(): 1800–2399 only, Swiss Ephemeris files only, no fallback.
+  // Chiron needs the optional asteroid file seas_18.se1; `asteroids` says whether it was supplied.
+  // The window opens at 06:00 UT on 1 January 1800: before that, Pluto's light left it earlier than the data begins.
+  const MIN_JD=2378496.75,MAX_JD=2597641.5,asteroids=Boolean(files['seas_18.se1']?.byteLength),scratch=m._malloc(48+256+13*8+10*8+24+24);
+  const inRange=(jd:number)=>{if(!(jd>=MIN_JD&&jd<MAX_JD))throw new RangeError('Installed ephemeris covers 1800–2399.');};
+  function calc(jd:number,body:number,flags=258){
+    inRange(jd);
+    const got=m.ccall('swe_calc_ut','number',['number','number','number','number','number'],[jd,body,flags,scratch,scratch+48]);
+    if(got<0)throw new Error(m.UTF8ToString(scratch+48));
+    if((got&7)!==2)throw new Error('Swiss Ephemeris data unavailable; fallback calculations are disabled');
+    return Array.from({length:6},(_,i)=>m.getValue(scratch+i*8,'double'));
+  }
+  // Placidus cusps, angles and ARMC (sidereal time as an angle). `status` is non-zero where Placidus fails.
+  function houses(jd:number,latitude:number,longitude:number){
+    inRange(jd);
+    const cusps=scratch+304,angles=cusps+13*8;
+    const status=m.ccall('swe_houses_ex','number',Array(7).fill('number'),[jd,0,latitude,longitude,'P'.charCodeAt(0),cusps,angles]);
+    return {status,cusps:Array.from({length:12},(_,i)=>m.getValue(cusps+(i+1)*8,'double')),ascendant:m.getValue(angles,'double'),midheaven:m.getValue(angles+8,'double'),armc:m.getValue(angles+16,'double')};
+  }
+  // A body seen from a place on Earth: right ascension, declination, distance (AU), and geometric altitude and azimuth without refraction.
+  function topocentric(jd:number,body:number,latitude:number,longitude:number,altitude=0){
+    m.ccall('swe_set_topo',null,['number','number','number'],[longitude,latitude,altitude]);
+    const [ra,dec,distance]=calc(jd,body,258|2048|32768),geopos=scratch+488,horizontal=geopos+24;
+    [longitude,latitude,altitude].forEach((v,i)=>m.setValue(geopos+i*8,v,'double'));
+    m.ccall('swe_azalt',null,Array(7).fill('number'),[jd,1,geopos,0,15,scratch,horizontal]);
+    return {ra,dec,distance,azimuth:(m.getValue(horizontal,'double')+180)%360,altitude:m.getValue(horizontal+8,'double')};
+  }
   function sky(at:Date=new Date()){
     const jd=julianDay(at);
     const planets={} as Record<typeof names[number],PlanetPosition>;
@@ -116,5 +143,5 @@ export async function createAstrology(wasm:WebAssembly.Module,files:Record<strin
     const sky_now:Record<string,any>={};for(const name of names)sky_now[name]={...place(current[name].abs_position),retrograde:current[name].retrograde};
     return {calculated_at:now.toISOString(),orb_limit:orb,sky_now,natal:chart.points,transits:found,source:'Swiss Ephemeris'};
   }
-  return {sky,horizon,natal,transits,version};
+  return {sky,horizon,natal,transits,version,calc,houses,topocentric,asteroids};
 }
