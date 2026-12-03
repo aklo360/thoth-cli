@@ -464,6 +464,13 @@ Mirrors `thoth tarot-card`. `?card=` takes a number from 0 to 77 or a name. Part
  "keywords_reversed":["fear of change","avoiding disaster","delaying inevitable"]}
 ```
 
+
+Every card comes with `study`: `image` (each drawn symbol and its meaning), `meaning` and `other` (the drawn and the opposite orientation), `keywords`, and `correspondences`, a list of `{label, value, meaning}` rows (Number, Element or Astrology, Hebrew letter, Tree of Life, Thoth deck, and for the minor arcana Suit and Kabbalistic world). Trumps also carry `hebrew` and `tree` (`path`, `from`, `to`). Add `reversed=true` to read it reversed.
+
+```bash
+curl 'https://thoth-api.aklo.workers.dev/v1/tarot/card?card=chariot'
+```
+
 ### GET /v1/tarot/deck
 
 Mirrors `thoth tarot-deck`. `?filter=` is optional: `major`, `minor`, `wands`, `cups`, `swords` or `pentacles`. Any other value returns all 78 cards, as in the CLI.

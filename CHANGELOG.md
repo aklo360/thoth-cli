@@ -4,6 +4,10 @@ All notable changes to Thoth are documented in this file, newest first.
 
 ## Unreleased
 
+### Added
+
+- Tarot card study (`packages/engine/src/tarot-study.ts`, data in `tarot-study.json`): for each of the 78 cards, the Rider-Waite-Smith image described symbol by symbol with its meaning (written from the deck art, 462 notes), the upright and reversed meanings, and computed correspondences from fixed Golden Dawn tables: number and its reduction, element, astrology (the decan for small cards 2 to 10), Hebrew letter with its meaning, class and value, path on the Tree of Life and the two sephiroth it joins (trumps) or sephira (small and court cards), Kabbalistic world, and Crowley's Thoth title. `GET /v1/tarot/card` now includes `study` (add `reversed=true` for the reversed reading); `POST /v1/tarot` adds it to every card with `study: true`.
+
 Engine and API (not part of the `thoth-cli` npm package).
 
 ### Added

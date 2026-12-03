@@ -12,6 +12,7 @@ import {calculateNumerology,calculatePersonalCycle} from '../../engine/src/numer
 import {calculateGematria,compareGematria,lookupGematria} from '../../engine/src/gematria.ts';
 import {thothCorrespondence} from '../../engine/src/thoth.ts';
 import {thothKey} from '../../engine/src/key.ts';
+import {tarotStudy} from '../../engine/src/tarot-study.ts';
 
 type Env={LIMITER?:{limit(o:{key:string}):Promise<{success:boolean}>}};
 let engine:ReturnType<typeof createAstrology>|undefined;
@@ -34,7 +35,8 @@ export const routes:Record<string,(b:any)=>Promise<unknown>|unknown>={
   'POST /v1/horizon':async b=>(await astro()).horizon(when(b.at),place(b)),
   'POST /v1/natal':async b=>(await astro()).natal(when(text(b.utc,40)),place(b)),
   'POST /v1/transits':async b=>(await astro()).transits(when(text(b.utc,40)),place(b),when(b.at)),
-  'POST /v1/tarot':b=>drawTarot({spread:b.spread||'single',question:b.question?text(b.question,500):null,reversals:b.reversals!==false,count:b.count==null?undefined:whole(b.count,'count',1,78)}),
+  // `study: true` adds each drawn card's full study.
+  'POST /v1/tarot':b=>{const draw=drawTarot({spread:b.spread||'single',question:b.question?text(b.question,500):null,reversals:b.reversals!==false,count:b.count==null?undefined:whole(b.count,'count',1,78)});return b.study===true?{...draw,cards:draw.cards.map((c:any)=>({...c,study:tarotStudy(c.number,!!c.reversed)}))}:draw;},
   'POST /v1/numerology':b=>calculateNumerology({name:b.name?text(b.name):undefined,date:b.date?text(b.date,10):undefined}),
   'POST /v1/gematria':b=>b.compare?compareGematria(text(b.text),text(b.compare),b.system):calculateGematria(text(b.text),b.system),
   'GET /v1/thoth':b=>thothCorrespondence(text(b.card,80)),
@@ -55,7 +57,8 @@ export const routes:Record<string,(b:any)=>Promise<unknown>|unknown>={
   'POST /v1/ephemeris-range':async b=>(await cmd()).ephemerisRange(b),
   'POST /v1/ephemeris-multi':async b=>(await cmd()).ephemerisMulti(b),
   'POST /v1/moon':async b=>(await cmd()).moon(b),
-  'GET /v1/tarot/card':b=>tarotCard(text(b.card,80)),
+  // The card with its full study: the image symbol by symbol, its meanings, and its correspondences. `reversed=true` reads it reversed.
+  'GET /v1/tarot/card':b=>{const card=tarotCard(text(b.card,80));return {...card,study:tarotStudy(card.number,b.reversed===true||b.reversed==='true'||b.reversed==='1')};},
   'GET /v1/tarot/deck':b=>tarotDeckList(b.filter),
   'GET /v1/tarot/spreads':()=>tarotSpreads(),
   'GET /v1/gematria/lookup':b=>lookupGematria(whole(b.number,'number',0,1000000),b.system?text(b.system,20):undefined,b.limit==null?undefined:whole(b.limit,'limit',1,100)),

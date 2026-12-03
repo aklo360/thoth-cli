@@ -22,7 +22,13 @@
     "./ephe/sepl_18.se1": "./packages/engine/vendor/swisseph/ephe/sepl_18.se1",
     "./ephe/semo_18.se1": "./packages/engine/vendor/swisseph/ephe/semo_18.se1",
     "./ephe/seas_18.se1": "./packages/engine/vendor/swisseph/ephe/seas_18.se1",
-    "./SKILL.md": "./packages/engine/src/SKILL.md"
+    "./SKILL.md": "./packages/engine/src/SKILL.md",
+    "./tarot-study": "./packages/engine/src/tarot-study.ts"
   },
-  "files": ["packages/engine/src", "packages/engine/vendor/swisseph/ephe", "packages/engine/vendor/manifest.json", "LICENSE"]
+  "files": [
+    "packages/engine/src",
+    "packages/engine/vendor/swisseph/ephe",
+    "packages/engine/vendor/manifest.json",
+    "LICENSE"
+  ]
 }

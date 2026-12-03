@@ -1,6 +1,6 @@
 # Thoth: how it is built
 
-Thoth is an open-source Hermetic calculation toolkit: astrology, tarot, gematria and numerology. It answers with calculated data and never interprets. This file is the map: what the parts are, how they talk, every state the system can be in, and how to check each feature. Update it in the same commit as the change it describes, and add a line to `CHANGELOG.md`.
+Thoth is an open-source Hermetic calculation toolkit: astrology, tarot, gematria and numerology. It answers with calculated data and never interprets a person's situation. The one exception is reference text: the tarot card study (`tarot-study.ts`) carries each card's traditional meanings and the symbolism of its image, the same for everyone. This file is the map: what the parts are, how they talk, every state the system can be in, and how to check each feature. Update it in the same commit as the change it describes, and add a line to `CHANGELOG.md`.
 
 - Repository: `github.com/aklo360/thoth-cli`.
 - npm package: `thoth-cli`, command `thoth`. The name `thoth` on npm belongs to someone else.
@@ -104,7 +104,7 @@ Two calculators exist side by side. The CLI uses the Python core. The engine is 
     |   |-- thoth_core/tarot.py     the deck and the draw
     |   `-- tests/
     |-- engine/                `thoth-engine`
-    |   |-- src/astrology.ts, tarot.ts, numerology.ts, gematria.ts, thoth.ts
+    |   |-- src/astrology.ts, tarot.ts, tarot-study.ts, numerology.ts, gematria.ts, thoth.ts
     |   |-- src/subject.ts     charts, aspects, composites, scores
     |   |-- src/events.ts      returns, lunar phases, eclipses, sunrise
     |   |-- src/commands.ts    one function per CLI command

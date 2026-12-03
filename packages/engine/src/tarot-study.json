@@ -1,0 +1,2474 @@
+[
+ {
+  "number": 0,
+  "name": "The Fool",
+  "image": [
+   {
+    "symbol": "A young traveler stepping toward a cliff edge",
+    "meaning": "He walks lightly, one foot about to leave the rock. In Waite's reading he is the spirit at the start of experience, trusting and unguarded, so the card asks how much faith you bring to a new beginning."
+   },
+   {
+    "symbol": "Face and eyes turned up to the sky",
+    "meaning": "His gaze is on the heavens instead of the drop below. This shows idealism and openness, and also how easily you can miss what is right at your feet."
+   },
+   {
+    "symbol": "A single rose held up in one hand",
+    "meaning": "In the Rider-Waite-Smith deck the Fool's rose is white, a sign of innocence and desire free of grasping. You carry something clean and hopeful into whatever comes next."
+   },
+   {
+    "symbol": "A small bundle tied to a staff over his shoulder",
+    "meaning": "He travels light, carrying only a little pack of memory and experience. You often need less than you think to begin."
+   },
+   {
+    "symbol": "A small dog leaping at his heels",
+    "meaning": "The dog is loyal instinct, playing beside him or warning him of the edge. Your gut can keep you company and keep you safe at the same time."
+   },
+   {
+    "symbol": "A bright sun in the upper corner",
+    "meaning": "The sun shines behind him and blesses the start. Light and good timing often favor a fresh step taken in an honest spirit."
+   },
+   {
+    "symbol": "Jagged mountains in the distance",
+    "meaning": "The peaks stand for the heights and trials still ahead. The open road leads somewhere real, and it can ask things of you."
+   }
+  ],
+  "upright": "The Fool stands for a fresh start, open faith and the courage to step into the unknown with a light heart. In your life it may show up as a new job, a move, a first date or a sudden wish to try something with no guarantee. Inside, it often feels like curiosity speaking louder than fear. Take one small, real step this week toward the thing you keep daydreaming about.",
+  "reversed": "Reversed, the leap goes wrong in one of two ways: you hold back out of fear, or you rush ahead without looking. Either way the free spirit of the card turns stuck or careless. Before you move, check the ground once, then decide plainly whether to wait or go."
+ },
+ {
+  "number": 1,
+  "name": "The Magician",
+  "image": [
+   {
+    "symbol": "A wand raised high in one hand",
+    "meaning": "He lifts the wand toward the sky to draw force down from above. Your will works best when it is aimed and clear."
+   },
+   {
+    "symbol": "One finger pointing down to the ground",
+    "meaning": "This gesture completes the channel between heaven and earth, as above so below. Ideas count when you bring them down into practical life."
+   },
+   {
+    "symbol": "An infinity sign floating above his head",
+    "meaning": "The sideways eight marks endless life and a mind in touch with something larger. Your focus draws on more than your own effort."
+   },
+   {
+    "symbol": "A cup and a pentacle on the table before him",
+    "meaning": "These are two of the four suit emblems the Magician keeps at hand, and he holds a wand himself. You have the tools you need laid out in front of you."
+   },
+   {
+    "symbol": "Roses and lilies growing in the foreground",
+    "meaning": "Roses stand for desire and lilies for pure thought. Your aims grow best when passion and clean intent grow side by side."
+   },
+   {
+    "symbol": "Vines and blossoms hanging from above",
+    "meaning": "The flowers overhead echo the garden below. Effort tended with care can bloom."
+   }
+  ],
+  "upright": "The Magician stands for skill, focus and the will to turn an idea into something real. At work it may show up as the moment you have the talent, the tools and the timing to start; in love, as clear and honest words; inside, as a quiet sense that you can act. You are at your best when you aim your attention at one thing. Pick one goal today and take the first concrete action that commits you to it.",
+  "reversed": "Reversed, the same skill can turn scattered, stuck or manipulative. You may doubt your ability, spread your talent over too many plans, or meet someone whose charm hides a trick. Narrow your focus to one honest aim and check that your methods match your words."
+ },
+ {
+  "number": 2,
+  "name": "The High Priestess",
+  "image": [
+   {
+    "symbol": "A seated woman wearing a horned crown with a full disc",
+    "meaning": "Her crown shows a waxing and a waning moon around a full one. She keeps the cycles of the hidden life and the knowing that comes through stillness."
+   },
+   {
+    "symbol": "A scroll marked TORA, half hidden in her lap",
+    "meaning": "The scroll holds the secret law, and her robe covers part of it. Some knowledge opens to you only when you are ready."
+   },
+   {
+    "symbol": "An equal-armed cross on her breast",
+    "meaning": "The cross marks balance between opposite forces. She sits at the point where action and receptivity meet."
+   },
+   {
+    "symbol": "A crescent moon at her feet",
+    "meaning": "The moon at her feet links her to tides, dreams and the changing inner life. Your feelings and intuition carry real information."
+   },
+   {
+    "symbol": "Two pillars, one dark marked B and one light marked J",
+    "meaning": "These are Boaz and Jachin from Solomon's temple, standing for severity and mercy, night and day. She sits between them and holds the tension of opposites without taking a side."
+   },
+   {
+    "symbol": "A veil hung with pomegranates behind her",
+    "meaning": "The veil hides the inner sanctuary, and the pomegranates stand for fertility and the mysteries. Something lies just behind what you can see, and you are close to it."
+   }
+  ],
+  "upright": "The High Priestess stands for intuition, inner knowing and the wisdom that comes from waiting and listening. She may show up as a hunch you cannot explain, a secret not yet ready to be told, or a need for quiet before a choice. In love and work she often counsels patience and discretion over action. Give yourself ten quiet minutes today and write down what you already sense to be true.",
+  "reversed": "Reversed, the inner voice gets drowned out or ignored, and you may lean on other people's opinions or chase surface facts. Hidden matters can also surface, or secrets can be kept too long. Step back from the noise and notice what your body and your dreams keep telling you."
+ },
+ {
+  "number": 3,
+  "name": "The Empress",
+  "image": [
+   {
+    "symbol": "A woman at ease on cushions, wearing a crown of stars",
+    "meaning": "Her starry crown shows her rule over the natural world and its cycles. She is abundance at rest, sure of her place."
+   },
+   {
+    "symbol": "A scepter topped with an orb",
+    "meaning": "The scepter marks her authority over life in the world. Her rule is gentle and creative, and it can bring real results."
+   },
+   {
+    "symbol": "A heart-shaped shield bearing the sign of Venus",
+    "meaning": "The shield carries the symbol of love, beauty and the feminine. Love is the ground she stands on and the thing she protects."
+   },
+   {
+    "symbol": "A flowing robe patterned with round fruit",
+    "meaning": "The pattern recalls pomegranates, a sign of fertility. Whatever you nurture now can grow."
+   },
+   {
+    "symbol": "A field of ripe wheat at her feet",
+    "meaning": "Grain stands for harvest and nourishment. Care given over time often brings a real yield."
+   },
+   {
+    "symbol": "A grove of tall trees behind her",
+    "meaning": "The forest shows nature thriving on its own. You are supported by growth that does not need to be forced."
+   }
+  ],
+  "upright": "The Empress stands for abundance, nurture, beauty and creative growth. She may show up as a project that is finally bearing fruit, a warm and generous love, a home that feels good, or care for your body and senses. Inside, she often feels like ease and permission to enjoy what you have. Do one thing today that feeds you or something you are growing, and let it be pleasant.",
+  "reversed": "Reversed, the flow of care gets blocked or overdone. You may neglect yourself, feel creatively dry, or smother others with attention they did not ask for. Return to the basics of rest, good food and time outdoors, and let one thing grow at its own pace."
+ },
+ {
+  "number": 4,
+  "name": "The Emperor",
+  "image": [
+   {
+    "symbol": "A bearded ruler seated squarely on a stone throne",
+    "meaning": "His long white beard shows age and earned experience. He is order made solid, the authority that sets limits so things can last."
+   },
+   {
+    "symbol": "Rams' heads carved on the throne",
+    "meaning": "The rams stand for drive, leadership and the will to push forward. His rule has force behind it."
+   },
+   {
+    "symbol": "A scepter shaped like an ankh",
+    "meaning": "The looped cross is an ancient Egyptian sign of life. His rule exists to protect and sustain life."
+   },
+   {
+    "symbol": "An orb held in his other hand",
+    "meaning": "The orb is the world he governs. You hold responsibility for the domain that is yours."
+   },
+   {
+    "symbol": "Armored legs beneath the robe",
+    "meaning": "The armor shows readiness to defend what he has built. Structure needs someone willing to guard it."
+   },
+   {
+    "symbol": "Bare mountains rising behind him",
+    "meaning": "The stark peaks show firmness and the hard ground of the real world. Stability is won through discipline."
+   }
+  ],
+  "upright": "The Emperor stands for structure, authority, protection and steady leadership. At work he may show up as a chance to lead, a need for a clear plan, or a boss or mentor who sets the rules; in love, as commitment and reliability; inside, as self-discipline. He reminds you that firm boundaries can make room for good things. Write down three rules or routines that would make your week run better, and keep them.",
+  "reversed": "Reversed, structure tips into control, or it falls away. You may meet rigid authority, act too harshly yourself, or lose discipline and direction. Ask where you need firmer limits and where you are gripping too tight, then adjust one thing."
+ },
+ {
+  "number": 5,
+  "name": "The Hierophant",
+  "image": [
+   {
+    "symbol": "A priestly figure in a triple crown",
+    "meaning": "The three-tiered crown marks rule over body, mind and spirit. He is the keeper of tradition and teaching."
+   },
+   {
+    "symbol": "One hand raised in blessing",
+    "meaning": "His raised hand gives the sign of benediction. He passes on grace and teaching through an established form."
+   },
+   {
+    "symbol": "A staff topped with a triple cross",
+    "meaning": "The triple cross repeats the theme of three planes and shows his office. Knowledge here comes through lineage and rite."
+   },
+   {
+    "symbol": "Two stone pillars on either side",
+    "meaning": "Like the High Priestess, he sits between two pillars, but his belong to an open place of worship. He teaches the outer form of what she keeps in secret."
+   },
+   {
+    "symbol": "Two tonsured followers at his feet",
+    "meaning": "The shaved heads mark initiates or monks receiving his teaching. Wisdom is handed on from teacher to student."
+   },
+   {
+    "symbol": "A stole and slippers marked with crosses",
+    "meaning": "The crosses on his vestments show his sacred role. In his world the form itself carries meaning."
+   }
+  ],
+  "upright": "The Hierophant stands for tradition, shared belief, teaching and the wisdom held by institutions. He may show up as school, a mentor, a faith community, a formal commitment such as marriage, or the rules of a company or field. Inside, he often asks what you truly believe and where you belong. Seek out one teacher, text or practice with a long history and learn from it this week.",
+  "reversed": "Reversed, the card questions convention. You may feel boxed in by rules that no longer fit, rebel against a group, or follow a custom without thinking. Name one belief you inherited and decide honestly whether you still hold it."
+ },
+ {
+  "number": 6,
+  "name": "The Lovers",
+  "image": [
+   {
+    "symbol": "An angel with outspread wings above the couple",
+    "meaning": "Waite names this angel Raphael, a figure of healing. The blessing from above shows that true union has a higher side."
+   },
+   {
+    "symbol": "A blazing sun behind the angel",
+    "meaning": "The sun gives warmth and clear sight. A real bond can stand being seen in full light."
+   },
+   {
+    "symbol": "A man and a woman standing unclothed",
+    "meaning": "Their nakedness shows innocence and openness with nothing hidden. Honest love asks to see you as you are."
+   },
+   {
+    "symbol": "The man turned toward the woman, the woman looking up",
+    "meaning": "In Waite's reading the man looks to the woman and she looks to the heavens. Connection can lead you toward something higher than either person alone."
+   },
+   {
+    "symbol": "A tree with flame-like leaves behind the man",
+    "meaning": "The flames stand for passion and desire. Love has real heat in it."
+   },
+   {
+    "symbol": "A tall mountain rising between them",
+    "meaning": "The peak stands for the challenge and the aim of union. A worthy bond can ask effort of both people."
+   }
+  ],
+  "upright": "The Lovers stand for love, union, harmony and the choices that shape who you are. In love they may show up as deep attraction or a bond growing more honest; at work, as a strong partnership; inside, as a choice that follows your values. The card often asks you to choose with your whole heart. Before your next big decision, write down which option matches what you value most.",
+  "reversed": "Reversed, harmony slips. You may feel torn between options, out of step with a partner or at odds with your own values. Have one honest conversation, with someone else or with yourself, about what you really want."
+ },
+ {
+  "number": 7,
+  "name": "The Chariot",
+  "image": [
+   {
+    "symbol": "A crowned charioteer in armor holding a wand",
+    "meaning": "He stands upright in his car, steady and alert, with a wand of command in his hand. He is the self that has mastered its own forces and moves forward."
+   },
+   {
+    "symbol": "No reins in his hands",
+    "meaning": "He guides the chariot by will alone. Your strongest control comes from within."
+   },
+   {
+    "symbol": "A canopy of stars overhead",
+    "meaning": "The stars above him tie his success to a larger order. He moves under the protection of heaven."
+   },
+   {
+    "symbol": "Crescent moons on his shoulders and a square on his chest",
+    "meaning": "The moons show the changing feelings he carries, and the square shows a steady, ordered will. He holds both together."
+   },
+   {
+    "symbol": "A winged disc and a shield on the front of the chariot",
+    "meaning": "The winged disc is a sign of spirit lifted up, and the shield shows protection. Inspiration and defense ride with him."
+   },
+   {
+    "symbol": "Two sphinxes, one black and one white",
+    "meaning": "They stand for opposing forces such as joy and sorrow, or instinct and reason. They could pull apart, and he keeps them moving as one."
+   },
+   {
+    "symbol": "A walled city behind him",
+    "meaning": "He has left the safety of the town. Progress often means moving past what is familiar."
+   }
+  ],
+  "upright": "The Chariot stands for willpower, self-control, focus and hard-won progress. It may show up as a push toward a goal at work, a move, a competition, or a relationship that needs both people pulling the same way. Inside, it often feels like discipline holding mixed feelings in line. Name your one destination for this month and cut one thing that pulls you off course.",
+  "reversed": "Reversed, the opposing forces take over. You may feel stalled or scattered, or be tempted to force things through anger. Stop, regain your footing and choose one direction before you push again."
+ },
+ {
+  "number": 8,
+  "name": "Strength",
+  "image": [
+   {
+    "symbol": "A woman gently closing a lion's mouth",
+    "meaning": "She holds the lion with her bare hands and no struggle. Her strength is patience and calm courage that tames raw instinct."
+   },
+   {
+    "symbol": "An infinity sign above her head",
+    "meaning": "The same sign floats over the Magician. Her quiet force is spiritual and lasting."
+   },
+   {
+    "symbol": "A wreath of flowers in her hair",
+    "meaning": "The blossoms show gentleness and the beauty of nature. Softness and strength sit together in her."
+   },
+   {
+    "symbol": "A garland of flowers linking her and the lion",
+    "meaning": "Waite pictures the lion led by a chain of flowers. The bond that holds the lion is made of love."
+   },
+   {
+    "symbol": "A long white robe",
+    "meaning": "The plain robe stands for purity of heart. Her aim is clean, so the lion trusts her."
+   },
+   {
+    "symbol": "A lone mountain in the distance",
+    "meaning": "The peak shows aims still ahead and the endurance to reach them. Patience can carry you further than force."
+   }
+  ],
+  "upright": "Strength stands for inner courage, patience, compassion and gentle control. It may show up as staying calm in a heated moment, caring for someone through a hard time, or taming a habit or a temper with kindness. In work and love it often favors steady presence over pressure. When a strong feeling rises this week, pause for three breaths and then respond gently.",
+  "reversed": "Reversed, the lion gets the upper hand, or you doubt your own nerve. You may feel insecure, short-tempered or ruled by a craving. Treat yourself with the patience the woman shows the lion, and start with one small act of self-control."
+ },
+ {
+  "number": 9,
+  "name": "The Hermit",
+  "image": [
+   {
+    "symbol": "A hooded old man standing alone",
+    "meaning": "The bearded figure in a heavy cloak is the seeker who has stepped away from the crowd. His solitude is chosen and has a purpose."
+   },
+   {
+    "symbol": "A lantern held up before him",
+    "meaning": "The lantern carries the light of hard-won wisdom. He lights the way one step at a time, for himself and for anyone who follows."
+   },
+   {
+    "symbol": "A long staff in his other hand",
+    "meaning": "The staff is his support and his patience. Wisdom moves slowly and leans on steady practice."
+   },
+   {
+    "symbol": "Head bowed and eyes lowered",
+    "meaning": "He looks down and inward. The answers he seeks come through reflection."
+   },
+   {
+    "symbol": "Snowy peaks beneath his feet",
+    "meaning": "He stands on a cold summit he has climbed. He has reached a height of understanding and offers it back as light."
+   },
+   {
+    "symbol": "A dark, empty sky around him",
+    "meaning": "The bare darkness shows the quiet and isolation of deep inquiry. A small light matters most where things are dark."
+   }
+  ],
+  "upright": "The Hermit stands for solitude, reflection, inner guidance and the search for truth. It may show up as a need for time alone, a break from social noise, serious study, or a mentor who speaks little but wisely. In love and work it often asks you to step back and look for meaning before acting. Set aside an hour this week with no phone and no company, and think through one question that matters to you.",
+  "reversed": "Reversed, solitude can turn into isolation, or you may avoid the quiet you need. You might feel lonely and cut off, or too busy to hear yourself think. Reach out to one trusted person or carve out a short stretch of quiet, whichever you have been missing."
+ },
+ {
+  "number": 10,
+  "name": "Wheel of Fortune",
+  "image": [
+   {
+    "symbol": "A great wheel marked with the letters T, A, R, O",
+    "meaning": "Read around the rim, the letters spell TARO or ROTA, the Latin word for wheel. Life turns, and this card is the turning itself."
+   },
+   {
+    "symbol": "Hebrew letters set between the Latin ones",
+    "meaning": "These are the four letters of the divine name. The turning wheel has a sacred center that stays still."
+   },
+   {
+    "symbol": "Alchemical signs on the inner spokes",
+    "meaning": "These marks for the basic stuff of matter show that all things are made, dissolved and remade. Change is how life works."
+   },
+   {
+    "symbol": "A sphinx with a sword seated on top",
+    "meaning": "The sphinx stands for wisdom and balance resting above the motion. You can find a still point even while things turn."
+   },
+   {
+    "symbol": "A snake sliding down the left side",
+    "meaning": "The serpent sinks with the turn of the wheel. Some things in your life fall away as the cycle moves."
+   },
+   {
+    "symbol": "A jackal-headed figure rising on the right",
+    "meaning": "This is Anubis, the Egyptian guide, carried upward as the wheel turns. What goes down can also come back up."
+   },
+   {
+    "symbol": "Four winged creatures reading books in the corners",
+    "meaning": "An angel, an eagle, a bull and a lion come from the visions of Ezekiel and John. They study calmly, a sign that steady learning holds through every change."
+   }
+  ],
+  "upright": "Wheel of Fortune stands for cycles, turning points, luck and the larger forces that move events. It may show up as a sudden opening at work, a chance meeting, a move, or the end of one chapter and the start of another. Inside, it often asks you to stay steady while things shift. Notice what is changing around you right now and take one step to meet it.",
+  "reversed": "Reversed, the turn may feel like a setback, a delay or a run of bad luck, or you may resist a change that is already here. Cycles still move, and low points pass. Focus on what you can control today and let go of one thing you cannot."
+ },
+ {
+  "number": 11,
+  "name": "Justice",
+  "image": [
+   {
+    "symbol": "A crowned figure seated and facing straight ahead",
+    "meaning": "Justice looks right at you, with no tilt or bias. She stands for a clear mind that sees things as they are and weighs them fairly."
+   },
+   {
+    "symbol": "A square jewel on the crown and a square clasp at the throat",
+    "meaning": "The square is the shape of order, law and solid ground. It says her judgment rests on fixed principles."
+   },
+   {
+    "symbol": "An upright double-edged sword in the right hand",
+    "meaning": "The raised sword is clear reasoning and the power to decide. Its two edges cut both ways, so every choice has a cost as well as a gain."
+   },
+   {
+    "symbol": "A pair of scales held level in the left hand",
+    "meaning": "The scales weigh cause against effect and claim against claim. They show that a fair outcome comes from honest measuring."
+   },
+   {
+    "symbol": "One foot showing beneath the robe",
+    "meaning": "The small foot stepping forward suggests that judgment leads to action. Once the facts are weighed, you move."
+   },
+   {
+    "symbol": "Two stone pillars with a veil hung between them",
+    "meaning": "The pillars frame the seat of law, like the gates of a temple. The veil behind hints that a deeper truth sits beyond human courts."
+   }
+  ],
+  "upright": "Justice upright speaks of fairness, truth and cause and effect. The choices you have made can now come back to meet you, and a clear, honest view of the facts is called for. At work this often shows as contracts, decisions or a fair hearing; in love, as a relationship where both sides are weighed equally; inside, as owning your part in what has happened. Write down the facts of the matter on one page and decide from that list.",
+  "reversed": "Reversed, the scales tip. You may face unfairness, a slanted judgment, or your own wish to avoid responsibility for a choice. Name one place where you have not been fully honest with yourself and set it right in a small, concrete way."
+ },
+ {
+  "number": 12,
+  "name": "The Hanged Man",
+  "image": [
+   {
+    "symbol": "A man hanging upside down by one foot",
+    "meaning": "He hangs by choice, at rest, and turns the ordinary view of the world on its head. The card asks you to see your situation from the reverse side."
+   },
+   {
+    "symbol": "A calm face with a bright halo around the head",
+    "meaning": "His face shows no pain, and light rings his head. Surrender here brings insight, a sudden clarity that comes only when you stop struggling."
+   },
+   {
+    "symbol": "The free leg bent behind the other, forming a cross",
+    "meaning": "The crossed legs make the shape of a number four or a cross. They mark a stable, deliberate pause inside an awkward position."
+   },
+   {
+    "symbol": "Arms folded back out of sight",
+    "meaning": "His hands are behind him, so he cannot grasp or act. This is a time to wait and let understanding arrive in its own time."
+   },
+   {
+    "symbol": "A T-shaped cross of living wood with leaves",
+    "meaning": "The beam is still growing leaves, so the sacrifice is alive and fruitful. What looks like being stuck can be a season of quiet growth."
+   }
+  ],
+  "upright": "The Hanged Man upright speaks of pause, surrender and a new way of seeing. Progress may stall, and that delay can be useful if you let it change your view. At work you may wait on others or let a plan sit; in love, you may give up the need to control how things go; inside, a letting-go often brings a sudden insight. Choose one problem and spend a day looking at it from the other person's side before acting.",
+  "reversed": "Reversed, the pause turns into stalling or a sacrifice with no point. You may resist a needed wait, or you may be stuck in waiting long after it stopped helping. Ask yourself what you are holding off, then set a clear date to decide."
+ },
+ {
+  "number": 13,
+  "name": "Death",
+  "image": [
+   {
+    "symbol": "A skeleton in dark armor on horseback",
+    "meaning": "The skeleton is what remains when everything passing is stripped away. The armor shows that change cannot be stopped or turned aside."
+   },
+   {
+    "symbol": "A pale horse moving steadily forward",
+    "meaning": "The pale horse carries change at its own pace, without haste or pause. Its pale coat hints at purity: what ends clears the ground for something clean."
+   },
+   {
+    "symbol": "A dark banner bearing a pale five-petaled rose",
+    "meaning": "The rose is a sign of life and beauty carried inside the ending itself. Every close holds the seed of what comes next."
+   },
+   {
+    "symbol": "A plume on the rider's helmet",
+    "meaning": "The feather is a mark of rank and of victory. Change rides through as the one force that every life meets."
+   },
+   {
+    "symbol": "A robed figure standing with hands joined, and a figure fallen on the ground",
+    "meaning": "No rank or status holds back the rider: the proud fall and the devout meet him too. Each person can only choose how to greet what is ending."
+   },
+   {
+    "symbol": "A sun rising between two towers on the horizon",
+    "meaning": "Behind the scene, light comes up again. The ending opens a gate toward renewal and a new dawn."
+   }
+  ],
+  "upright": "Death upright speaks of endings, closure and clearing the way for something new. It points to a chapter that is done, a habit, role or phase that has run its course. At work this may be a role or project coming to a close; in love, a shift in how a bond works or the honest end of one; inside, letting an old version of yourself go. Name one thing you are keeping only out of habit and take one step to release it this week.",
+  "reversed": "Reversed, the change is resisted or stuck. You may hold on to what is already over, and that holding can feel like stagnation. Write down what you fear losing if you let this go, then ask whether that fear still matches the facts."
+ },
+ {
+  "number": 14,
+  "name": "Temperance",
+  "image": [
+   {
+    "symbol": "A winged angel in a long robe",
+    "meaning": "The angel is a guide who blends opposites into one whole. The calm stance shows patience and a steady inner balance."
+   },
+   {
+    "symbol": "Water poured between two cups",
+    "meaning": "The flow passes from one cup to the other without a drop lost. It stands for mixing, moderation and finding the right measure over time."
+   },
+   {
+    "symbol": "A triangle inside a square on the chest",
+    "meaning": "The triangle within the square is spirit held inside the body and daily life. It says the higher self can live within ordinary limits."
+   },
+   {
+    "symbol": "A bright halo and a circle on the brow",
+    "meaning": "The light around the head and the mark on the forehead show a clear, awake mind. Balance here grows from awareness."
+   },
+   {
+    "symbol": "One foot in the water and one on the land",
+    "meaning": "The angel stands in two worlds at once, feeling and fact, inner and outer. Temperance keeps a foot in each and lets them meet."
+   },
+   {
+    "symbol": "Irises growing at the water's edge",
+    "meaning": "These flowers are linked with the rainbow and with a messenger between heaven and earth. They suggest gentle, blooming harmony."
+   },
+   {
+    "symbol": "A radiant light rising over mountains at the end of a path",
+    "meaning": "The light in the distance is the goal of steady practice. Patient blending leads you step by step toward it."
+   }
+  ],
+  "upright": "Temperance upright speaks of balance, patience and the right mix. You are asked to find the middle way and let things combine at their own speed. At work this often shows as cooperation and a steady pace; in love, as give and take that brings two people closer; inside, as calm after a time of extremes. Pick one area where you swing between too much and too little and set a moderate, repeatable amount for the next week.",
+  "reversed": "Reversed, the balance tips into excess, haste or conflict. You may rush, overdo something, or feel pulled between parts of your life that refuse to mix. Slow down one daily habit on purpose and notice where the strain eases."
+ },
+ {
+  "number": 15,
+  "name": "The Devil",
+  "image": [
+   {
+    "symbol": "A horned, bat-winged figure seated above the scene",
+    "meaning": "The Devil is the shadow of the material world: appetite, fear and the pull of what is lower. He looms large because unexamined urges can feel bigger than they are."
+   },
+   {
+    "symbol": "An upside-down pentagram on the brow",
+    "meaning": "The inverted star shows matter ruling over spirit. It marks a life where things or impulses lead and the higher self follows."
+   },
+   {
+    "symbol": "A right hand raised with the palm open",
+    "meaning": "The raised hand mirrors a blessing turned the wrong way. It hints at false promises and the comfort that keeps you stuck."
+   },
+   {
+    "symbol": "Two naked figures chained to the dark pedestal",
+    "meaning": "The pair recall the lovers, now bound by desire. They stand for bonds that have turned into dependence."
+   },
+   {
+    "symbol": "Chains hanging loose around their necks",
+    "meaning": "The loops are wide enough to lift off. The bondage is real but partly chosen, and freedom is closer than it seems."
+   },
+   {
+    "symbol": "Small horns and tails on the chained pair",
+    "meaning": "They have started to take on the Devil's shape. This shows how a habit you feed can slowly change who you are."
+   }
+  ],
+  "upright": "The Devil upright speaks of attachment, temptation and patterns that hold you. It points to something you feel bound to, a habit, a craving, a fear or a relationship built on need. At work this may look like a job kept only for comfort or status; in love, a tie driven by control or compulsion; inside, a shadow you have not yet named. Write down one chain you feel, then notice that you can take one small step to loosen it.",
+  "reversed": "Reversed, the chains start to slip. You may see a pattern clearly at last and feel ready to break it, or you may notice that a hidden habit is growing. Tell one trusted person about the pattern you want to change, so it has less power in the dark."
+ },
+ {
+  "number": 16,
+  "name": "The Tower",
+  "image": [
+   {
+    "symbol": "A tall tower on a rocky peak",
+    "meaning": "The tower is a structure built on false or rigid ideas. It stands high and alone, which is why it is struck."
+   },
+   {
+    "symbol": "A bolt of lightning striking the top",
+    "meaning": "The lightning is sudden truth or insight from above. It breaks through what was closed off and cannot be ignored."
+   },
+   {
+    "symbol": "A crown knocked from the tower's top",
+    "meaning": "The crown is pride and the belief that you were in full control. Its fall shows that old certainties are being overturned."
+   },
+   {
+    "symbol": "Flames bursting from the windows",
+    "meaning": "Fire pours out of the openings as the old order breaks apart. What was sealed inside is released all at once."
+   },
+   {
+    "symbol": "Two figures falling headfirst",
+    "meaning": "The falling figures are thrown out of a familiar setting. They show the shock of change that you did not plan for."
+   },
+   {
+    "symbol": "Drops of flame falling through a dark sky",
+    "meaning": "The small flames drift down like grace in the middle of upheaval. Even in collapse, light is reaching the ground."
+   }
+  ],
+  "upright": "The Tower upright speaks of sudden change, revelation and the fall of what was built on shaky ground. Something you relied on may shake or break, often all at once. At work this may show as a plan that collapses or a truth that comes out; in love, as a shock that clears away illusions; inside, as a belief that no longer holds. When things shake, focus on what is true and solid right now and rebuild from that.",
+  "reversed": "Reversed, the upheaval is delayed, softened or happening inside. You may sense a needed change and resist it, which can let pressure build. Pick one crack you already see and deal with it now, while it is small."
+ },
+ {
+  "number": 17,
+  "name": "The Star",
+  "image": [
+   {
+    "symbol": "A kneeling woman, unclothed, pouring water",
+    "meaning": "She is open and unashamed, with nothing to hide. Her calm care stands for hope and renewal after hard times."
+   },
+   {
+    "symbol": "Water poured into a pool, making ripples",
+    "meaning": "She gives back to the source of feeling and spirit. The ripples show that small acts of renewal spread outward."
+   },
+   {
+    "symbol": "Water poured onto the land in streams",
+    "meaning": "The second stream feeds the earth and daily life. Hope here becomes practical, nourishing the ground you stand on."
+   },
+   {
+    "symbol": "One knee on the land and one foot in the water",
+    "meaning": "She is grounded and in touch with feeling at once. Balance between the two lets healing flow."
+   },
+   {
+    "symbol": "One large eight-pointed star with seven smaller stars",
+    "meaning": "The great star is a guiding light, and the smaller ones circle it. Together they suggest guidance and hope that remain steady in the dark."
+   },
+   {
+    "symbol": "A bird perched on a tree",
+    "meaning": "The bird rests above the scene like a thought taking wing. It stands for the mind lifting toward inspiration."
+   },
+   {
+    "symbol": "Open land and distant hills",
+    "meaning": "The wide, quiet landscape shows peace and room to breathe. After a storm, the view clears."
+   }
+  ],
+  "upright": "The Star upright speaks of hope, healing and quiet faith. After a hard stretch, it can bring a sense of calm and the feeling that you are on the right path. At work this may show as renewed purpose or a clearer goal; in love, as tenderness, honesty and trust; inside, as rest and a gentle return of confidence. Set aside quiet time this week to name one hope plainly and take a single small step toward it.",
+  "reversed": "Reversed, hope runs low or feels far away. You may feel let down, cut off from meaning, or too tired to believe in good outcomes. Do one small thing that restores you, and look for one honest sign that things can improve."
+ },
+ {
+  "number": 18,
+  "name": "The Moon",
+  "image": [
+   {
+    "symbol": "A moon with a face in profile, ringed by rays",
+    "meaning": "The moon shows only part of its face, so its light is partial and shifting. It stands for intuition, dreams and what is half seen."
+   },
+   {
+    "symbol": "Drops falling from the moon",
+    "meaning": "The drops fall like dew onto the land below. They suggest the moon feeding the hidden, instinctive side of life."
+   },
+   {
+    "symbol": "Two towers on either side",
+    "meaning": "The towers mark a gate between the known and the unknown. To pass, you must walk between them into uncertain ground."
+   },
+   {
+    "symbol": "A dog and a wolf howling upward",
+    "meaning": "The tame dog and the wild wolf are the two sides of your instinct. Both respond to the moon, and both can stir fear or longing."
+   },
+   {
+    "symbol": "A creature rising from the pool in the foreground",
+    "meaning": "Something climbs out of the dark water toward the light. It is the deep, unconscious part of you, slowly coming to the surface."
+   },
+   {
+    "symbol": "Mountains in the distance",
+    "meaning": "Far beyond the towers lie the heights. Clarity is out there, reached by passing through uncertainty."
+   }
+  ],
+  "upright": "The Moon upright speaks of uncertainty, intuition and things not yet clear. What you see may be shaped by fear, dreams or partial truths, so trust your inner sense while checking the facts. At work this may show as unclear information or hidden motives; in love, as doubt or deep feeling that is hard to name; inside, as vivid dreams and old fears coming up. Keep a short note of your dreams and gut feelings this week, and do not make a major decision until the picture clears.",
+  "reversed": "Reversed, the fog begins to lift, or the confusion turns inward. Hidden things may come to light, or anxiety may grow louder than the facts support. Write down what you actually know and what you only fear, side by side."
+ },
+ {
+  "number": 19,
+  "name": "The Sun",
+  "image": [
+   {
+    "symbol": "A child riding a horse bareback with arms open wide",
+    "meaning": "The child is joy and innocence, safe and free. Riding without reins shows a life moving with ease and trust."
+   },
+   {
+    "symbol": "A wreath of flowers on the child's head",
+    "meaning": "The crown of flowers is a sign of natural growth and celebration. Happiness here comes freely, like a garland."
+   },
+   {
+    "symbol": "A large banner flowing beside the child",
+    "meaning": "The banner is held up like a flag of victory. It shows energy and life moving outward in full view."
+   },
+   {
+    "symbol": "A great sun with a human face",
+    "meaning": "The sun looks straight out at you, open and warm. It stands for clarity, vitality and nothing hidden."
+   },
+   {
+    "symbol": "Straight and wavy rays pouring down",
+    "meaning": "The rays alternate, steady and moving, as light reaches every corner. They suggest both clear thought and warm feeling."
+   },
+   {
+    "symbol": "Sunflowers growing over a wall",
+    "meaning": "The flowers turn toward the light and rise above the wall. Growth reaches past old limits, while the wall gives a safe garden to play in."
+   }
+  ],
+  "upright": "The Sun upright speaks of joy, clarity and success. Things can feel bright and simple, and you may feel more like yourself than you have in a while. At work this often shows as recognition or a plan that comes together; in love, as warmth, play and openness; inside, as confidence and good energy. Share a piece of good news or thanks with someone today and let yourself enjoy it fully.",
+  "reversed": "Reversed, the light is dimmed or delayed. You may feel low, doubt your own success, or push to look happy when you are not. Spend time outdoors or with someone who lifts you, and note one thing that is going well."
+ },
+ {
+  "number": 20,
+  "name": "Judgement",
+  "image": [
+   {
+    "symbol": "A winged angel blowing a trumpet from the clouds",
+    "meaning": "The angel sounds a call that cannot be ignored. It is the summons to wake up and answer your true purpose."
+   },
+   {
+    "symbol": "A banner with a cross hanging from the trumpet",
+    "meaning": "The equal-armed cross marks balance and the meeting of spirit and matter. It shows the call is sacred and complete."
+   },
+   {
+    "symbol": "Figures rising from open coffins with arms raised",
+    "meaning": "The dead rise at the sound, reaching upward. This is renewal and a new life after a long sleep."
+   },
+   {
+    "symbol": "A man, a woman and a child in the front",
+    "meaning": "A family answers the call together. Renewal touches every part of life and every stage of it."
+   },
+   {
+    "symbol": "Mountain peaks behind",
+    "meaning": "The peaks stand for abstract truth and the heights of thought. The call comes from above ordinary concerns."
+   },
+   {
+    "symbol": "Rays of sound streaming from the trumpet",
+    "meaning": "The lines flow down from the bell of the horn. The message reaches each person directly."
+   }
+  ],
+  "upright": "Judgement upright speaks of awakening, reckoning and a clear call. You may look back over your life, make peace with it, and feel drawn toward a new start. At work this may show as a calling, a big decision or a second chance; in love, as forgiveness or a fresh beginning; inside, as hearing your own voice more clearly. Take time to review the past year honestly and name the one call you keep hearing.",
+  "reversed": "Reversed, the call is ignored or muffled by self-doubt. You may judge yourself too harshly, or avoid a decision you know is due. Forgive yourself one old mistake in writing, then answer the call with one concrete step."
+ },
+ {
+  "number": 21,
+  "name": "The World",
+  "image": [
+   {
+    "symbol": "A dancing figure wrapped in a flowing sash",
+    "meaning": "The dancer moves freely at the center of all things. She is completion and wholeness, at ease in her own body and life."
+   },
+   {
+    "symbol": "A wand held in each hand",
+    "meaning": "Two wands balance each other, one in each hand. They show mastery of opposites and the power to act in both directions."
+   },
+   {
+    "symbol": "Legs crossed in mid-dance",
+    "meaning": "The crossed legs echo the Hanged Man, now turned right side up and free. What was a pause has become a dance."
+   },
+   {
+    "symbol": "A large oval wreath around the figure",
+    "meaning": "The wreath is a victory garland and a gate. It marks the end of one cycle and the threshold of the next."
+   },
+   {
+    "symbol": "Ribbons binding the wreath at top and bottom",
+    "meaning": "The ties hold the circle together like a knot of infinity. They suggest that endings and beginnings are bound into one."
+   },
+   {
+    "symbol": "Four creatures in the corners: a human head, an eagle, a bull and a lion",
+    "meaning": "These are the four living creatures of scripture, the four corners of the world. They show that every part of life is gathered into one whole."
+   }
+  ],
+  "upright": "The World upright speaks of completion, wholeness and arrival. A long cycle may be coming to a satisfying close, and you can see how the parts fit together. At work this may show as finishing a major project or reaching a goal; in love, as a union that feels whole and settled; inside, as a deep sense of belonging. Mark this completion in some small way, then ask what new cycle wants to begin.",
+  "reversed": "Reversed, the cycle is not quite finished. You may feel close to the end but held back by loose ends, delays or a fear of closure. List the last few things that need doing and finish one of them this week."
+ },
+ {
+  "number": 22,
+  "name": "Ace of Wands",
+  "image": [
+   {
+    "symbol": "A hand reaching out of a cloud",
+    "meaning": "A hand offered from the clouds shows a gift that comes from beyond your own effort. The card opens with a spark of creative force that you are invited to take hold of."
+   },
+   {
+    "symbol": "Short rays of light around the hand",
+    "meaning": "The rays around the grip mark the moment as charged and blessed. This spark is alive and ready to be used."
+   },
+   {
+    "symbol": "A thick wand sprouting fresh leaves",
+    "meaning": "The wand is a living branch with new shoots on it. It stands for vitality, desire and the first step of a creative or ambitious venture."
+   },
+   {
+    "symbol": "Eight leaves falling through the air",
+    "meaning": "Loose leaves drift down from the branch, showing energy that overflows and spills into the world. Ideas and enthusiasm come in more supply than you need."
+   },
+   {
+    "symbol": "A castle on a distant hill",
+    "meaning": "The castle on the left stands for a goal worth climbing toward. The spark in the hand can grow into something built and lasting."
+   },
+   {
+    "symbol": "A valley with trees and a flowing river",
+    "meaning": "The fertile land below shows where this new energy can take root. Movement and fresh growth wait for the spark to be put to use."
+   }
+  ],
+  "upright": "The Ace of Wands brings a spark of fresh energy, inspiration and the will to begin. You may feel a sudden urge to start a project, chase a goal or follow a desire that excites you. In work it can show a new idea or opening, in love a surge of attraction, and in your inner life a renewed sense of purpose. Write down the idea that excites you most right now and take one concrete step on it within a day.",
+  "reversed": "Reversed, the spark is still there, but it may stall, scatter or sour into frustration. You may feel restless with no clear outlet, or start many things and finish none. Pick a single idea, clear one obstacle from its path, and give it a short, fixed block of time today."
+ },
+ {
+  "number": 23,
+  "name": "Two of Wands",
+  "image": [
+   {
+    "symbol": "A man in a cap holding a small globe",
+    "meaning": "He holds the world in his hand as he weighs what to do with it. The globe stands for your plans and the reach of your ambition."
+   },
+   {
+    "symbol": "A wand gripped in his hand",
+    "meaning": "The wand he holds is the authority he already has. He is ready to act but has not yet stepped out."
+   },
+   {
+    "symbol": "A second wand fixed to the wall beside him",
+    "meaning": "The second wand stays fastened in place, marking what you have already secured. Between the two wands lies the choice to stay with the known or reach for more."
+   },
+   {
+    "symbol": "Lilies and flowers carved on the stone panel",
+    "meaning": "The carved flowers pair pure intention with desire. Your plans tend to work best when clear thought and passion meet."
+   },
+   {
+    "symbol": "A high rampart above land and water",
+    "meaning": "He stands on a battlement with the wide world spread below him. The vantage point lets you see far and plan before you move."
+   },
+   {
+    "symbol": "Mountains on the horizon",
+    "meaning": "Distant peaks mark the farther goals beyond what you have built so far. They call you to look past your present walls."
+   }
+  ],
+  "upright": "The Two of Wands shows you standing on what you have already secured and planning your next move. You have authority, resources and a wider view, and the question is where to direct them. At work it can point to long-range planning, a partnership offer or a choice to expand; in love, a decision about where a bond is heading; within, a restless sense that your current life is too small. Write out two real options side by side and set a date by which you will choose.",
+  "reversed": "Reversed, planning can turn into hesitation, fear of the unknown or a plan kept so safe that nothing moves. You may stay on the rampart looking out while the chance passes. Choose the smallest version of your bigger plan and test it this week."
+ },
+ {
+  "number": 24,
+  "name": "Three of Wands",
+  "image": [
+   {
+    "symbol": "A robed figure seen from behind",
+    "meaning": "He stands with his back to you, looking out at what he has set in motion. The pose shows confidence and patience after the first effort is made."
+   },
+   {
+    "symbol": "A hand resting on one wand",
+    "meaning": "He holds one wand lightly as a steady support. He is ready to act again when the time comes."
+   },
+   {
+    "symbol": "Three wands planted in the ground",
+    "meaning": "The wands stand firm in the earth, marking an enterprise that is now established. The foundation is in place and growth can follow."
+   },
+   {
+    "symbol": "A high ridge under his feet",
+    "meaning": "The high ground gives him a wide view. You can see further now than when you began."
+   },
+   {
+    "symbol": "Small ships on the water below",
+    "meaning": "The ships stand for ventures already launched, such as trade, plans or messages sent out. He watches for them to come home."
+   },
+   {
+    "symbol": "A wide sea stretching to the horizon",
+    "meaning": "Open water speaks of expansion, distant places and room to grow. The horizon invites you to think bigger."
+   }
+  ],
+  "upright": "The Three of Wands shows that the first steps are done and your efforts are now out in the world. It speaks of foresight, expansion and waiting with confidence for results to return. At work it can mean growth, travel, trade or a project reaching a wider audience; in love, a bond that looks ahead; within, calm trust in your own preparation. Review what you have already sent out and follow up on one thing that is waiting for a reply.",
+  "reversed": "Reversed, the waiting may feel long, plans may meet delays, or you may find you aimed too low or too far. Frustration can grow when results do not come back as quickly as hoped. Check what is still in your control, adjust one plan, and let the rest unfold."
+ },
+ {
+  "number": 25,
+  "name": "Four of Wands",
+  "image": [
+   {
+    "symbol": "Two figures raising bouquets of flowers",
+    "meaning": "They lift flowers above their heads in greeting. Their gesture shows shared happiness and a warm welcome."
+   },
+   {
+    "symbol": "A garland of flowers and fruit hung across the wands",
+    "meaning": "The garland ties the wands together into a gate or canopy. It marks a festival, a harvest or a rite of passage."
+   },
+   {
+    "symbol": "Four wands standing in a square",
+    "meaning": "Four upright wands form a stable frame. They show a structure solid enough to celebrate within, such as a home, a team or an agreement."
+   },
+   {
+    "symbol": "Ribbons tied at the tops of the outer wands",
+    "meaning": "Ribbons hang from the wands as they would at a feast or wedding. They add a note of festivity and openness."
+   },
+   {
+    "symbol": "A walled castle with a tower behind the figures",
+    "meaning": "The castle stands for home, safety and the community you belong to. Your success has a place to land."
+   },
+   {
+    "symbol": "An arched bridge at the right",
+    "meaning": "The bridge suggests a crossing into a new stage of life. It also speaks of a welcome home."
+   }
+  ],
+  "upright": "The Four of Wands is a card of celebration, homecoming and a stable base reached after effort. It marks a milestone worth honoring and a moment of rest and shared joy. It can show up as a finished project, a move, a reunion, an engagement or a happy gathering, and inwardly as a sense of being at home in your life. Mark a recent win with the people who helped you, even in a small way.",
+  "reversed": "Reversed, the celebration may be delayed, feel hollow, or come with tension at home or in a group. You may feel you do not belong, or you may skip rest you have earned. Name one thing that has gone well and share it with someone you trust."
+ },
+ {
+  "number": 26,
+  "name": "Five of Wands",
+  "image": [
+   {
+    "symbol": "Five young men brandishing wands",
+    "meaning": "Each figure swings a wand of his own, and no two aim the same way. The scene shows competition, clashing opinions and energy without a common goal."
+   },
+   {
+    "symbol": "Wands crossing in a tangle overhead",
+    "meaning": "The raised wands knock together without striking anyone. Much of the struggle looks like sport, a test of skill more than a fight to harm."
+   },
+   {
+    "symbol": "Different clothing on each figure",
+    "meaning": "Each youth is dressed differently, showing different people, styles and agendas. The friction comes from many voices wanting to be heard at once."
+   },
+   {
+    "symbol": "Bodies twisting in different directions",
+    "meaning": "No one is in charge and no one is winning yet. The card points to the jostling that comes before a group finds its order."
+   },
+   {
+    "symbol": "Rough, uneven ground under their feet",
+    "meaning": "The broken ground echoes the unsettled situation. Footing stays uncertain while the contest lasts."
+   }
+  ],
+  "upright": "The Five of Wands shows competition, friction and many strong wills meeting at once. Often the struggle is more noise than harm, a contest of ideas or a test of skill. At work it can point to rivalry, debate or a crowded field; in love, bickering or mixed signals; within, conflicting desires pulling at you. Pick the one point that matters most and argue for it clearly instead of answering every challenge.",
+  "reversed": "Reversed, the conflict may go underground, be avoided, or finally ease into agreement. You may be dodging a needed debate, or you may be ready to stop a fight that no longer serves you. Decide whether this contest is one to settle or one to leave, and act on that choice."
+ },
+ {
+  "number": 27,
+  "name": "Six of Wands",
+  "image": [
+   {
+    "symbol": "A rider wearing a laurel wreath",
+    "meaning": "The wreath on his head marks him as the one who has won. He rides home in triumph, recognized for what he achieved."
+   },
+   {
+    "symbol": "A wreath tied to the top of his wand",
+    "meaning": "He carries his wand with a second wreath near its tip like a banner. His success is shown openly for others to see."
+   },
+   {
+    "symbol": "A ribbon trailing from that wreath",
+    "meaning": "The ribbon catches the wind like a festive flag. It announces good news to everyone nearby."
+   },
+   {
+    "symbol": "A horse draped in a decorated cloth",
+    "meaning": "The dressed horse carries him forward as if in a parade. It shows steady, supported progress and pride in the moment."
+   },
+   {
+    "symbol": "Followers on foot carrying wands",
+    "meaning": "People walk beside him holding wands of their own. Recognition comes from a group, and the win may belong to the team as well."
+   },
+   {
+    "symbol": "Six wands raised together",
+    "meaning": "The wands rise in a crowd above the heads. Many hands now hold up the same success."
+   }
+  ],
+  "upright": "The Six of Wands shows success that is seen and recognized. Effort pays off, and others notice, cheer or follow your lead. It can show up as praise at work, a promotion, a public win, a partner who admires you, or quiet confidence after a hard stretch. Accept the recognition plainly, thank the people who helped, and choose what you will lead next.",
+  "reversed": "Reversed, recognition may be delayed, withheld or less satisfying than you hoped. Pride can turn into fear of failure, or you may lean too hard on others' approval. Measure your progress by your own standard this week and write down one win nobody else saw."
+ },
+ {
+  "number": 28,
+  "name": "Seven of Wands",
+  "image": [
+   {
+    "symbol": "A young man on high ground holding a wand across his body",
+    "meaning": "He braces his wand to block what comes from below. He holds the better position and fights to keep it."
+   },
+   {
+    "symbol": "Six wands thrusting up from below",
+    "meaning": "The wands rise toward him from an unseen crowd. They stand for challengers, rivals and pressure from many sides."
+   },
+   {
+    "symbol": "A wide, braced stance",
+    "meaning": "His feet are planted apart and his body turns to meet the push. The posture shows courage, stamina and a refusal to give ground."
+   },
+   {
+    "symbol": "A fierce, focused face",
+    "meaning": "His expression is set and determined. The card asks for conviction when you know your position is right."
+   },
+   {
+    "symbol": "A rocky ledge under his feet",
+    "meaning": "The ledge gives him the advantage of height, but the footing is rough and narrow. Holding a lead takes constant effort."
+   }
+  ],
+  "upright": "The Seven of Wands shows you defending a position you have earned. You may face critics, rivals or pressure from many sides, and your advantage lies in conviction and higher ground. At work it can mean standing by a decision or protecting your role; in love, defending a boundary or a bond against outside doubt; within, holding to your values when others push back. Decide which ground is truly worth defending and let the rest go.",
+  "reversed": "Reversed, the defense may wear thin, slide into exhaustion, or harden into defensiveness where no real attack exists. You may feel overwhelmed and tempted to give up a position that still matters. Ask for support, and check whether each challenge really needs an answer."
+ },
+ {
+  "number": 29,
+  "name": "Eight of Wands",
+  "image": [
+   {
+    "symbol": "Eight wands flying through the air",
+    "meaning": "The wands travel together in one direction with no hand holding them. They show speed, momentum and events already in motion."
+   },
+   {
+    "symbol": "A steep downward diagonal",
+    "meaning": "The wands angle toward the ground as if about to land. Matters that were up in the air may arrive soon."
+   },
+   {
+    "symbol": "Sprouting leaves on every wand",
+    "meaning": "Each wand still carries fresh shoots. The movement is alive and full of growth."
+   },
+   {
+    "symbol": "No figure anywhere on the card",
+    "meaning": "No person steers the flight. Things now move on their own, and your part is to respond."
+   },
+   {
+    "symbol": "A river and open countryside below",
+    "meaning": "The flowing river under the wands echoes the flow of events. The land is clear and open, with nothing blocking the way."
+   }
+  ],
+  "upright": "The Eight of Wands shows fast movement, news arriving and things finally in motion. Delays can clear, and messages, offers or travel may come quickly. At work it can mean rapid progress, many calls and emails at once, or a sudden green light; in love, quick attraction or word from someone far away; within, a burst of clarity and drive. Keep your replies short and ready so you can act while the momentum lasts.",
+  "reversed": "Reversed, the momentum can stall, scatter or move too fast to handle. Messages may be delayed or misread, or you may rush ahead before things land. Slow down, finish one thing already in flight, and confirm details before you send."
+ },
+ {
+  "number": 30,
+  "name": "Nine of Wands",
+  "image": [
+   {
+    "symbol": "A man with a bandaged head",
+    "meaning": "The bandage shows wounds from earlier battles. He has been hurt, yet he is still standing."
+   },
+   {
+    "symbol": "One wand held close against his body",
+    "meaning": "He grips a single wand tight to his chest. It serves as both a support and a defense."
+   },
+   {
+    "symbol": "A wary sideways glance",
+    "meaning": "His eyes are watchful, as if waiting for the next attack. Experience has made him alert and guarded."
+   },
+   {
+    "symbol": "Eight wands standing behind him like a fence",
+    "meaning": "The wands form a palisade at his back. They show the gains and defenses he has built and must now hold."
+   },
+   {
+    "symbol": "A firm, planted stance",
+    "meaning": "His feet are set solidly on the ground. Endurance and grit keep him at his post."
+   },
+   {
+    "symbol": "Low hills beyond the wands",
+    "meaning": "Gentle hills lie past the wall of wands. They hint that rest is close if he can hold a little longer."
+   }
+  ],
+  "upright": "The Nine of Wands shows resilience near the end of a long struggle. You have been tested and may feel worn, yet you are still standing and guarding what you built. At work it can mean one last push on a hard project; in love, caution after past hurt; within, the grit to keep going while staying alert. Rest where you can, ask for one kind of help, and keep at the task that is nearly done.",
+  "reversed": "Reversed, the guard may turn into suspicion, or tiredness may tip into wanting to quit. Old wounds can make you see threats that are not there. Name what you are really afraid of, lower one defense with someone you trust, and give yourself real rest."
+ },
+ {
+  "number": 31,
+  "name": "Ten of Wands",
+  "image": [
+   {
+    "symbol": "A man bent forward under a heavy load",
+    "meaning": "He leans into the weight with his back curved. The posture shows burden, strain and responsibility carried alone."
+   },
+   {
+    "symbol": "Ten wands gathered in his arms",
+    "meaning": "He clutches all ten wands at once in one bundle. He has taken on more than one person can easily carry."
+   },
+   {
+    "symbol": "The bundle held up in front of his face",
+    "meaning": "The wands block his view of the road ahead. Too much load can hide the way forward and the bigger picture."
+   },
+   {
+    "symbol": "Leaves still sprouting on the wands",
+    "meaning": "Even now the wands carry fresh shoots. The load is the fruit of earlier success that has grown into duty."
+   },
+   {
+    "symbol": "A house among trees in the distance",
+    "meaning": "A house waits ahead of him among the trees. The goal is close, and the hard work may soon come to rest."
+   },
+   {
+    "symbol": "Flat, open ground",
+    "meaning": "The road is level and clear. What slows him is the weight he chose to carry."
+   }
+  ],
+  "upright": "The Ten of Wands shows heavy responsibility and the strain of carrying too much. Success or ambition may have grown into a load you hold alone, yet the goal is often within sight. At work it can mean overcommitment and long hours; in love, one partner carrying the weight of the relationship; within, fatigue from trying to do everything yourself. List what you are carrying, then hand off, delay or drop one item this week.",
+  "reversed": "Reversed, the load may finally be set down, or it may grow until something gives. You may be ready to delegate and release duties, or you may be refusing help out of habit. Choose one task to put down today and tell someone who can share it."
+ },
+ {
+  "number": 32,
+  "name": "Page of Wands",
+  "image": [
+   {
+    "symbol": "A young page gazing up at his wand",
+    "meaning": "He studies the wand with curiosity and wonder. The card shows fresh enthusiasm and the start of discovery."
+   },
+   {
+    "symbol": "A tall wand with sprouting leaves",
+    "meaning": "He holds it upright like a message he has just received. New ideas and growth are in his grasp."
+   },
+   {
+    "symbol": "A hat with a curling feather",
+    "meaning": "The feather shows a free, adventurous spirit and a love of novelty. He is eager to explore."
+   },
+   {
+    "symbol": "A patterned tunic and draped cloak",
+    "meaning": "His bold clothing marks him as a messenger meant to be noticed. Flair and personality come with his news."
+   },
+   {
+    "symbol": "Pyramid-shaped peaks in the distance",
+    "meaning": "The far peaks suggest distant lands and old knowledge waiting to be found. They hint at travel and study."
+   },
+   {
+    "symbol": "Bare, open ground",
+    "meaning": "The empty land is unclaimed territory. Anything can begin here."
+   }
+  ],
+  "upright": "The Page of Wands brings curiosity, enthusiasm and news of a new beginning. It often marks an exciting idea, a message or an invitation, or a part of you eager to explore. At work it can show a fresh project, a course of study or a creative experiment; in love, a playful and flirtatious start; within, a spark of passion for something new. Try the thing that excites you in a small, low-stakes way this week.",
+  "reversed": "Reversed, the enthusiasm may be scattered, stalled or all talk and no action. You may jump from idea to idea, or hold back for fear of looking foolish. Pick one idea and give it a first real try before you start another."
+ },
+ {
+  "number": 33,
+  "name": "Knight of Wands",
+  "image": [
+   {
+    "symbol": "An armored knight raising a sprouting wand",
+    "meaning": "He lifts the wand high as he rides, ready for action. He brings energy, daring and the urge to move now."
+   },
+   {
+    "symbol": "A horse leaping with its forelegs raised",
+    "meaning": "His horse surges up and forward. The motion shows haste, passion and a will that can be hard to rein in."
+   },
+   {
+    "symbol": "A flame-like plume streaming from his helmet",
+    "meaning": "The plume flies back behind his head like a flame. It shows his heat, ardor and fast-moving spirit."
+   },
+   {
+    "symbol": "A patterned tunic over his armor",
+    "meaning": "His armor shows he is ready for a challenge, and the bold tunic shows his flair. He rides out to be seen."
+   },
+   {
+    "symbol": "Pyramid-shaped hills in the distance",
+    "meaning": "The peaks behind him point to faraway places and adventure. He is often headed somewhere new."
+   },
+   {
+    "symbol": "Open, dry ground",
+    "meaning": "The barren land shows him crossing open country at speed. Little holds him in one place for long."
+   }
+  ],
+  "upright": "The Knight of Wands brings bold action, passion and a rush toward adventure. You may feel the urge to move fast, take a risk or chase a desire right now. At work it can mean a daring launch, travel or a sudden change of direction; in love, intense attraction that moves quickly; within, confidence and appetite for life. Act on your idea, but set one checkpoint so your speed serves your goal.",
+  "reversed": "Reversed, the drive can turn into recklessness, impatience or plans that burn out quickly. You may pick fights, leave things unfinished or rush in without thinking. Pause before your next big move and finish one thing you already started."
+ },
+ {
+  "number": 34,
+  "name": "Queen of Wands",
+  "image": [
+   {
+    "symbol": "A crowned queen facing you from her throne",
+    "meaning": "She sits upright and open, looking straight out. She shows warm confidence and a presence that draws others in."
+   },
+   {
+    "symbol": "A sunflower in her hand",
+    "meaning": "The sunflower turns toward light, and so does she. It stands for warmth, joy, fertility and a sunny nature."
+   },
+   {
+    "symbol": "A sprouting wand in her other hand",
+    "meaning": "She holds her wand firmly as a staff of authority. Her creative energy is put to steady, practical use."
+   },
+   {
+    "symbol": "A black cat seated at her feet",
+    "meaning": "The cat sits facing out in front of her throne. It speaks of independence, intuition and a hidden, magnetic side to her character."
+   },
+   {
+    "symbol": "Lion heads carved on the arms of the throne",
+    "meaning": "Lions guard her seat on both sides. They show courage, heart and a nature that is bold and loyal."
+   }
+  ],
+  "upright": "The Queen of Wands shows warmth, confidence and creative energy that others can feel. She knows her worth, leads with heart and draws people in. At work it can show a charismatic leader, a confident pitch or a project you run with flair; in love, magnetism, loyalty and open affection; within, self-assurance and joy in being yourself. Take up space in one room this week by stating clearly what you want.",
+  "reversed": "Reversed, her warmth can turn to jealousy, self-doubt or a need to control. You may hide your light, or wear yourself out trying to keep everyone happy. Do one thing purely for your own joy, and notice where you shrink to please others."
+ },
+ {
+  "number": 35,
+  "name": "King of Wands",
+  "image": [
+   {
+    "symbol": "A crowned king seated in profile",
+    "meaning": "He sits turned to the side, alert and ready to rise. He shows mature leadership with energy held in reserve."
+   },
+   {
+    "symbol": "A crown with points shaped like flames",
+    "meaning": "His crown rises in pointed tips like tongues of flame. It shows a mind that rules through vision and drive."
+   },
+   {
+    "symbol": "A tall sprouting wand held at his side",
+    "meaning": "He grips the living wand as his scepter. His authority grows from creative force that is still alive and growing."
+   },
+   {
+    "symbol": "One hand resting in his lap",
+    "meaning": "One hand rests while the other holds the wand. He knows when to act and when to wait."
+   },
+   {
+    "symbol": "A richly patterned robe and throne",
+    "meaning": "His robe and throne are covered in ornament. They show standing he has earned and a leader at ease being seen."
+   },
+   {
+    "symbol": "A small salamander on the ground",
+    "meaning": "A salamander, the creature of legend said to live through flame, rests at his feet. It speaks of a will that survives trials and keeps renewing itself."
+   }
+  ],
+  "upright": "The King of Wands shows vision, leadership and the confidence to turn ideas into action. He sees the big picture, inspires others and makes bold decisions with authority. At work it can show an entrepreneur, a leader or your own move into a lead role; in love, a partner who is honest, passionate and steady; within, mature self-belief and clear direction. Write your long-range vision in one sentence and share it with someone who can help build it.",
+  "reversed": "Reversed, his authority can turn domineering, impulsive or impatient with others. Big plans may lack follow-through, or you may expect too much of yourself and those around you. Listen before you lead in your next meeting, and set a realistic pace for one goal."
+ },
+ {
+  "number": 36,
+  "name": "Ace of Cups",
+  "image": [
+   {
+    "symbol": "A hand reaching out of a cloud",
+    "meaning": "The hand from the cloud marks a gift that comes from beyond you rather than from effort. The rays around the open palm show that the offer is freely given."
+   },
+   {
+    "symbol": "A large cup held on the open palm",
+    "meaning": "The cup is the heart as a vessel, ready to receive and to give. Held up like this, it offers you the first stirring of love and feeling."
+   },
+   {
+    "symbol": "A dove descending with a wafer marked by a cross",
+    "meaning": "In this tradition the dove and the wafer stand for spirit and grace entering ordinary life. They show that the love on offer has a sacred side."
+   },
+   {
+    "symbol": "A letter etched on the bowl of the cup",
+    "meaning": "Readers see it as a W or an upturned M, often linked to Mother or to the deck's maker. It marks the cup as a vessel of care and nurture."
+   },
+   {
+    "symbol": "Streams pouring over the rim",
+    "meaning": "The streams show feeling that overflows and cannot be held in. Your heart has more to give than the cup can contain."
+   },
+   {
+    "symbol": "Drops falling through the air",
+    "meaning": "The falling drops are read as grace coming down from above. They suggest blessings that arrive as gifts rather than rewards."
+   },
+   {
+    "symbol": "A still pond with water lilies",
+    "meaning": "The lilies floating on the pond show feeling settling into calm and growth. What pours from the cup feeds the life below."
+   }
+  ],
+  "upright": "The Ace of Cups is a fresh opening of the heart: love, compassion and emotional renewal offered to you. It often shows up as a new relationship, a deeper bond in one you already have, or a creative idea that moves you. Inside, you may feel softer, more open and more willing to be touched by life. Let yourself receive one kind word or gesture today without brushing it aside.",
+  "reversed": "Reversed, the cup tips inward, and feeling can be blocked, held back or spilled out with no direction. You may be guarding your heart, or giving so freely that nothing is left for you. Notice one feeling you have been holding in and share it with someone you trust."
+ },
+ {
+  "number": 37,
+  "name": "Two of Cups",
+  "image": [
+   {
+    "symbol": "A woman and a young man facing each other",
+    "meaning": "The two figures meet as equals, each stepping toward the other. They show a bond built on mutual choice and respect."
+   },
+   {
+    "symbol": "Two cups offered toward each other",
+    "meaning": "Each person holds out a cup, so the exchange flows both ways. This is the pledge of love, friendship or partnership given and returned."
+   },
+   {
+    "symbol": "Hands meeting between the cups",
+    "meaning": "The touching hands seal the promise. They show trust offered in a simple, open gesture."
+   },
+   {
+    "symbol": "A caduceus, a staff with two twined serpents, rising between them",
+    "meaning": "The staff of Hermes stands for balance and healing between two forces. It suggests that the meeting brings two natures into harmony."
+   },
+   {
+    "symbol": "A winged head crowning the staff",
+    "meaning": "In the Rider-Waite-Smith tradition this is a winged lion's head, a sign of passion lifted up and guided. It shows desire joined with something higher."
+   },
+   {
+    "symbol": "The woman's laurel wreath",
+    "meaning": "The wreath marks honor and success. Here it suggests that the union itself is something to celebrate."
+   },
+   {
+    "symbol": "A green hill rising behind them",
+    "meaning": "The gentle hill gives the scene a settled, fertile ground. The bond has room to grow."
+   }
+  ],
+  "upright": "The Two of Cups speaks of attraction, partnership and a meeting of hearts. It often shows up as a new romance, a renewed bond, a close friendship or a working partnership where both sides feel seen. Inside, you may feel the relief of being met halfway. Tell someone you value one specific thing you appreciate about them.",
+  "reversed": "Reversed, the exchange falls out of balance, with one side giving more, or a misunderstanding cooling the bond. You may be holding back your half of the pledge. Ask yourself what you need from the connection, and say it plainly to the other person."
+ },
+ {
+  "number": 38,
+  "name": "Three of Cups",
+  "image": [
+   {
+    "symbol": "Three women dancing in a circle",
+    "meaning": "The three figures move together in a ring, a picture of friendship and community. Each one is part of a shared joy."
+   },
+   {
+    "symbol": "Three cups raised high together",
+    "meaning": "Lifting the cups is a toast to good fortune. It shows a celebration of something achieved or received."
+   },
+   {
+    "symbol": "Flower garlands in their hair",
+    "meaning": "The garlands mark a festival and a time of plenty. They suggest a happy occasion such as a gathering, a wedding or a harvest feast."
+   },
+   {
+    "symbol": "Long flowing robes",
+    "meaning": "The loose robes give the dancers ease of movement. They show people relaxed and at home with one another."
+   },
+   {
+    "symbol": "Fruit, gourds and leaves at their feet",
+    "meaning": "The harvest around them shows work that has borne fruit. The celebration is earned and shared."
+   }
+  ],
+  "upright": "The Three of Cups is a card of friendship, celebration and shared good news. It often shows up as a reunion, a party, a supportive circle of friends, or a team that enjoys working together. Inside, you may feel the warmth of belonging. Reach out to a friend this week and make a plan to gather.",
+  "reversed": "Reversed, the circle can break or the fun can tip into excess. You may feel left out, caught in gossip, or overspending your energy on social life. Choose one relationship that truly feeds you and give it your attention."
+ },
+ {
+  "number": 39,
+  "name": "Four of Cups",
+  "image": [
+   {
+    "symbol": "A young man sitting under a tree",
+    "meaning": "He sits apart, turned inward, resting in the shade. He stands for a mood of withdrawal and reflection."
+   },
+   {
+    "symbol": "Arms folded across his chest",
+    "meaning": "The folded arms close him off from what is around him. They show discontent or a refusal to engage."
+   },
+   {
+    "symbol": "Legs crossed as he sits",
+    "meaning": "His crossed legs repeat the closed posture. He is not ready to move."
+   },
+   {
+    "symbol": "A hand from a cloud offering a fourth cup",
+    "meaning": "A new gift appears beside him, coming from beyond. He does not seem to notice it, which is the heart of the card."
+   },
+   {
+    "symbol": "Three cups standing on the grass",
+    "meaning": "These are the things he already has. He has grown weary of them, and they no longer satisfy."
+   },
+   {
+    "symbol": "The tree and the hillside",
+    "meaning": "The tree gives shelter and the hill offers a quiet place to sit apart. They show a pause from the world, which can be rest or stagnation."
+   }
+  ],
+  "upright": "The Four of Cups shows boredom, apathy or quiet discontent with what life is offering. It often shows up as feeling stuck at work, flat in a relationship, or uninterested in plans that once pleased you. Inside, you may be turned so far inward that you miss a new offer close at hand. Look around you once today and name one opportunity you have been ignoring.",
+  "reversed": "Reversed, you may be starting to look up and notice what was offered, or the withdrawal may deepen into isolation. Either way, the time for sitting still is coming to an end. Say yes to one small invitation and see how it feels."
+ },
+ {
+  "number": 40,
+  "name": "Five of Cups",
+  "image": [
+   {
+    "symbol": "A figure in a long dark cloak",
+    "meaning": "The cloak wraps the figure in mourning. It shows grief that covers everything for a time."
+   },
+   {
+    "symbol": "Head bowed low",
+    "meaning": "His gaze is fixed downward on what was lost. He is caught in regret."
+   },
+   {
+    "symbol": "Three cups spilled on the ground",
+    "meaning": "The fallen cups are the loss itself: hopes or bonds that have poured away. They hold his attention."
+   },
+   {
+    "symbol": "Two cups still standing behind him",
+    "meaning": "Two cups remain upright, unseen at his back. They show that something of value is still left to you."
+   },
+   {
+    "symbol": "A river flowing past",
+    "meaning": "The river is feeling moving on, carrying sorrow with it. It separates the figure from the far shore."
+   },
+   {
+    "symbol": "A bridge across the water",
+    "meaning": "The bridge offers a way over the river toward home. Recovery is possible when you are ready to turn."
+   },
+   {
+    "symbol": "A castle or house on the far side",
+    "meaning": "The building in the distance stands for safety and belonging. It waits beyond the grief."
+   }
+  ],
+  "upright": "The Five of Cups is a card of loss, disappointment and regret. It often shows up after a breakup, a missed chance or a plan that fell through, when you keep looking at what went wrong. Inside, sadness is real and deserves room, yet you may not see what remains. When you feel ready, turn and name two things that are still standing in your life.",
+  "reversed": "Reversed, you may be starting to turn around, accept the loss and look toward the bridge. It can also show grief pushed down rather than felt. Allow yourself one honest moment of sadness, then take one step toward people who support you."
+ },
+ {
+  "number": 41,
+  "name": "Six of Cups",
+  "image": [
+   {
+    "symbol": "A child offering a cup of flowers to a smaller child",
+    "meaning": "The older child gives freely to the younger. It shows innocent kindness and the simple joy of sharing."
+   },
+   {
+    "symbol": "The smaller child wearing mittens",
+    "meaning": "The little girl is bundled up and cared for. She shows the safety and tenderness of early years."
+   },
+   {
+    "symbol": "Six cups filled with white star-shaped flowers",
+    "meaning": "The flowers make the cups gifts of beauty and affection. They suggest sweet memories and pleasures from the past."
+   },
+   {
+    "symbol": "A stone pillar bearing a shield with a cross like an X",
+    "meaning": "The marked shield stands for home, protection and old traditions. It anchors the scene in a familiar place."
+   },
+   {
+    "symbol": "Old houses and a tower around a courtyard",
+    "meaning": "The enclosed garden and old buildings evoke a childhood home. They show the past as a shelter you can return to in memory."
+   }
+  ],
+  "upright": "The Six of Cups brings memory, nostalgia and the kindness of simple giving. It often shows up as reconnecting with an old friend, visiting a familiar place, or a gentle, playful feeling in love. Inside, you may be drawing comfort from the past or healing something from childhood. Do one small, generous thing for someone without expecting anything back.",
+  "reversed": "Reversed, you may be stuck in the past, holding on to how things used to be, or the past may finally be releasing you. Nostalgia can blur what is here now. Name one lesson from your past and one thing you want to build in the present."
+ },
+ {
+  "number": 42,
+  "name": "Seven of Cups",
+  "image": [
+   {
+    "symbol": "A figure in shadow, seen from behind",
+    "meaning": "The dark figure stands before a vision with arm raised in wonder. He shows you facing many choices at once."
+   },
+   {
+    "symbol": "Seven cups floating on clouds",
+    "meaning": "The clouds show that these offers are dreams and fancies, not yet real. Each cup holds a different temptation."
+   },
+   {
+    "symbol": "A veiled, shining figure in the center cup",
+    "meaning": "The covered figure is a hidden truth or a higher self waiting to be found. Its veil shows that it cannot be seen clearly yet."
+   },
+   {
+    "symbol": "A head, a snake and a dragon in three of the cups",
+    "meaning": "The head can stand for love or a companion, the snake for wisdom or envy, and the dragon for fear or temptation. Together they show desires mixed with illusion."
+   },
+   {
+    "symbol": "A tower on a rock in one cup",
+    "meaning": "The tower is the dream of security and power. It may be solid or only a castle in the air."
+   },
+   {
+    "symbol": "Jewels spilling from one cup",
+    "meaning": "The jewels stand for riches and the lure of wealth. They shine brightly but may not satisfy."
+   },
+   {
+    "symbol": "A wreath above a cup with a face drawn on it",
+    "meaning": "The wreath is the prize of victory, and the face on the cup hints at its cost. Success also has a shadow."
+   }
+  ],
+  "upright": "The Seven of Cups speaks of many choices, daydreams and wishful thinking. It often shows up when you face several options at work, in love or in plans, and each looks tempting from far away. Inside, imagination is lively but can blur what is real. Pick one option and write down what it would need from you on an ordinary day.",
+  "reversed": "Reversed, the fog may start to clear and one choice comes into focus, or you may feel stuck by too many options. Illusion loses some of its hold. Make one firm decision this week and let the other possibilities go for now."
+ },
+ {
+  "number": 43,
+  "name": "Eight of Cups",
+  "image": [
+   {
+    "symbol": "Eight cups stacked in two rows",
+    "meaning": "The cups are carefully arranged, a picture of what was built with care. Their order shows effort and investment."
+   },
+   {
+    "symbol": "A gap in the upper row of cups",
+    "meaning": "The space left in the top row shows that something is missing. The arrangement feels complete, yet it does not fill the heart."
+   },
+   {
+    "symbol": "A crescent moon with a face, set against a full disk",
+    "meaning": "The moon over the scene marks night, intuition and quiet change. Its waning look suggests that a cycle is ending."
+   },
+   {
+    "symbol": "Dark mountains in the distance",
+    "meaning": "The mountains stand for a harder, higher path ahead. They show the search for something deeper."
+   },
+   {
+    "symbol": "Water running below the slopes",
+    "meaning": "The water is feeling flowing on. It suggests that the heart is ready to move."
+   }
+  ],
+  "upright": "The Eight of Cups shows walking away from something that no longer satisfies, even after much effort. It often shows up as leaving a job, a relationship or a role that has run its course, or simply wanting more meaning. Inside, you may feel a quiet pull toward a deeper purpose. Write down what you are seeking that your current situation cannot give you.",
+  "reversed": "Reversed, you may be afraid to leave, drifting back to what you have outgrown, or leaving too quickly without reflection. The need to move on can be stuck. Ask yourself honestly whether you want to stay or are only afraid to go, and act on the answer."
+ },
+ {
+  "number": 44,
+  "name": "Nine of Cups",
+  "image": [
+   {
+    "symbol": "A man seated with a satisfied smile",
+    "meaning": "He sits at ease, content with what he has. He shows a wish fulfilled and pleasure enjoyed."
+   },
+   {
+    "symbol": "Arms folded across his body",
+    "meaning": "His folded arms show self-satisfaction and a firm hold on his good fortune. They can also hint at smugness."
+   },
+   {
+    "symbol": "A red hat",
+    "meaning": "The hat gives him a festive, worldly air. He is someone who enjoys life's comforts."
+   },
+   {
+    "symbol": "Nine cups on an arched shelf behind him",
+    "meaning": "The cups are displayed like trophies, full and in a row. They are the rewards he has gathered."
+   },
+   {
+    "symbol": "A draped cloth under the cups",
+    "meaning": "The cloth hides what lies beneath the shelf. Some say it shows a contentment that rests on the surface."
+   },
+   {
+    "symbol": "Feet planted wide on the ground",
+    "meaning": "His stance is solid and relaxed. He feels secure in his place."
+   }
+  ],
+  "upright": "The Nine of Cups is often called the wish card: contentment, comfort and getting what you hoped for. It may show up as an achievement, good company, a happy home or simple pleasures enjoyed. Inside, you may feel pleased and at ease with yourself. Pause today to enjoy one thing you once wished for, and say thank you for it.",
+  "reversed": "Reversed, satisfaction can turn into overindulgence or smugness, or a wish may come true and still feel empty. You may be chasing pleasure to fill a gap. Ask which part of your wish truly matters, and focus there."
+ },
+ {
+  "number": 45,
+  "name": "Ten of Cups",
+  "image": [
+   {
+    "symbol": "A couple standing with arms raised",
+    "meaning": "The man and woman lift their arms in praise and gratitude. Their closeness, his arm around her, shows lasting love."
+   },
+   {
+    "symbol": "Two children dancing hand in hand",
+    "meaning": "The children play freely beside their parents. They show the joy and innocence of a happy home."
+   },
+   {
+    "symbol": "A rainbow arching across the sky",
+    "meaning": "The rainbow is a sign of promise and blessing after hard times. It marks peace settling over the family."
+   },
+   {
+    "symbol": "Ten cups set within the rainbow",
+    "meaning": "The cups fill the arch, a picture of emotional fullness. Love here is complete and shared by all."
+   },
+   {
+    "symbol": "A house among trees on a hill",
+    "meaning": "The home in the distance stands for security and belonging. It is the place this happiness lives."
+   },
+   {
+    "symbol": "A winding river through green land",
+    "meaning": "The river is feeling flowing gently through a fertile place. It shows peace that keeps moving and renewing."
+   }
+  ],
+  "upright": "The Ten of Cups shows emotional fulfillment, harmony at home and love that is shared. It often shows up as family happiness, a stable partnership, a warm community or a sense that you belong. Inside, you may feel grateful and at peace. Spend real time this week with the people who feel like home to you.",
+  "reversed": "Reversed, harmony may be strained, with tension at home or a gap between the ideal and what is real. You may be holding on to a picture of happiness that does not fit your life. Talk openly with one person close to you about what would bring more peace."
+ },
+ {
+  "number": 46,
+  "name": "Page of Cups",
+  "image": [
+   {
+    "symbol": "A young page holding a cup",
+    "meaning": "The page studies the cup with open curiosity. He stands for a gentle, dreamy messenger of feeling."
+   },
+   {
+    "symbol": "A fish rising out of the cup",
+    "meaning": "The fish is an idea or feeling that surfaces from the unconscious. It shows intuition and creative surprise."
+   },
+   {
+    "symbol": "A playful smile",
+    "meaning": "His face is light and amused. He meets the unexpected with delight rather than doubt."
+   },
+   {
+    "symbol": "A tunic patterned with flowers",
+    "meaning": "The flower pattern speaks of tenderness, beauty and growth. It marks him as soft-hearted and imaginative."
+   },
+   {
+    "symbol": "A cap with a long scarf",
+    "meaning": "The flowing headdress adds a touch of artistry and play. It suggests a creative, expressive spirit."
+   },
+   {
+    "symbol": "A hand resting on his hip",
+    "meaning": "His relaxed pose shows ease and confidence. He is comfortable in his own feelings."
+   },
+   {
+    "symbol": "Waves of the sea behind him",
+    "meaning": "The sea stands for the deep heart and the unconscious. The page stands at its edge, ready to receive what it sends."
+   }
+  ],
+  "upright": "The Page of Cups brings a gentle message of feeling, intuition or creative inspiration. It often shows up as an unexpected invitation, a sweet gesture of affection, a new artistic idea or a young, sensitive person in your life. Inside, you may feel open, curious and ready to dream. Write down one idea or intuition that surprised you this week.",
+  "reversed": "Reversed, feelings can become moody or immature, or a creative idea may stay locked inside. You may be dismissing your intuition or daydreaming instead of acting. Take one small, real step to express a feeling or idea you have been keeping to yourself."
+ },
+ {
+  "number": 47,
+  "name": "Knight of Cups",
+  "image": [
+   {
+    "symbol": "An armored knight holding out a cup",
+    "meaning": "He carries the cup before him with care, like an offering. He is the messenger of love, romance and invitation."
+   },
+   {
+    "symbol": "A winged helmet",
+    "meaning": "The wings stand for imagination and the swift movement of ideas. They show a dreamer and a romantic."
+   },
+   {
+    "symbol": "A plume streaming from the helmet",
+    "meaning": "The flowing plume adds grace and a touch of display. It marks a knight who leads with the heart."
+   },
+   {
+    "symbol": "A horse walking at a measured pace",
+    "meaning": "Unlike knights who charge, his horse steps calmly. It shows feeling moving forward with grace rather than haste."
+   },
+   {
+    "symbol": "A river ahead of him",
+    "meaning": "The river is the flow of emotion he is about to cross. He approaches it with poise."
+   },
+   {
+    "symbol": "Rocky hills in the distance",
+    "meaning": "The hills show the wider world his quest moves toward. His dreams lead him on."
+   }
+  ],
+  "upright": "The Knight of Cups is a romantic, idealistic messenger who follows his heart. It often shows up as a proposal or invitation, a charming new person, or a creative project driven by passion. Inside, you may feel inspired and moved to act on your feelings. Offer something heartfelt to someone, such as a note, an invitation or a gesture.",
+  "reversed": "Reversed, charm can become moodiness, unrealistic dreams or promises that are not kept. You may be waiting for a perfect feeling before acting, or chasing fantasy over reality. Check one of your plans against the facts, and keep one promise you have made."
+ },
+ {
+  "number": 48,
+  "name": "Queen of Cups",
+  "image": [
+   {
+    "symbol": "A queen seated, gazing at her cup",
+    "meaning": "Her full attention rests on the cup. She shows deep feeling, intuition and quiet reflection."
+   },
+   {
+    "symbol": "An ornate covered cup with angel-shaped handles and a cross on top",
+    "meaning": "The closed cup holds visions from the unconscious. Its decoration shows that her feelings are treated as sacred."
+   },
+   {
+    "symbol": "A throne carved with small cherub figures",
+    "meaning": "The figures on her throne speak of tenderness and the imagination of the sea. They frame her as a gentle guardian."
+   },
+   {
+    "symbol": "A crowned headdress",
+    "meaning": "Her crown marks authority over the inner life. She rules with compassion rather than force."
+   },
+   {
+    "symbol": "Sitting at the very edge of the sea",
+    "meaning": "She sits where land meets water, where reason meets feeling. Her calm shows that she can hold both."
+   },
+   {
+    "symbol": "Pebbles and water at her feet",
+    "meaning": "The water touches her shore and flows toward her. Feeling is always near her, yet she stays steady."
+   }
+  ],
+  "upright": "The Queen of Cups is compassion, intuition and emotional wisdom held with calm. She often shows up as a caring friend, a gifted listener, a nurturing partner, or your own ability to sense what others feel. Inside, you may be called to trust your intuition and care for yourself as well as others. Set aside quiet time today to listen to your own feelings without judging them.",
+  "reversed": "Reversed, care can turn into emotional overwhelm, codependence or neglect of your own needs. You may be absorbing others' moods or hiding from your own. Set one gentle boundary and give yourself the care you usually give to others."
+ },
+ {
+  "number": 49,
+  "name": "King of Cups",
+  "image": [
+   {
+    "symbol": "A king seated with a calm, steady face",
+    "meaning": "His face is composed and kind. He shows feeling mastered and held with wisdom."
+   },
+   {
+    "symbol": "A cup held in his right hand",
+    "meaning": "The cup is the heart, held firmly but lightly. He is at ease with emotion without being ruled by it."
+   },
+   {
+    "symbol": "A short scepter in his left hand",
+    "meaning": "The scepter marks authority and the power to lead. He guides with both head and heart."
+   },
+   {
+    "symbol": "A crown and a flowing cloak",
+    "meaning": "His royal dress shows responsibility and maturity. He is a figure others can rely on."
+   },
+   {
+    "symbol": "A stone throne resting on the sea",
+    "meaning": "His seat is solid stone set on moving water. He stays steady while feelings rise and fall around him."
+   },
+   {
+    "symbol": "Waves surrounding the throne",
+    "meaning": "The rolling sea is the world of emotion on every side. He neither sinks nor fights it."
+   }
+  ],
+  "upright": "The King of Cups is emotional balance, diplomacy and caring leadership. He often shows up as a wise mentor, a calm partner, a fair boss, or your own ability to stay steady when others are upset. Inside, you may be learning to feel deeply and still act with a clear head. In your next tense moment, pause and breathe before you respond.",
+  "reversed": "Reversed, calm can crack into moodiness, or feelings may be held down so tightly they come out sideways. You may be using control to avoid what you feel. Name one emotion you have been holding in check and find a safe way to express it."
+ },
+ {
+  "number": 50,
+  "name": "Ace of Swords",
+  "image": [
+   {
+    "symbol": "A hand reaching out of a cloud",
+    "meaning": "The hand from the cloud marks a gift that comes from beyond you. Here the gift is a clear, sudden insight that you are handed and must now hold."
+   },
+   {
+    "symbol": "A single upright sword gripped firmly",
+    "meaning": "The raised blade stands for clear thought, truth and the will to cut through confusion. Its point aimed upward shows a mind turned toward what is true and right."
+   },
+   {
+    "symbol": "A crown resting on the sword's point",
+    "meaning": "The crown signals victory and authority won through clarity. It suggests that a clear decision can bring you real mastery of a situation."
+   },
+   {
+    "symbol": "An olive branch and a palm frond hanging from the crown",
+    "meaning": "The olive speaks of peace and the palm of triumph. Together they show that honest thinking can settle conflict as well as win it."
+   },
+   {
+    "symbol": "Six small falling drops of light",
+    "meaning": "These drops are often read as grace or spirit coming down into the world. They show that the insight you receive carries a spark of something higher."
+   },
+   {
+    "symbol": "Rays glowing around the hand",
+    "meaning": "The light around the grip marks a moment of illumination. Your clarity is fresh and bright at this point."
+   },
+   {
+    "symbol": "Bare mountain peaks below",
+    "meaning": "The distant mountains show the hard ground the sword overlooks. Clear thinking can lift you above difficulties that once looked too steep."
+   }
+  ],
+  "upright": "The Ace of Swords brings a breakthrough of clarity, a new idea or a truth you can no longer ignore. At work it may show up as a sharp plan, a decisive email or the moment you finally see the problem clearly. In love and inner life it often asks for honest words and a clean boundary. Write down the one thing you now know to be true, and act on it this week.",
+  "reversed": "Reversed, the sword's edge turns blunt or wild. You may feel foggy, or you may use sharp words without care for who they cut. Slow down, check your facts, and say less until your thinking is clear again."
+ },
+ {
+  "number": 51,
+  "name": "Two of Swords",
+  "image": [
+   {
+    "symbol": "A blindfolded woman",
+    "meaning": "The blindfold shows a choice to stop looking. You may be shutting out information so you do not have to decide."
+   },
+   {
+    "symbol": "Two swords held crossed over the heart",
+    "meaning": "The crossed arms and swords guard the heart and hold two forces in balance. The pose is steady but tense, a truce that takes effort to keep."
+   },
+   {
+    "symbol": "A stone bench",
+    "meaning": "She sits still on a hard seat. The stillness suggests a stalemate, a pause where nothing moves forward."
+   },
+   {
+    "symbol": "A calm sea behind her",
+    "meaning": "The water stands for feeling, kept quiet behind her back. Emotions are present but held at a distance."
+   },
+   {
+    "symbol": "Rocks rising from the water",
+    "meaning": "The scattered rocks hint at obstacles under the calm surface. Avoiding a choice can leave hidden problems in place."
+   },
+   {
+    "symbol": "A crescent moon",
+    "meaning": "The moon points to instinct and what is half seen. It suggests that your intuition knows more than your blindfolded mind admits."
+   }
+  ],
+  "upright": "The Two of Swords shows a stalemate, a hard choice you are holding off, or a truce kept by not looking. At work it may appear as two options you keep weighing without deciding. In love and inner life it often means guarding your heart so tightly that nothing can reach it. Take off the blindfold for one honest look: list what each option really costs you.",
+  "reversed": "Reversed, the balance gives way. Information you avoided may come flooding in, or the strain of indecision may become too much to carry. Make the smallest clear choice you can today, and let that first move break the deadlock."
+ },
+ {
+  "number": 52,
+  "name": "Three of Swords",
+  "image": [
+   {
+    "symbol": "A single heart pierced by three swords",
+    "meaning": "The heart run through by blades is the clearest image of grief in the deck. It shows a painful truth that has struck home and cannot be unseen."
+   },
+   {
+    "symbol": "Three swords meeting at the center",
+    "meaning": "The three blades enter from different angles and meet inside the heart. Pain may come from more than one side, such as words, a loss and your own thoughts at once."
+   },
+   {
+    "symbol": "Heavy storm clouds",
+    "meaning": "The clouds fill the sky behind the heart. They show sorrow that colors the whole outlook for a while."
+   },
+   {
+    "symbol": "Slanting lines of rain",
+    "meaning": "The rain is grief allowed to fall. Like tears, it also washes the sky clear once it has passed."
+   },
+   {
+    "symbol": "Swords passing fully through",
+    "meaning": "The points come out below the heart, so the wound is complete. Once the hurt is fully felt, healing can start."
+   }
+  ],
+  "upright": "The Three of Swords speaks of heartbreak, grief or a painful truth coming to light. At work it may show up as a harsh critique or a falling out. In love it often marks a separation, a betrayal or words that hurt. Let yourself feel it, and tell one trusted person what happened instead of carrying it alone.",
+  "reversed": "Reversed, the pain may be fading, or it may be pushed down and left to ache in private. You can be slowly recovering, or replaying the hurt again and again. Write out what you still feel, then choose one small act that helps you let it go."
+ },
+ {
+  "number": 53,
+  "name": "Four of Swords",
+  "image": [
+   {
+    "symbol": "A knight's effigy lying on a tomb",
+    "meaning": "The carved figure at rest shows stillness and retreat. This is a pause for recovery, a time to lie down after struggle."
+   },
+   {
+    "symbol": "Hands joined in prayer",
+    "meaning": "The folded hands point to quiet reflection and inner peace. Rest here is active care for the spirit."
+   },
+   {
+    "symbol": "Three swords hanging on the wall",
+    "meaning": "These swords are set aside above the sleeper. Past battles are put down for now and no longer in hand."
+   },
+   {
+    "symbol": "One sword lying along the side of the tomb",
+    "meaning": "A single blade stays close to the knight. One concern or tool remains with you while you rest, ready for when you return."
+   },
+   {
+    "symbol": "A stained glass window",
+    "meaning": "The window shows a sacred, sheltered room. It suggests a sanctuary where you can recover away from the noise of the world."
+   }
+  ],
+  "upright": "The Four of Swords calls for rest, recovery and a deliberate pause. At work it may mean stepping back from a project, taking leave or simply getting proper sleep before the next push. In love and inner life it often asks for quiet time alone to restore your energy. Block out real time to rest this week, and protect it like an appointment.",
+  "reversed": "Reversed, rest is either refused or dragged on too long. You may be pushing through exhaustion, or you may feel restless and stuck after a long pause. Check honestly which it is, then either take the break you need or make one gentle move back into action."
+ },
+ {
+  "number": 54,
+  "name": "Five of Swords",
+  "image": [
+   {
+    "symbol": "A man smirking over his shoulder",
+    "meaning": "The figure in front looks back at the others with a sly expression. He has won, but his look suggests a victory gained at someone else's cost."
+   },
+   {
+    "symbol": "Swords gathered in his arms",
+    "meaning": "He holds blades he has collected from those he beat. Taking every sword can mean winning the fight and losing goodwill."
+   },
+   {
+    "symbol": "Two swords lying on the ground",
+    "meaning": "The dropped swords show defeat and surrender. Someone has given up the fight and walked away."
+   },
+   {
+    "symbol": "Two figures walking away",
+    "meaning": "The others turn their backs and leave, one with head bowed. They show the hurt and loss left behind by a harsh contest."
+   },
+   {
+    "symbol": "Jagged, torn clouds",
+    "meaning": "The broken clouds mark tension and unrest overhead. The conflict has stirred things up even after it ends."
+   },
+   {
+    "symbol": "Water at the shoreline",
+    "meaning": "The water behind the figures hints at feelings that sit beyond the fight. Emotional cost remains once the shouting is over."
+   }
+  ],
+  "upright": "The Five of Swords points to conflict, a hollow win or a fight where everyone loses something. At work it may show up as office politics, a won argument that leaves bad feeling, or a cutthroat contest. In love it often marks a quarrel where being right matters more than being close. Ask yourself whether this fight is worth what it costs, and let one battle go.",
+  "reversed": "Reversed, the conflict may be ending, or old resentment may linger under the surface. You may be ready to make peace, or you may be quietly keeping score. Reach out to repair one strained connection, even if you were not the one in the wrong."
+ },
+ {
+  "number": 55,
+  "name": "Six of Swords",
+  "image": [
+   {
+    "symbol": "A ferryman pushing a boat with a pole",
+    "meaning": "The standing figure guides the crossing with steady effort. Someone, or some part of you, is steering you toward safer ground."
+   },
+   {
+    "symbol": "A hunched, hooded passenger",
+    "meaning": "The bowed figure sits wrapped and quiet. It shows sorrow carried along on the way to recovery."
+   },
+   {
+    "symbol": "Six swords standing upright in the boat",
+    "meaning": "The swords travel with the passengers. You take your worries and lessons with you, even as you move away from trouble."
+   },
+   {
+    "symbol": "Rough water on one side, smooth water ahead",
+    "meaning": "The ripples near the boat give way to calmer water. This is a passage from turmoil toward peace."
+   },
+   {
+    "symbol": "A far shore with trees",
+    "meaning": "The distant land shows a destination that is calmer and greener. Better days may lie ahead once the crossing is made."
+   }
+  ],
+  "upright": "The Six of Swords shows a transition, a move away from difficulty toward calmer waters. At work it may appear as a change of role, a move or a gradual recovery after a hard stretch. In love and inner life it often means leaving a painful pattern behind, slowly and with care. Name what you are moving toward, and take one concrete step in that direction.",
+  "reversed": "Reversed, the crossing stalls or you feel pulled back toward the old shore. You may resist a needed change, or carry too much baggage to move freely. Decide which worry you can leave behind, and set it down before you go further."
+ },
+ {
+  "number": 56,
+  "name": "Seven of Swords",
+  "image": [
+   {
+    "symbol": "A man tiptoeing away",
+    "meaning": "The figure steps lightly and glances back. He moves with stealth, showing cunning, secrecy and a wish not to be caught."
+   },
+   {
+    "symbol": "Five swords carried in his arms",
+    "meaning": "He takes most of the blades by their edges. He is carrying off more than is his, and the awkward grip hints at a risky plan."
+   },
+   {
+    "symbol": "Two swords left standing in the ground",
+    "meaning": "Two blades remain behind. Something is left undone, or a plan has a gap that may later be found."
+   },
+   {
+    "symbol": "A camp of tents with flags",
+    "meaning": "The tents behind him show the group he is slipping away from. The card speaks of acting alone, apart from others."
+   },
+   {
+    "symbol": "A sly, sideways look",
+    "meaning": "His face is turned back over his shoulder with a half smile. It points to cleverness that may slide into deception."
+   }
+  ],
+  "upright": "The Seven of Swords speaks of strategy, stealth or getting away with something. At work it may show up as working around the rules, guarding your ideas, or noticing someone who is not being straight with you. In love it often warns of secrecy or half truths. Look at where you or others are cutting corners, and choose the honest route even if it is slower.",
+  "reversed": "Reversed, secrets may come out, or you may feel the weight of a plan that was not quite fair. It can also mean you stop trying to do everything alone. Come clean about one thing you have been hiding, or ask for the help you need."
+ },
+ {
+  "number": 57,
+  "name": "Eight of Swords",
+  "image": [
+   {
+    "symbol": "A blindfolded woman",
+    "meaning": "She cannot see her surroundings. Much of her trap comes from what she cannot or will not see."
+   },
+   {
+    "symbol": "Bound arms and body",
+    "meaning": "The cords wrap her upper body, but her feet are free. She can still walk out, even if she feels stuck."
+   },
+   {
+    "symbol": "Eight swords planted around her",
+    "meaning": "The swords form a loose fence, and there are gaps between them. They stand for the thoughts and fears that seem to hem you in."
+   },
+   {
+    "symbol": "Wet, marshy ground",
+    "meaning": "The soggy ground under her feet shows feelings that make it hard to move. Fear and doubt can make each step feel heavy."
+   },
+   {
+    "symbol": "A castle on a rocky height behind her",
+    "meaning": "The distant castle stands for safety and home. A way back exists even when you cannot see it."
+   }
+  ],
+  "upright": "The Eight of Swords shows feeling trapped, powerless or boxed in, often more by your own thoughts than by real walls. At work it may appear as believing you have no options. In love and inner life it often looks like fear keeping you in a stuck place. Write down three choices you do have, however small, and test the easiest one.",
+  "reversed": "Reversed, the bonds begin to loosen. You may start to see the gaps in the fence and step out, or you may feel your fears pressing even harder. Name the belief that keeps you stuck, then question whether it is really true."
+ },
+ {
+  "number": 58,
+  "name": "Nine of Swords",
+  "image": [
+   {
+    "symbol": "A woman sitting up in bed with her face in her hands",
+    "meaning": "She has woken in the dark, overwhelmed. This is the image of worry, sleeplessness and fear at its peak."
+   },
+   {
+    "symbol": "Nine swords lined up across the dark wall",
+    "meaning": "The swords hang over her but do not touch her. They stand for anxious thoughts that loom large in the night."
+   },
+   {
+    "symbol": "A black background",
+    "meaning": "The darkness fills the room. Fears often feel biggest when you are alone with them at night."
+   },
+   {
+    "symbol": "A quilt patterned with roses and small signs",
+    "meaning": "The quilt carries roses and markings that soften the scene. Comfort and wider order are close by, even when you cannot feel them."
+   },
+   {
+    "symbol": "A carved wooden bed",
+    "meaning": "The solid bed still supports her. You are held by more stability than your mind admits in that moment."
+   }
+  ],
+  "upright": "The Nine of Swords points to anxiety, worry and sleepless nights. At work it may appear as dread about a deadline or replaying a mistake. In love and inner life it often means fears that grow larger in your head than in real life. Write your worries down before bed, and share them with someone you trust in daylight.",
+  "reversed": "Reversed, the worry may ease as you face it, or it may sink deeper and stay hidden. You may be close to seeing that the fear was bigger than the threat. If the distress feels heavy or long lasting, reach out to a trusted person or a qualified professional for support."
+ },
+ {
+  "number": 59,
+  "name": "Ten of Swords",
+  "image": [
+   {
+    "symbol": "A figure lying face down",
+    "meaning": "The fallen figure marks the end of a cycle. Something has fully run its course and cannot go on as it was."
+   },
+   {
+    "symbol": "Ten swords standing in a row above the body",
+    "meaning": "Ten blades show that the ending is complete. Nothing more can fall, so the only way left is up."
+   },
+   {
+    "symbol": "A black sky above",
+    "meaning": "The dark sky marks the low point. This is the darkest hour before change."
+   },
+   {
+    "symbol": "A band of light at the horizon",
+    "meaning": "The light on the horizon hints at a coming dawn. A new beginning often follows close behind a hard ending."
+   },
+   {
+    "symbol": "Calm, still water",
+    "meaning": "The quiet water behind the figure shows that the storm has passed. Peace may come once you accept what has ended."
+   }
+  ],
+  "upright": "The Ten of Swords marks a painful ending, a rock bottom or the final close of a situation. At work it may show up as a project or role that clearly cannot continue. In love and inner life it often means a chapter is fully over. Accept that this part is finished, and choose one small thing to begin again with.",
+  "reversed": "Reversed, recovery is starting, or you may resist letting the ending be final. You can be getting up slowly, or reopening an old wound. Stop going back over what is done, and put your energy into the first step of what comes next."
+ },
+ {
+  "number": 60,
+  "name": "Page of Swords",
+  "image": [
+   {
+    "symbol": "A young figure holding a sword upright with both hands",
+    "meaning": "The page grips the sword with alert energy. This shows a quick, curious mind eager to use new ideas."
+   },
+   {
+    "symbol": "A head turned to look back over the shoulder",
+    "meaning": "The page watches in another direction from the way the body faces. It shows vigilance, curiosity and a mind always scanning."
+   },
+   {
+    "symbol": "Wind-blown hair",
+    "meaning": "The hair streams in the breeze. Ideas are moving fast and things may change quickly."
+   },
+   {
+    "symbol": "A flock of birds high in the sky",
+    "meaning": "The birds stand for thoughts and messages in motion. News and ideas may arrive from far off."
+   },
+   {
+    "symbol": "Rolling clouds behind",
+    "meaning": "The clouds show a changeable mood around the page. Clear plans can still meet shifting conditions."
+   },
+   {
+    "symbol": "Rough, uneven ground",
+    "meaning": "The page stands on broken ground. Inexperience may make footing uncertain, so care is needed."
+   }
+  ],
+  "upright": "The Page of Swords brings curiosity, new ideas and a hunger to learn and speak up. At work it may appear as a fresh project, research, or a sharp young colleague. In love and inner life it often asks for honest talk and clear questions. Ask the question you have been holding back, and listen closely to the answer.",
+  "reversed": "Reversed, the quick mind may turn scattered, nosy or harsh. You may talk more than you think, or spread news before checking it. Pause before you speak, and follow through on one idea before chasing the next."
+ },
+ {
+  "number": 61,
+  "name": "Knight of Swords",
+  "image": [
+   {
+    "symbol": "An armored knight charging forward",
+    "meaning": "The rider leans into full speed. This shows drive, ambition and action taken fast and with force."
+   },
+   {
+    "symbol": "A sword raised high",
+    "meaning": "The blade lifted overhead signals readiness to strike. It shows a mind set on its goal and eager to fight for it."
+   },
+   {
+    "symbol": "A galloping horse at full stretch",
+    "meaning": "The horse races with legs stretched out. The speed is thrilling but may leave little time to think."
+   },
+   {
+    "symbol": "A plume streaming from the helmet",
+    "meaning": "The plume flies back in the wind. Momentum is strong, and it carries the knight onward."
+   },
+   {
+    "symbol": "Wind-torn clouds",
+    "meaning": "The clouds are ripped and driven across the sky. Change is moving fast all around."
+   },
+   {
+    "symbol": "Bent trees",
+    "meaning": "The trees lean hard in the wind. They show the strong force of this energy, which can sweep aside whatever is in its path."
+   }
+  ],
+  "upright": "The Knight of Swords rushes in with ambition, speed and fierce focus. At work it may show up as a burst of action, a bold pitch or a push to finish fast. In love it often means direct words and quick moves, sometimes before the other person is ready. Channel the drive, but check your plan once before you charge.",
+  "reversed": "Reversed, the speed turns reckless or stalls. You may act rashly, speak too bluntly, or feel your energy scattered with no clear target. Slow down, pick one goal, and think through the impact of your words before you send them."
+ },
+ {
+  "number": 62,
+  "name": "Queen of Swords",
+  "image": [
+   {
+    "symbol": "A queen in profile holding an upright sword",
+    "meaning": "She holds the blade straight up with a steady hand. This shows clear judgment, honesty and a mind that will not bend."
+   },
+   {
+    "symbol": "An open hand raised forward",
+    "meaning": "Her other hand reaches out in welcome. She offers clarity and fairness to those who come honestly."
+   },
+   {
+    "symbol": "A crown",
+    "meaning": "The crown marks her authority. Her power comes from wisdom and clear sight."
+   },
+   {
+    "symbol": "A winged child's head carved on the throne",
+    "meaning": "The cherub on the throne points to the soul and gentler feeling. Her sharpness rests on a base of care."
+   },
+   {
+    "symbol": "A single bird in the sky",
+    "meaning": "The lone bird stands for clear thought and a wide view. She sees things from above and on her own terms."
+   },
+   {
+    "symbol": "Clouds gathered low behind her",
+    "meaning": "The clouds sit below her head. She keeps her mind clear even while troubles gather around her."
+   }
+  ],
+  "upright": "The Queen of Swords brings clear thinking, honesty and fair boundaries. At work she may show up as a sharp editor, a fair manager, or your own ability to cut to what matters. In love and inner life she often asks you to speak plainly and to learn from past pain. Say what you need in one clear, kind sentence.",
+  "reversed": "Reversed, her clarity can turn cold, bitter or overly critical. You may judge harshly, hold on to old hurts, or lose your clear view to emotion. Soften your words, and check whether past pain is shaping your view of the present."
+ },
+ {
+  "number": 63,
+  "name": "King of Swords",
+  "image": [
+   {
+    "symbol": "A king seated facing forward",
+    "meaning": "He faces you directly. This shows authority, judgment and a readiness to look at the facts head on."
+   },
+   {
+    "symbol": "A sword held upright and slightly tilted",
+    "meaning": "The raised blade stands for truth, law and decision. He uses his mind to rule and to decide fairly."
+   },
+   {
+    "symbol": "A tall throne back carved with butterflies and crescents",
+    "meaning": "The butterflies point to change of the soul and the crescents to cycles. His firm rule sits on an awareness that all things change."
+   },
+   {
+    "symbol": "A crown",
+    "meaning": "The crown marks command and responsibility. His power comes from clear thinking and sound choices."
+   },
+   {
+    "symbol": "Two birds in the sky",
+    "meaning": "The birds stand for thoughts in flight. They suggest a mind that can rise above and see the whole picture."
+   },
+   {
+    "symbol": "Low clouds and small trees behind",
+    "meaning": "The clouds and trees sit below his eye line. He stays calm and above the shifting moods of the scene."
+   }
+  ],
+  "upright": "The King of Swords brings clear authority, fairness and sound judgment. At work he may appear as a firm decision maker, a mentor with high standards, or your own ability to lead with logic. In love and inner life he often asks for honesty and steady principles over passing feelings. Base your next big choice on the facts, and explain your reasons clearly.",
+  "reversed": "Reversed, his power can turn rigid, cold or controlling. You may use logic to win instead of to understand, or abuse your position. Listen to the people your decision affects before you finalize it."
+ },
+ {
+  "number": 64,
+  "name": "Ace of Pentacles",
+  "image": [
+   {
+    "symbol": "A hand reaching out of a cloud",
+    "meaning": "The hand from the cloud is the gift that comes from beyond you, offered freely. In the Golden Dawn reading of the Aces, it is the raw seed of the whole suit given at once."
+   },
+   {
+    "symbol": "A single large pentacle resting on the open palm",
+    "meaning": "The coin marked with a five-pointed star stands for solid value: money, health, skill and the body itself. Its being held out on a flat palm says the chance is real and within reach."
+   },
+   {
+    "symbol": "Rays of light around the hand",
+    "meaning": "The short rays show the offer is charged and blessed. Something small and practical carries more promise than it first seems."
+   },
+   {
+    "symbol": "A flowering garden below",
+    "meaning": "The cultivated garden is a place where care pays off over time. It points to growth that comes from tending, season after season."
+   },
+   {
+    "symbol": "An arch cut through the hedge",
+    "meaning": "The opening in the hedge is a doorway out of the safe garden into wider land. Waite read it as the way the gift can lead you beyond comfort once you put it to use."
+   },
+   {
+    "symbol": "Dark open sky",
+    "meaning": "The empty sky around the hand leaves all the space to the one coin. Nothing else is promised yet, only this single solid start."
+   }
+  ],
+  "upright": "The Ace of Pentacles marks a new, practical beginning: an offer, a seed of money, work or health that you can hold in your hand. At work it may arrive as a job, a client or a skill worth building, and in love as steady, grounded affection rather than fireworks. Inside, it often feels like calm confidence that you can make something real. Take the offer seriously and give it one concrete first step this week.",
+  "reversed": "Reversed, the coin slips from the hand: a chance may be missed, delayed or spent before it can grow. You may be chasing comfort or quick gain instead of planting something lasting. Look at one opportunity you set aside and ask what small, steady action would bring it back to life."
+ },
+ {
+  "number": 65,
+  "name": "Two of Pentacles",
+  "image": [
+   {
+    "symbol": "A young man dancing on one foot",
+    "meaning": "His light, shifting step shows a person keeping things in motion. Waite saw him as someone handling life with a cheerful, flexible touch."
+   },
+   {
+    "symbol": "A very tall hat",
+    "meaning": "The tall, odd hat gives him the air of a street performer. Juggling is his trade, and his mood stays playful under pressure."
+   },
+   {
+    "symbol": "Two pentacles, one in each hand",
+    "meaning": "The two coins are two demands that both need attention: two jobs, two bills, two priorities. Holding both at once is the whole task of the card."
+   },
+   {
+    "symbol": "A looping band joining the two coins in a figure eight",
+    "meaning": "The endless loop links the pentacles in a sign of continuous flow. As long as the motion keeps going, the balance holds."
+   },
+   {
+    "symbol": "Ships riding high waves behind him",
+    "meaning": "The rolling sea and tossing ships show that the wider world is unsteady. Ups and downs go on in the background while he keeps his footing."
+   }
+  ],
+  "upright": "The Two of Pentacles is the art of juggling: keeping two needs in play while life moves under you. At work you may be managing several tasks or shifting schedules, and in love you may be balancing a relationship with everything else on your plate. Inside, it often asks for a light, adaptable mood instead of rigid control. Write down the two things you are balancing and decide how much time each gets this week.",
+  "reversed": "Reversed, the juggling gets messy: too many balls in the air, dropped tasks or a feeling of being stretched thin. You may be saying yes to everything or freezing between choices. Set one thing down on purpose so the rest can stay in motion."
+ },
+ {
+  "number": 66,
+  "name": "Three of Pentacles",
+  "image": [
+   {
+    "symbol": "A craftsman standing on a bench inside a church",
+    "meaning": "The worker raised on the bench is the skilled maker at his task. Waite read him as a skilled carver whose talent earns him a place in a great building."
+   },
+   {
+    "symbol": "Two figures beside a pillar, one holding a drawn plan",
+    "meaning": "The robed figures who stand by with a plan are the patrons and planners. Their meeting with the craftsman shows that good work comes from skill and vision joined together."
+   },
+   {
+    "symbol": "Three pentacles set in the stone arch above",
+    "meaning": "The three coins are carved into the building itself. The work is lasting and becomes part of something larger than one person."
+   },
+   {
+    "symbol": "A small cross in a circle carved beneath the pentacles",
+    "meaning": "The carved device under the coins adds a sacred note to the labor. It suggests that honest craft can be a kind of devotion."
+   },
+   {
+    "symbol": "Pointed Gothic arches",
+    "meaning": "The church arches show a large, shared project that takes many hands to build. The setting gives the work dignity and purpose."
+   },
+   {
+    "symbol": "Brick wall at the top of the card",
+    "meaning": "The laid bricks show structure built piece by piece. Every course rests on the one below it."
+   }
+  ],
+  "upright": "The Three of Pentacles is skilled work recognized and done well with others. At work it often shows up as teamwork, a project where your craft is valued, or a mentor who sees your ability. In love it can mean two people building something together with care and patience, and inside it is the quiet pride of doing a thing properly. Ask for feedback from someone whose judgment you trust and fold it into your next step.",
+  "reversed": "Reversed, the team falls out of step: poor communication, sloppy work or a craftsman who is not heard. You may be working alone when you need help, or cutting corners to finish. Sit down with the people involved and agree on one clear plan before you build further."
+ },
+ {
+  "number": 67,
+  "name": "Four of Pentacles",
+  "image": [
+   {
+    "symbol": "A crowned figure standing still and facing forward",
+    "meaning": "The rigid, square stance shows someone who has gained a place and will not move from it. Waite saw him as a man attached to what he holds."
+   },
+   {
+    "symbol": "A pentacle clutched tightly against the chest",
+    "meaning": "Holding the coin over the heart shows feeling bound up with possession. Security comes first, sometimes before warmth."
+   },
+   {
+    "symbol": "A pentacle balanced on top of the crown",
+    "meaning": "The coin on his head shows that his thoughts are full of what he owns. His mind is occupied with keeping and guarding."
+   },
+   {
+    "symbol": "Two pentacles pinned under his feet",
+    "meaning": "Standing on two coins means he rests on his holdings and does not step off them. He is grounded and also stuck in place."
+   },
+   {
+    "symbol": "A city skyline behind him",
+    "meaning": "The town at his back shows the wider world of trade and people that he keeps behind him. He holds himself apart from its flow."
+   }
+  ],
+  "upright": "The Four of Pentacles is holding on: security, saving, protecting what you have built. At work you may be guarding your position or resources, and in love you may want stability so much that you keep your heart guarded too. Inside, it often feels like a need for control that brings both safety and tension. Name one thing you are gripping out of fear and loosen your hold on it a little.",
+  "reversed": "Reversed, the grip either tightens into fear of any loss or lets go too fast. You may be hoarding time, things or feelings, or spending without care to escape that pressure. Look for a middle path, keeping what truly protects you and releasing one thing that only weighs you down."
+ },
+ {
+  "number": 68,
+  "name": "Five of Pentacles",
+  "image": [
+   {
+    "symbol": "A man walking on crutches",
+    "meaning": "The man on crutches shows hardship in the body and in means. Waite described two poor travelers in trouble, and he is the wounded one who keeps moving."
+   },
+   {
+    "symbol": "A woman wrapped in a ragged shawl",
+    "meaning": "Her bowed, covered form shows cold and want. She walks on with her head down, focused only on getting through."
+   },
+   {
+    "symbol": "A lit window with five pentacles",
+    "meaning": "The bright window shows help and warmth close at hand. The travelers walk past it, which is the heart of the card: aid may be near and unseen."
+   },
+   {
+    "symbol": "Branching lines joining the pentacles in the window",
+    "meaning": "The glass is set like a growing tree that links the coins. Support and connection still exist, built into the place they pass by."
+   },
+   {
+    "symbol": "A wall of dark stone beside them",
+    "meaning": "The heavy wall around the window marks a shelter that seems closed off. Feeling shut out can be as hard as the hardship itself."
+   },
+   {
+    "symbol": "Pale, empty ground under their feet",
+    "meaning": "The bare open ground shows exposure, with nothing to rest on. They are out in the cold and on their own."
+   }
+  ],
+  "upright": "The Five of Pentacles speaks of hard times: lack, worry about money or health, or feeling left out in the cold. At work it may show up as a loss or a lean stretch, and in love as loneliness even beside someone. Inside, it often brings the sense that no one would help even if you asked. Notice where help is already lit up nearby and ask for it plainly.",
+  "reversed": "Reversed, the cold begins to ease: a way back in may appear, or you may finally accept help. It can also mean the hardship has turned inward into shame that keeps you outside. Tell one trusted person what you are facing so you do not walk past the window alone."
+ },
+ {
+  "number": 69,
+  "name": "Six of Pentacles",
+  "image": [
+   {
+    "symbol": "A well-dressed merchant standing between two kneeling figures",
+    "meaning": "The merchant in a fine robe is the one with something to give. Waite read him as a man of means who shares what he has."
+   },
+   {
+    "symbol": "A pair of scales held level in one hand",
+    "meaning": "The balanced scales show fairness and measure. Giving and receiving are weighed so the exchange stays just."
+   },
+   {
+    "symbol": "Coins falling from his other hand to a kneeling man",
+    "meaning": "The coins dropping into a waiting hand show generosity in action. One person receives now, while the other waits."
+   },
+   {
+    "symbol": "Two kneeling figures in poor cloaks, one with a patch",
+    "meaning": "The patched, kneeling figures show need and the humility of asking. They remind you that you may stand on either side of this exchange at different times."
+   },
+   {
+    "symbol": "Six pentacles across the sky",
+    "meaning": "The six coins hang above the scene in two sides around the center. Wealth is in circulation, flowing from one person to another."
+   },
+   {
+    "symbol": "A town in the background",
+    "meaning": "The buildings behind show the social world where giving takes place. Charity and trade are part of community life."
+   }
+  ],
+  "upright": "The Six of Pentacles is fair exchange: giving, receiving and the balance between them. At work it may show up as support from a mentor, a fair payment or a chance to help someone starting out. In love it asks whether both people give and receive in equal measure, and inside it often brings gratitude. Give something useful this week, time, skill or attention, with no strings attached.",
+  "reversed": "Reversed, the scales tip: help may come with strings, giving may turn into control, or you may only give and never receive. Debts and favors can start to feel uneven. Look honestly at one relationship and restore the balance by asking for what you need or offering what you owe."
+ },
+ {
+  "number": 70,
+  "name": "Seven of Pentacles",
+  "image": [
+   {
+    "symbol": "A young man leaning on a hoe",
+    "meaning": "The worker resting his chin on his hands over the tool has paused his labor. Waite saw him pondering his crop, measuring what his work has earned."
+   },
+   {
+    "symbol": "His long, still gaze at the vine",
+    "meaning": "The steady look shows assessment more than joy. He weighs whether the result is worth the effort."
+   },
+   {
+    "symbol": "Six pentacles growing on a leafy bush",
+    "meaning": "The coins hang on the vine like ripening fruit. Value grows slowly, and it needs time and tending."
+   },
+   {
+    "symbol": "One pentacle lying apart at his feet",
+    "meaning": "The single coin set apart from the bush is the part that is his alone. It may stand for what is already gathered, or for a choice about where to place the next effort."
+   },
+   {
+    "symbol": "Tilled ground under the bush and his feet",
+    "meaning": "The worked soil shows that this growth came from labor. The harvest rests on what he planted earlier."
+   }
+  ],
+  "upright": "The Seven of Pentacles is the pause to review your long-term efforts and judge whether they are growing. At work it may show up as a check-in on a project, a slow return or a question about whether to stay the course. In love it can mean looking at what you have built together and what still needs care, and inside it often brings patience mixed with doubt. Set a fair date to judge your results, and keep tending until then.",
+  "reversed": "Reversed, patience wears thin: you may feel your work is not paying off, or you may be pouring effort into something that cannot grow. Impatience can make you pull up the crop too early. Decide clearly whether to change your method or let this one go."
+ },
+ {
+  "number": 71,
+  "name": "Eight of Pentacles",
+  "image": [
+   {
+    "symbol": "A craftsman bent over his work on a bench",
+    "meaning": "The worker hunched over his task is the apprentice deep in practice. Waite saw him as a stone carver whose finished pieces show his growing skill."
+   },
+   {
+    "symbol": "A hammer and chisel in his hands",
+    "meaning": "The tools in use show skill earned through repetition. Each strike builds his craft as well as the coin."
+   },
+   {
+    "symbol": "A pentacle being carved on his lap",
+    "meaning": "The unfinished coin he holds is the work at hand. Attention stays on this one piece, done well."
+   },
+   {
+    "symbol": "Six finished pentacles hung on a post",
+    "meaning": "The row of completed coins displays his progress. Steady effort adds up into a body of work."
+   },
+   {
+    "symbol": "One more pentacle lying on the ground",
+    "meaning": "The coin waiting at his feet is the next task in line. The practice continues past today."
+   },
+   {
+    "symbol": "A small town in the distance",
+    "meaning": "The far-off town shows he has stepped away from busy life to focus. His world for now is the bench and the tools."
+   }
+  ],
+  "upright": "The Eight of Pentacles is diligent practice: learning a craft and improving it by doing the work again and again. At work it may show up as training, a new skill or quiet pride in quality. In love it can mean putting steady, everyday effort into a relationship, and inside it often brings the calm of focus. Choose one skill and set aside a regular time to practice it.",
+  "reversed": "Reversed, the work loses its care: repetition without growth, perfectionism or effort spent on the wrong goal. You may feel bored or stuck in a grind. Step back, ask what you actually want to master, and point your effort there."
+ },
+ {
+  "number": 72,
+  "name": "Nine of Pentacles",
+  "image": [
+   {
+    "symbol": "A woman standing alone in a garden",
+    "meaning": "The woman at ease in her own grounds shows self-made comfort. Waite described her as a woman in a vineyard, enjoying the good things of her own estate."
+   },
+   {
+    "symbol": "A hooded bird resting on her gloved hand",
+    "meaning": "The trained falcon shows discipline and self-control. Her ease comes from mastery of her own desires."
+   },
+   {
+    "symbol": "A long robe patterned with flowers",
+    "meaning": "The richly worked robe shows refinement and the pleasure of beauty. She has time and means to enjoy grace."
+   },
+   {
+    "symbol": "Nine pentacles gathered among the vines",
+    "meaning": "The coins stacked in the growing plants show wealth that has ripened in place. Abundance surrounds her without effort in this moment."
+   },
+   {
+    "symbol": "Thick vines and bushes around her",
+    "meaning": "The full growth shows a harvest that came from long care. What was planted earlier now flourishes."
+   },
+   {
+    "symbol": "Two trees and a building on the far right",
+    "meaning": "The trees and the house beyond the garden show a secure home. She stands in what she has made her own."
+   }
+  ],
+  "upright": "The Nine of Pentacles is self-made comfort: independence, ease and enjoyment of what your effort has earned. At work it may show up as recognition, freedom in how you work or the reward of discipline. In love it can mean feeling whole on your own, so that you choose a partner from fullness rather than need. Take time to enjoy something you built, and let yourself feel proud of it.",
+  "reversed": "Reversed, the garden feels empty or fragile: you may be relying on others for a sense of worth, or overspending to look secure. Comfort can turn into isolation. Ask yourself what would make you feel steady from the inside, and put your care there."
+ },
+ {
+  "number": 73,
+  "name": "Ten of Pentacles",
+  "image": [
+   {
+    "symbol": "An old man with white hair seated at the left",
+    "meaning": "The elder at the edge of the scene is the head of the family. Waite described an old man under an archway, the root of a lasting house."
+   },
+   {
+    "symbol": "Two dogs beside the figures",
+    "meaning": "The dogs show loyalty and the protection that a home provides. They join the old to the young across the scene."
+   },
+   {
+    "symbol": "A man and a woman under the arch",
+    "meaning": "The couple in the middle ground are the living generation. They carry the family and its fortunes forward."
+   },
+   {
+    "symbol": "A large archway",
+    "meaning": "The arch is the gateway into the family's home. It marks the passage from one generation to the next."
+   },
+   {
+    "symbol": "A tall tower in the background",
+    "meaning": "The tower shows lasting walls and settled property. The household is built to last beyond one life."
+   },
+   {
+    "symbol": "Ten pentacles set in the pattern of the Tree of Life",
+    "meaning": "The coins are placed over the whole scene in the shape of the Kabbalistic tree. Wealth and spirit are woven into the family's daily life."
+   }
+  ],
+  "upright": "The Ten of Pentacles is lasting security: family, home, inheritance and what you build to pass on. At work it may show up as a stable role, a family business or a long-term plan bearing fruit. In love it often speaks of commitment, shared roots and belonging, and inside it brings a sense of being part of something larger. Think about what you want to leave behind and take one step toward it.",
+  "reversed": "Reversed, the foundations shake: family tension, disputes over shared resources or a feeling that stability is out of reach. You may also feel tied to traditions that no longer fit. Talk openly with one family member about what matters to each of you."
+ },
+ {
+  "number": 74,
+  "name": "Page of Pentacles",
+  "image": [
+   {
+    "symbol": "A young man standing still in a field",
+    "meaning": "The youth standing calmly is the student of the suit. Waite saw him as someone slow and careful, absorbed in study."
+   },
+   {
+    "symbol": "A pentacle raised on both hands before his eyes",
+    "meaning": "He lifts the coin and gazes at it with full attention. The card shows fascination with learning and with what something could become."
+   },
+   {
+    "symbol": "A soft cap with a long trailing end",
+    "meaning": "His headdress is the dress of a young page. It marks him as new to the work, still at the start."
+   },
+   {
+    "symbol": "A field scattered with flowers",
+    "meaning": "The blooming ground shows fertile conditions. This is a good place to plant something new."
+   },
+   {
+    "symbol": "A grove of trees on the left",
+    "meaning": "The trees show growth that comes over time. What the page studies now can mature in later seasons."
+   },
+   {
+    "symbol": "A mountain on the far right",
+    "meaning": "The distant peak is a goal still ahead. It reminds him that his study points to future achievement."
+   }
+  ],
+  "upright": "The Page of Pentacles is the eager student: curiosity, practical learning and the first steps toward a goal. At work it may show up as a course, a new role or news of an opportunity. In love it can mean a slow, sincere start built on loyalty, and inside it often brings a fresh wish to master something useful. Pick one thing you want to learn and make a simple, realistic plan to begin.",
+  "reversed": "Reversed, study stalls: you may dream about a plan without acting on it, or lose focus and drift. Laziness or worry about doing it wrong can keep the coin in the air. Commit to one small task today and finish it."
+ },
+ {
+  "number": 75,
+  "name": "Knight of Pentacles",
+  "image": [
+   {
+    "symbol": "A knight sitting still on a heavy dark horse",
+    "meaning": "Unlike the other knights, he does not charge. Waite read him as a figure of patient, dutiful work, slow to move and hard to stop."
+   },
+   {
+    "symbol": "A pentacle held out in his hand",
+    "meaning": "He studies the coin carefully before moving. Every step is weighed against its practical value."
+   },
+   {
+    "symbol": "Sprigs of leaves on his helmet and on the horse's head",
+    "meaning": "The green sprays tie the knight to growth and the tended land. His strength comes from patient cultivation."
+   },
+   {
+    "symbol": "A full suit of armor",
+    "meaning": "The heavy armor shows protection, duty and endurance. He is equipped for long, careful work instead of speed."
+   },
+   {
+    "symbol": "Open ground and low hills",
+    "meaning": "The broad, quiet land around him is a field to be worked. The scene favors steady progress over adventure."
+   },
+   {
+    "symbol": "A clump of trees on the right",
+    "meaning": "The small grove shows growth that comes slowly. The knight is in no hurry."
+   }
+  ],
+  "upright": "The Knight of Pentacles is steady effort: patience, reliability and doing the work properly. At work it may show up as routine, careful planning or a long project that you see through to the end. In love it can mean a loyal partner who shows care through consistent action, and inside it often brings a calm wish for order. Choose one task you have put off and work on it a little each day.",
+  "reversed": "Reversed, steadiness slips into stalling or stubbornness: routine turns dull, or caution keeps you from moving at all. Too much rest can look like progress. Change one habit that feels stuck, and set a small deadline to get moving again."
+ },
+ {
+  "number": 76,
+  "name": "Queen of Pentacles",
+  "image": [
+   {
+    "symbol": "A crowned queen seated with her head bowed",
+    "meaning": "The queen looks down with gentle attention at what she holds. Waite read her as wise and generous, with a serious, thoughtful mind."
+   },
+   {
+    "symbol": "A pentacle held in her lap with both hands",
+    "meaning": "She cradles the coin like something to be cared for. Her wealth is used for nurture and for keeping others safe."
+   },
+   {
+    "symbol": "A carved stone throne",
+    "meaning": "The richly worked throne shows comfort and lasting security. She rules from a place of steady abundance."
+   },
+   {
+    "symbol": "An arch of flowers and leaves overhead",
+    "meaning": "The flowering growth framing her shows fertility and beauty. Her care makes everything around her flourish."
+   },
+   {
+    "symbol": "Low hills behind her on the left",
+    "meaning": "The distant hills show open land that she tends. Her care reaches beyond her own throne."
+   },
+   {
+    "symbol": "Ground thick with grass and flowers",
+    "meaning": "The lush ground shows a home and garden well kept. Practical care is her gift."
+   }
+  ],
+  "upright": "The Queen of Pentacles is practical care: warmth, generosity and a well-run, comfortable life. At work she may show up as someone who manages well and looks after the team, or as your own skill at keeping things running. In love she brings nurture, loyalty and a home that feels safe, and inside she offers grounded calm. Take care of one practical need for yourself or someone you love today.",
+  "reversed": "Reversed, care tips into imbalance: you may give so much that you neglect yourself, or worry about security until it crowds out warmth. Home or work may feel cluttered and heavy. Give yourself the same care you give others, starting with rest."
+ },
+ {
+  "number": 77,
+  "name": "King of Pentacles",
+  "image": [
+   {
+    "symbol": "A crowned king seated on his throne",
+    "meaning": "The king sits relaxed and at ease with his success. Waite read him as brave, capable and secure in his wealth."
+   },
+   {
+    "symbol": "A pentacle resting under his left hand",
+    "meaning": "He holds the coin calmly at his side. His wealth is in his keeping without anxious clutching."
+   },
+   {
+    "symbol": "A scepter topped with an orb in his right hand",
+    "meaning": "The scepter shows authority over worldly affairs. He governs what he owns with confidence."
+   },
+   {
+    "symbol": "Horned heads carved at the top of the throne",
+    "meaning": "The beasts with horns at the throne's corners show strength, patience and steady will. His power is firm and slow to move."
+   },
+   {
+    "symbol": "A richly patterned robe",
+    "meaning": "The robe covered in dense growth shows abundance that seems to grow out of the king himself. His prosperity is part of who he is."
+   },
+   {
+    "symbol": "An armored foot at the base of the throne",
+    "meaning": "The armor showing beneath the robe hints at past struggle under present comfort. He earned his ease through effort."
+   },
+   {
+    "symbol": "A castle and a wall behind him",
+    "meaning": "The castle and garden wall show a secure, well-built estate. The world he rules is ordered and protected."
+   }
+  ],
+  "upright": "The King of Pentacles is mature success: stability, resourcefulness and the skill to make things last. At work he may show up as a leader who builds solid results, or as your own talent for running things well. In love he brings commitment, protection and generosity, and inside he offers quiet confidence. Use your experience to guide someone else or to put one lasting structure in place.",
+  "reversed": "Reversed, success can turn rigid: too much focus on status or control, or stubborn ways that block growth. You may chase security until it costs warmth. Ask what your wealth or skill is for, and spend some of your effort on people instead of only on results."
+ }
+]

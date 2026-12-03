@@ -18,11 +18,14 @@
     "./svg": "./src/svg.ts",
     "./tarot-data.json": "./src/tarot-data.json",
     "./swisseph.wasm": "./src/vendor/swisseph.wasm",
-    "./ephe/*": "./vendor/swisseph/ephe/*"
+    "./ephe/*": "./vendor/swisseph/ephe/*",
+    "./tarot-study": "./src/tarot-study.ts"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build:engine": "node scripts/build-engine.mjs"
   },
-  "engines": { "node": ">=22.6" }
+  "engines": {
+    "node": ">=22.6"
+  }
 }
