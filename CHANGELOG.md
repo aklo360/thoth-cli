@@ -18,6 +18,7 @@ All notable changes to thoth-cli will be documented in this file.
 
 ### Fixed
 
+- Engine commands and API: a birth given as a clock time before the zone had standard time is read on the birthplace's own local mean time, as thoth-cli 0.2.28 does (Ulm, 14 March 1879, 11:30 is 10:50:03 UTC). `utcToZoned` takes an optional fixed offset for this.
 - Engine: `zonedTimeToUtc(date, time, timeZone, longitude)` takes the birthplace's longitude. For a date before the zone had standard time it then uses the place's own local mean time; without it the zone's reference city is used, as before. Einstein in Ulm, 1879: 10:50:03 UTC with the longitude, 10:36:32 without. Callers (Ask Sophy) must pass the longitude to get the corrected time.
 
 ## [0.2.28] - 2026-12-03

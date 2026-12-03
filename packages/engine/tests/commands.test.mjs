@@ -55,7 +55,8 @@ test('chart before standard time uses the zone\'s exact local mean time',()=>{
   const want=ref('chart_1879'),got=cmd.chart({utc:'1879-03-14T11:30:00+00:53',timezone:'Europe/Berlin',lat:48.4011,lng:9.9876});
   same(got,want,'chart_1879',{skip:['location','aspects','datetime']});sameAspects(got.aspects,want.aspects,['planet1','planet2','aspect'],8,'chart_1879.aspects');
   const clock=cmd.chart({date:'1879-03-14',time:'11:30',timezone:'Europe/Berlin',lat:48.4011,lng:9.9876,full:true});
-  assert.equal(clock.full.subject.iso_formatted_local_datetime,'1879-03-14T11:30:00+00:53:28');assert.deepEqual(clock.datetime,{year:1879,month:3,day:14,hour:11,minute:30});
+  // Given as a clock time, the chart runs on Ulm's own local mean time (9.9876 degrees east is +0:39:57), as thoth-cli 0.2.28 does.
+  assert.equal(clock.full.subject.iso_formatted_local_datetime,'1879-03-14T11:30:00+00:39:57');assert.equal(clock.full.subject.iso_formatted_utc_datetime,'1879-03-14T10:50:03+00:00');assert.deepEqual(clock.datetime,{year:1879,month:3,day:14,hour:11,minute:30});
   assert.equal(clock.planets.sun.sign,'Pis');assert.equal(clock.planets.moon.sign,'Sag');assert.equal(clock.ascendant.sign,'Can');
 });
 test('transit matches the Python core',()=>{

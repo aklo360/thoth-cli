@@ -53,8 +53,9 @@ export function zoneOffset(at,timeZone){
   return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-whole)/1000;
 }
 // The clock reading in a zone at an instant, with an ISO string that carries the offset (2026-06-15T07:23:26-04:00).
-export function utcToZoned(at,timeZone){
-  const offset=zoneOffset(at,timeZone),w=new Date(Math.floor(+at/1000)*1000+offset*1000),two=n=>String(n).padStart(2,'0');
+// `fixed` (seconds east of UTC) replaces the zone's offset: a birthplace's own local mean time before standard time.
+export function utcToZoned(at,timeZone,fixed){
+  const offset=fixed??zoneOffset(at,timeZone),w=new Date(Math.floor(+at/1000)*1000+offset*1000),two=n=>String(n).padStart(2,'0');
   const a=Math.abs(offset),tail=(offset<0?'-':'+')+two(Math.floor(a/3600))+':'+two(Math.floor(a/60)%60)+(a%60?':'+two(a%60):'');
   const date=`${w.getUTCFullYear()}-${two(w.getUTCMonth()+1)}-${two(w.getUTCDate())}`,time=`${two(w.getUTCHours())}:${two(w.getUTCMinutes())}`;
   return {year:w.getUTCFullYear(),month:w.getUTCMonth()+1,day:w.getUTCDate(),hour:w.getUTCHours(),minute:w.getUTCMinutes(),second:w.getUTCSeconds(),weekday:w.getUTCDay(),offset,date,time,iso:`${date}T${time}:${two(w.getUTCSeconds())}${tail}`};

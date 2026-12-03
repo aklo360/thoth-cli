@@ -59,17 +59,19 @@ function read(b:In,{p='',s='',zone,place,now=false,label='the chart'}:{p?:string
   const date=b[p+'date'+s],time=b[p+'time'+s],instant=b[p+'utc'+s],named=b['timezone'+s]??b['tz'+s];
   let tz:string|null;
   try{tz=resolveTimeZone(named);}catch{tz=bad(`timezone${s} must be an IANA name such as America/New_York.`);}
-  let utc:Date;
+  let utc:Date,own:number|undefined;
   if(given(instant)){
     utc=new Date(String(instant));tz??='UTC';
     if(typeof instant!=='string'||!/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/.test(instant)||!Number.isFinite(utc.getTime()))bad(`${p}utc${s} must be an ISO instant such as 1990-06-15T18:30:00Z.`);
   }else{
     tz??=zone??bad(`Give timezone${s} (IANA, such as America/New_York) or ${p}utc${s} for ${label}.`);
     if(!now&&(!given(date)||!given(time)))bad(`Give ${p}date${s} (YYYY-MM-DD) and ${p}time${s} (HH:MM) for ${label}.`);
-    const clock=utcToZoned(new Date(),tz);
-    utc=zonedTimeToUtc(given(date)?date:clock.date,given(time)?time:clock.time,tz);
+    const clock=utcToZoned(new Date(),tz),d=given(date)?date:clock.date,t=given(time)?time:clock.time;
+    // Before the zone had standard time the place ran on its own local mean time (thoth-cli 0.2.28): four minutes a degree.
+    utc=zonedTimeToUtc(d,t,tz,where[1]);
+    if(+utc!==+zonedTimeToUtc(d,t,tz))own=Math.round(where[1]*240);
   }
-  return {utc,zone:tz,lat:where[0],lng:where[1],local:utcToZoned(utc,tz)};
+  return {utc,zone:tz,lat:where[0],lng:where[1],local:utcToZoned(utc,tz,own)};
 }
 
 export function createCommands(astro:Astro){
@@ -189,7 +191,7 @@ export function createCommands(astro:Astro){
     const n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n),target=day(b.target_date,'target_date');
     const born=Date.UTC(n.local.year,n.local.month-1,n.local.day,n.local.hour,n.local.minute),years=Math.floor((target-born)/DAY)/365.25;
     const wall=new Date(Math.floor((born+Math.round(years*DAY*1000)/1000)/60000)*60000).toISOString();
-    const chart=cast('Progressed',{utc:zonedTimeToUtc(wall.slice(0,10),wall.slice(11,16),n.zone),lat:n.lat,lng:n.lng});
+    const chart=cast('Progressed',{utc:zonedTimeToUtc(wall.slice(0,10),wall.slice(11,16),n.zone,n.lng),lat:n.lat,lng:n.lng});
     return {n,natal,chart,target:ymd(target),years,progressed_date:wall.slice(0,10)};
   }
   // thoth progressions
