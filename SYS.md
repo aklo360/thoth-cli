@@ -65,9 +65,9 @@ Level 2, containers: Thoth
    |  +----------------------+  imports     +------------------------+   |
    |  |      thoth-api       +------------->|     thoth-engine       |   |
    |  | [Worker, TypeScript] |              | [TypeScript + Swiss    |   |
-   |  | stateless JSON       |              |  Ephemeris WebAssembly]|   |
-   |  | routes, 60 a minute  |              | sky, natal, transits,  |   |
-   |  +----------------------+              | tarot, numbers         |   |
+   |  | a JSON route per CLI |              |  Ephemeris WebAssembly]|   |
+   |  | command, 60 a minute |              | every CLI command,     |   |
+   |  +----------------------+              | charts to numerology   |   |
    |                                        +------------------------+   |
    +---------------------------------------------------------------------+
 
@@ -77,7 +77,7 @@ Level 2, containers: Thoth
    +----------------------+
 ```
 
-Two calculators exist side by side. The CLI uses the Python core. The engine is a library, bundled into the Worker and imported by Ask Sophy; it is the newer one: the official Swiss Ephemeris 2.10.03 C sources compiled to WebAssembly, with DE441 data for 1800 to 2399 and no fallback. Ask Sophy and the API use the engine. Moving the CLI onto the engine is open work (section 7).
+Two calculators exist side by side. The CLI uses the Python core. The engine is a library, bundled into the Worker and imported by Ask Sophy; it is the newer one: the official Swiss Ephemeris 2.10.03 C sources compiled to WebAssembly, with DE441 data for 1800 to 2399 and no fallback. Ask Sophy and the API use the engine. Since 3 December 2026 the engine has every CLI command and the API has a route for each (section 6). The two sides share no code: the CLI still computes through the Python core. Switching the CLI to the engine is open work (section 8).
 
 ## 3. Folders
 
@@ -105,11 +105,17 @@ Two calculators exist side by side. The CLI uses the Python core. The engine is 
     |   `-- tests/
     |-- engine/                `thoth-engine`
     |   |-- src/astrology.ts, tarot.ts, numerology.ts, gematria.ts, thoth.ts
+    |   |-- src/subject.ts     charts, aspects, composites, scores
+    |   |-- src/events.ts      returns, lunar phases, eclipses, sunrise
+    |   |-- src/commands.ts    one function per CLI command
+    |   |-- src/key.ts         the `thoth key` reference as data
     |   |-- src/shared/timezone.mjs   wall-clock time to UTC, 1800 onward
     |   |-- src/vendor/        Swiss Ephemeris as WebAssembly
     |   |-- vendor/swisseph/   the C sources and DE441 data files
-    |   `-- tests/             compares WebAssembly with the compiled C
+    |   `-- tests/             compares WebAssembly with the compiled C,
+    |                          and each command with the CLI's output
     `-- api/                   Cloudflare Worker `thoth-api`
+        |-- README.md          routes, fields, differences from the CLI
         `-- src/index.ts       routes, rate limit, error mapping
 ```
 
@@ -128,7 +134,7 @@ Lives in `packages/core/thoth_core/subject.py` (`resolve_place`, `PlaceMode`). E
 | `coordinates` | `--lat --lng` | the zone is looked up online from the coordinates |
 | `default` | nothing | only where a command states one: `horary` uses New York, `score` uses Greenwich; every other command refuses |
 
-A place always ends as latitude, longitude and an IANA zone; charts are then calculated offline. `thoth chart --json` shows the mode as `location.source` and the zone as `location.timezone`. Only `chart` takes `--timezone` today (section 7).
+A place always ends as latitude, longitude and an IANA zone; charts are then calculated offline. `thoth chart --json` shows the mode as `location.source` and the zone as `location.timezone`. Only `chart` takes `--timezone` today (section 8).
 
 Refusals, each one line: one of `--lat`/`--lng` without the other; `--timezone` without both; coordinates out of range; an unknown zone; a city GeoNames cannot find; a zone lookup that gets no answer (the message says to add `--timezone`).
 
@@ -239,23 +245,43 @@ The engine inside the Worker is `not loaded`, `loading` or `ready`. It loads on 
 | Numerology | `numerology`, `numerology-year` -> `lib/numerology.ts` | `thoth numerology --name "John Doe" --date 1991-07-08` | no core needed |
 | Symbol key | `key` in `bin.ts` | `thoth key` | |
 | Core state | `core-version` | `thoth core-version` | section 4.3 |
-| Engine | `packages/engine/src` | `npm test` in `packages/engine` (compiles the C reference and compares) | needs Node 22.6 and a C compiler |
-| API | `packages/api/src/index.ts` | `curl https://thoth-api.aklo.workers.dev/v1/health` | routes: `/v1/health`, `/v1/sky`, `/v1/horizon`, `/v1/natal`, `/v1/transits`, `/v1/tarot`, `/v1/numerology`, `/v1/gematria`, `/v1/thoth` |
+| Engine | `packages/engine/src` | `npm test` in `packages/engine` (compiles the C reference and compares; compares each command with reference output of the CLI) | needs Node 22.6 and a C compiler |
+| API | `packages/api/src/index.ts` | `curl https://thoth-api.aklo.workers.dev/v1/health` and `/v1/version` | a route per CLI command, listed in `packages/api/README.md`; it takes coordinates and a zone, never a city, and makes no network calls |
 
-## 6. Run the checks
+## 6. Engine and API
+
+All 26 CLI commands have a TypeScript implementation in the engine and a route in the API (on `main` since 3 December 2026; the live Worker answered `/v1/version` that day).
+
+- Engine files, all in `packages/engine/src/`:
+  - `subject.ts`: charts, aspects, composites and relationship scores with Kerykeion's rules.
+  - `events.ts`: solar and lunar returns, lunar phases, sunrise and sunset, solar and lunar eclipses. The WebAssembly build exports only positions and houses, so these searches are ported from the Swiss Ephemeris C sources and run in TypeScript over `swe_calc_ut`. The WebAssembly file was not rebuilt.
+  - `commands.ts`: one function per CLI command, taking the CLI's flags as fields and returning the CLI's JSON.
+  - `key.ts`: the `thoth key` reference as data.
+- Chiron needs the asteroid file `seas_18.se1` (223 KB, from the same Swiss Ephemeris commit as the other data, hash in `vendor/manifest.json`). It is optional in `createAstrology`; without it charts leave Chiron out. The API loads it.
+- The API takes latitude, longitude and an IANA timezone (or a UTC instant) where the CLI takes a city. It makes no network calls. Routes, fields and examples: `packages/api/README.md`.
+- Checked against the Python core (Kerykeion 5.10.0, pyswisseph 2.10.3.2) and thoth-cli 0.2.27 with `npm test` in `packages/engine`. The reference output and the scripts that produce it are in `packages/engine/tests/fixtures/`. Planets agree within 0.006°, event times within 2 seconds. The Python core has no planet files and runs on the Moshier fallback; the engine reads DE441.
+- Differences from the CLI are listed in `packages/api/README.md` under "Differences from CLI 0.2.27". Several are CLI faults the engine does not copy. The two that change results most: `moon --extended` reports the wrong last phase when it was more than 15 days ago, and coordinates given without `--timezone` are replaced by Greenwich.
+- Not in the engine or the API: SVG chart output. A request with `svg` gets an error.
+- Heaviest requests, measured in Node on an Apple M4: a one-year daily transit scan about 45 ms of CPU, the largest allowed scan (4000 days) about 430 ms, a year of hourly positions for ten bodies about 180 ms. Cloudflare's free plan allows 10 ms of CPU a request and the paid plan 30 s by default. Which plan this Worker is on was not checked.
+- That list of differences was written against CLI 0.2.27. Version 0.2.29 fixes two of them in the core: coordinates without `--timezone`, and `ephemeris-range` ending on the 28th and reading noon in London. Update the list once 0.2.29 is released.
+
+## 7. Run the checks
 
 ```bash
 cd packages/core && uv sync && uv run --with pytest pytest -q tests   # 19 tests, offline
 cd packages/cli && npm ci && npm run build && npx vitest run          # 3 tests, uses the dev core
-cd packages/engine && npm test                                        # 12 tests
+cd packages/engine && npm test                                        # 34 tests
 cd packages/cli && npm run release-check                              # before a publish
 ```
 
 A change that crosses the CLI and core boundary also gets one real `thoth` command run end to end. Answers come from calculated output; never write a position, a number or a draw from memory.
 
-## 7. Open work
+## 8. Open work
 
-- The CLI still calculates with the Python core. Moving its astrology commands to the engine means building synastry, progressions, returns, horary and ephemeris ranges in the engine first.
+- The CLI still calculates with the Python core. The engine now has every command; switching the CLI to it is the remaining step.
+- Gematria and numerology exist twice, in `packages/cli/src/lib/` and `packages/engine/src/`. The files are identical today and nothing keeps them so.
+- The Python core has no planet data files and runs on the Swiss Ephemeris built-in approximation (within 0.006° of the engine, which reads DE441).
+- `moon --extended` reports the wrong last phase when it was more than 15 days ago (found by the engine port; not fixed in the core).
 - Only `chart` takes `--timezone`. Every other astrology command needs the network once, to look up the zone for a city or for coordinates.
 - No core is built for `linux-arm64` or `win32-arm64`.
 - Ask Sophy must pass the birthplace's longitude to `zonedTimeToUtc` to get local mean time for births before standard time.

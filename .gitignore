@@ -38,5 +38,5 @@ coverage/
 cache/
 *.sqlite
 
-# Cloudflare local state
+# Local Wrangler dev state
 .wrangler/

@@ -11,6 +11,10 @@
     "./numerology": "./src/numerology.ts",
     "./gematria": "./src/gematria.ts",
     "./thoth": "./src/thoth.ts",
+    "./commands": "./src/commands.ts",
+    "./subject": "./src/subject.ts",
+    "./events": "./src/events.ts",
+    "./key": "./src/key.ts",
     "./tarot-data.json": "./src/tarot-data.json",
     "./swisseph.wasm": "./src/vendor/swisseph.wasm",
     "./ephe/*": "./vendor/swisseph/ephe/*"

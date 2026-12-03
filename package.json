@@ -11,11 +11,16 @@
     "./numerology": "./packages/engine/src/numerology.ts",
     "./gematria": "./packages/engine/src/gematria.ts",
     "./thoth": "./packages/engine/src/thoth.ts",
+    "./commands": "./packages/engine/src/commands.ts",
+    "./subject": "./packages/engine/src/subject.ts",
+    "./events": "./packages/engine/src/events.ts",
+    "./key": "./packages/engine/src/key.ts",
     "./tarot-data.json": "./packages/engine/src/tarot-data.json",
     "./tarot-glyphs": "./packages/engine/src/shared/tarot-glyphs.mjs",
     "./swisseph.wasm": "./packages/engine/src/vendor/swisseph.wasm",
     "./ephe/sepl_18.se1": "./packages/engine/vendor/swisseph/ephe/sepl_18.se1",
     "./ephe/semo_18.se1": "./packages/engine/vendor/swisseph/ephe/semo_18.se1",
+    "./ephe/seas_18.se1": "./packages/engine/vendor/swisseph/ephe/seas_18.se1",
     "./SKILL.md": "./packages/engine/src/SKILL.md"
   },
   "files": ["packages/engine/src", "packages/engine/vendor/swisseph/ephe", "packages/engine/vendor/manifest.json", "LICENSE"]

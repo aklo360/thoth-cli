@@ -24,8 +24,7 @@ export function readingRef(value:any):Reading|null{
   return {spread,cards,...(typeof value.question==='string'?{question:value.question.slice(0,1500)}:{})};
 }
 
-export function displayReading(reading:Reading){
-  const layout=layouts[reading.spread];
+export function displayReading(reading:Reading,layout:{name:string;positions:string[]}=layouts[reading.spread]){
   // Waite, Pictorial Key, part III §7: the first dealt card covers the significator.
   const cards=reading.cards.map((ref,i)=>({...data.deck[ref.number],...ref,position:i+1,
     position_name:reading.spread==='celtic'&&i===0?'Covering (Present)':layout.positions[i]}));
@@ -50,19 +49,39 @@ export function expandReading(prior:Reading,target:string){
   return deal(target as Layout,prior.question||null,true,held);
 }
 
-export function drawTarot({spread='single',question=null,reversals=true}:{spread?:string;question?:string|null;reversals?:boolean}={}){
-  if(!Object.hasOwn(layouts,spread))throw new RangeError('Unknown spread');
-  return deal(spread as Layout,question,reversals,new Map());
+export function drawTarot({spread='single',question=null,reversals=true,count}:{spread?:string;question?:string|null;reversals?:boolean;count?:number}={}){
+  if(Object.hasOwn(layouts,spread))return deal(spread as Layout,question,reversals,new Map());
+  // The CLI's custom draw (thoth tarot --spread <any name> --count n): n cards in positions "Card 1" to "Card n".
+  if(typeof spread!=='string'||spread.length>80||!Number.isInteger(count)||count!<1||count!>78)throw new RangeError('Unknown spread');
+  return deal(spread as Layout,question,reversals,new Map(),{name:spread,positions:Array.from({length:count!},(_,i)=>`Card ${i+1}`)});
 }
-function deal(spread:Layout,question:string|null,reversals:boolean,held:Map<string,CardRef>){
+function deal(spread:Layout,question:string|null,reversals:boolean,held:Map<string,CardRef>,layout:{name:string;positions:string[]}=layouts[spread]){
   const used=new Set([...held.values()].map(card=>card.number));
   const remaining=data.deck.filter(card=>!used.has(card.number));
-  const cards=layouts[spread].positions.map(role=>{
+  const cards=layout.positions.map(role=>{
     const existing=held.get(role);
     if(existing)return existing;
     const [card]=remaining.splice(randomBelow(remaining.length),1);
     return {number:card.number,reversed:reversals&&randomBelow(7)===0};
   });
-  return {...displayReading({spread,cards}),type:'Tarot Draw',timestamp:new Date().toISOString(),entropy_source:'Web Crypto getRandomValues; unbiased sampling without replacement',question};
+  return {...displayReading({spread,cards},layout),type:'Tarot Draw',timestamp:new Date().toISOString(),entropy_source:'Web Crypto getRandomValues; unbiased sampling without replacement',question};
 }
 export const tarotDeck=data.deck;
+
+// thoth tarot-card: a card by number (0-77) or by name; a partial name finds the first card that contains it (tarot.py: get_card).
+export function tarotCard(identifier:string){
+  const id=String(identifier??'').trim(),lower=id.toLowerCase();
+  if(/^[+-]?\d+$/.test(id)&&+id>=0&&+id<78)return data.deck[+id];
+  const card=lower?data.deck.find(c=>c.name.toLowerCase().includes(lower)):undefined;
+  if(!card)throw new RangeError('Card not found: '+id.slice(0,80));
+  return card;
+}
+// thoth tarot-deck: all 78 cards, or one arcana or suit. An unknown filter returns the whole deck, as the CLI does (tarot.py: get_deck).
+export function tarotDeckList(filter?:string|null){
+  const f=filter==null||filter===''?null:String(filter).slice(0,40),key=f?.toLowerCase();
+  const cards=['major','majors','major arcana'].includes(key!)?data.deck.filter(c=>c.arcana==='major'):['minor','minors','minor arcana'].includes(key!)?data.deck.filter(c=>c.arcana==='minor')
+    :['wands','cups','swords','pentacles'].includes(key!)?data.deck.filter(c=>(c as {suit?:string}).suit===key):data.deck;
+  return {type:'Tarot Deck',filter:f,count:cards.length,cards};
+}
+// thoth tarot-spreads
+export const tarotSpreads=()=>({type:'Tarot Spreads',spreads:Object.entries(data.spreads).map(([id,s])=>({id,name:s.name,count:s.count,positions:s.positions,description:s.description}))});
