@@ -35,11 +35,39 @@ def create_subject(name: str, year: int, month: int, day: int, hour: int, minute
     from kerykeion import AstrologicalSubject
     
     if city:
-        return AstrologicalSubject(name, year, month, day, hour, minute, city=city, nation=nation)
+        subject = AstrologicalSubject(name, year, month, day, hour, minute, city=city, nation=nation)
     elif lat is not None and lng is not None:
-        return AstrologicalSubject(name, year, month, day, hour, minute, lat=lat, lng=lng)
+        subject = AstrologicalSubject(name, year, month, day, hour, minute, lat=lat, lng=lng)
     else:
         output_error("Must provide either --city or both --lat and --lng")
+    return true_local_time(subject, name, year, month, day, hour, minute)
+
+
+def true_local_time(subject, name: str, year: int, month: int, day: int, hour: int, minute: int):
+    """Use the birthplace's own local mean time for dates before its zone had standard time.
+
+    Before standard time, a town's clocks ran on its own local mean time: four minutes for each degree of
+    longitude. The zone database knows only the local mean time of each zone's reference city (Berlin for all of
+    Germany), so a birth elsewhere in the zone came out minutes off: 14 minutes for Ulm in 1879, which moves the
+    Ascendant about 3 degrees. When the zone was still on local mean time at this date, the chart is recalculated
+    from the birthplace's longitude, to the nearest minute.
+    """
+    from datetime import datetime, timedelta
+    import pytz
+    from kerykeion import AstrologicalSubject
+
+    try:
+        local = pytz.timezone(subject.tz_str).localize(datetime(year, month, day, hour, minute))
+    except Exception:
+        return subject
+    if local.tzname() != "LMT":
+        return subject
+    utc = datetime(year, month, day, hour, minute) - timedelta(seconds=round(subject.lng * 240)) + timedelta(seconds=30)
+    return AstrologicalSubject(
+        name, utc.year, utc.month, utc.day, utc.hour, utc.minute,
+        city=subject.city, nation=subject.nation, lat=subject.lat, lng=subject.lng,
+        tz_str="Etc/UTC", online=False,
+    )
 
 
 def extract_planet_data(subject, planet_name: str) -> Optional[dict]:
@@ -134,6 +162,7 @@ def chart(
                 city=city or "Coordinates", nation=nation, lat=lat, lng=lng,
                 tz_str=timezone, online=False,
             )
+            subject = true_local_time(subject, name, year, month, day, hour, minute)
         else:
             subject = create_subject(name, year, month, day, hour, minute, city, nation, lat, lng)
         
