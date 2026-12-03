@@ -4,7 +4,7 @@
  */
 
 import { execa } from 'execa';
-import { getCommand } from './binary.js';
+import { resolveCore, getPlatformKey, isSupportedPlatform, PLATFORMS, type Core } from './binary.js';
 import type {
   ChartResult,
   TransitResult,
@@ -44,32 +44,56 @@ import type {
   EphemerisMultiOptions,
   TarotDrawOptions,
   ThothResult,
+  ThothError,
 } from '../types.js';
 
+/** The last line of the core's stderr that is a JSON error, if any. */
+function coreError(stderr: string): string | null {
+  for (const line of stderr.trim().split('\n').reverse()) {
+    try {
+      const parsed = JSON.parse(line);
+      if (parsed && typeof parsed.error === 'string') return parsed.error;
+    } catch { /* not this line */ }
+  }
+  return null;
+}
+
+function missingCore(core: Core): ThothError {
+  const key = getPlatformKey();
+  const how = isSupportedPlatform(key)
+    ? 'Reinstall thoth-cli (its install step downloads the core), or check that the download was not blocked.'
+    : `No core is released for ${key}. Supported: ${PLATFORMS.join(', ')}.`;
+  return { kind: 'core-missing', error: `The calculation core (thoth-core) is not installed. ${how}` };
+}
+
 /**
- * Execute a thoth-core command and parse JSON result
+ * Run one thoth-core command. A call ends in exactly one of four ways:
+ *
+ *   the data          exit 0 and JSON on stdout
+ *   calculation       the core refused the request and said why (one JSON error line on stderr)
+ *   core-missing      the core is not installed, so it never ran
+ *   bad-output        the core ran but did not answer in JSON (a crash)
  */
 async function execute<T>(subcommand: string, args: string[]): Promise<ThothResult<T>> {
-  const { command, args: baseArgs } = getCommand();
-  
+  const core = resolveCore();
+  let result;
   try {
-    const result = await execa(command, [...baseArgs, subcommand, ...args], {
-      encoding: 'utf8',
-      reject: false,
-    });
-    
-    if (result.exitCode !== 0) {
-      const error = result.stderr || result.stdout;
-      try {
-        return JSON.parse(error) as ThothResult<T>;
-      } catch {
-        return { error: error || 'Unknown error' };
-      }
-    }
-    
-    return JSON.parse(result.stdout) as T;
+    result = await execa(core.command, [subcommand, ...args], { encoding: 'utf8', reject: false });
   } catch (err) {
-    return { error: err instanceof Error ? err.message : 'Unknown error' };
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') return missingCore(core);
+    return { kind: 'bad-output', error: err instanceof Error ? err.message : 'Unknown error' };
+  }
+  if (result.failed && (result as { code?: string }).code === 'ENOENT') return missingCore(core);
+
+  if (result.exitCode !== 0) {
+    const said = coreError(result.stderr || '') ?? coreError(result.stdout || '');
+    if (said !== null) return { kind: 'calculation', error: said };
+    return { kind: 'bad-output', error: (result.stderr || result.stdout || 'The calculation core stopped without an answer.').trim() };
+  }
+  try {
+    return JSON.parse(result.stdout) as T;
+  } catch {
+    return { kind: 'bad-output', error: 'The calculation core answered, but not in JSON.' };
   }
 }
 

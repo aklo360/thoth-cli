@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "thoth-core"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Astrological calculation engine built on Swiss Ephemeris"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -26,15 +26,20 @@ classifiers = [
 ]
 dependencies = [
     "typer>=0.9.0",
-    "kerykeion>=4.0.0",
+    "kerykeion>=5.10,<6",
+    "pytz",
+    "requests",
 ]
 
 [project.scripts]
 thoth-core = "thoth_core.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/aklo/thoth-cli"
-Repository = "https://github.com/aklo/thoth-cli"
+Homepage = "https://github.com/aklo360/thoth-cli"
+Repository = "https://github.com/aklo360/thoth-cli"
+
+[tool.hatch.version]
+path = "thoth_core/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["thoth_core"]

@@ -4,7 +4,7 @@
 
 # 𓅝 thoth-cli
 
-**Hermetic divination from the command line. v0.2.28**
+**Hermetic divination from the command line.**
 
 [![npm version](https://img.shields.io/npm/v/thoth-cli.svg)](https://www.npmjs.com/package/thoth-cli)
 [![license](https://img.shields.io/npm/l/thoth-cli.svg)](https://github.com/aklo360/thoth-cli/blob/main/LICENSE)
@@ -142,11 +142,20 @@ thoth chart --date 1879-03-14 --time 11:30 --city "New York" --svg-file chart.sv
 | `--nation` | Country code (default: US) | No |
 | `--lat` / `--lng` | Coordinates | Yes* |
 | `--name` | Name for the chart | No |
+| `--timezone` | IANA zone, with `--lat` and `--lng`: calculates offline | No |
 | `--svg` | Output SVG chart | No |
 | `--svg-file` | Save SVG to file | No |
 | `--json` | Output raw JSON | No |
 
 *Either `--city` or both `--lat` and `--lng` required.
+
+**Place and time.** Give the place one of three ways:
+
+- `--lat --lng --timezone America/New_York`: nothing is looked up, works offline.
+- `--city "New York" --nation US`: the coordinates and zone are looked up online (GeoNames) and remembered for 30 days. `--nation` defaults to `US`, so name the country for a city anywhere else.
+- `--lat --lng`: the zone is looked up online from the coordinates.
+
+The time is the wall-clock time at that place. A birth before the place had standard time is read on its own local mean time. `--json` shows how the inputs were read: `location.source`, `location.timezone` and `clock`.
 
 ---
 
@@ -405,6 +414,7 @@ Perfect for AI agents, automation, and integration.
 | Variable | Purpose |
 |----------|---------|
 | `KERYKEION_GEONAMES_USERNAME` | Custom GeoNames username for geocoding (optional, avoids rate limits) |
+| `THOTH_CACHE_DIR` | Where city lookups are remembered (default: `~/.cache/thoth`, or `%LOCALAPPDATA%\\thoth\\cache` on Windows) |
 
 Get a free username at [geonames.org/login](https://www.geonames.org/login)
 

@@ -1,8 +1,10 @@
 # Changelog
 
-All notable changes to thoth-cli will be documented in this file.
+All notable changes to Thoth are documented in this file, newest first.
 
 ## Unreleased
+
+Engine and API (not part of the `thoth-cli` npm package).
 
 ### Added
 
@@ -20,6 +22,38 @@ All notable changes to thoth-cli will be documented in this file.
 
 - Engine commands and API: a birth given as a clock time before the zone had standard time is read on the birthplace's own local mean time, as thoth-cli 0.2.28 does (Ulm, 14 March 1879, 11:30 is 10:50:03 UTC). `utcToZoned` takes an optional fixed offset for this.
 - Engine: `zonedTimeToUtc(date, time, timeZone, longitude)` takes the birthplace's longitude. For a date before the zone had standard time it then uses the place's own local mean time; without it the zone's reference city is used, as before. Einstein in Ulm, 1879: 10:50:03 UTC with the longitude, 10:36:32 without. Callers (Ask Sophy) must pass the longitude to get the corrected time.
+
+## [0.2.29] - 2026-12-03
+
+An audit of every place the code kept state without naming it. Each is now explicit, documented in `SYS.md` section 4, and tested.
+
+### Fixed
+
+- **Coordinates without `--timezone` gave a chart for Greenwich.** `thoth chart --lat 40.7128 --lng -74.0060`, the form the README recommended, ignored the coordinates. This affected every astrology command, since only `chart` has `--timezone`. The zone is now looked up from the coordinates, and the chart is the same whether the place is given as a city, as coordinates, or as coordinates with a zone.
+- `score` read birth times as UTC when given coordinates, so the same couple scored 12 by coordinates and 8 by city. Both now give 8.
+- "Now" was the machine's wall clock read in another place's zone. `moon` and `ephemeris` were off by the machine's UTC offset (measured in New York: the Moon at Libra 5.03° when it was at 7.71°); `transit` and `horary` were off whenever the machine was in a different zone from the place. "Now" is the present instant in UTC.
+- A date without a time (`moon --date`, `ephemeris --date`, `transit --transit-date`) used the current clock time, so the answer changed through the day. It now means noon UTC.
+- `ephemeris-range` stopped at the 28th of the end month.
+- An error inside a command printed two JSON objects (the second was `{"error": "1"}`), and library warnings were mixed into stderr, so the CLI showed raw text. A failure is now one JSON line.
+- `thoth core-version` crashed in the released binaries (a relative import). Fixed, and the release smoke test now runs it.
+- An interrupted download during `npm install` left a partial file that later installs took for a complete core. The install step now writes to a temporary file and moves it into place only when whole.
+- City lookups were cached in a `cache/` folder inside whatever directory the command was run from. They now go to the user's cache folder (`THOTH_CACHE_DIR` overrides it).
+- API: a bad request recognised only by its error name got status 500 with a 400-style message. It is now 400.
+
+### Added
+
+- `packages/core/thoth_core/subject.py`: one resolver for place and clock, used by every astrology command. `chart --json` reports `location.source`, `location.timezone` and `clock`.
+- `thoth core-version` says which core is in use (a checkout's own, the downloaded one, or one on the PATH) and warns when its version differs from the CLI's.
+- A missing core is reported as such, with how to install it or the list of supported platforms.
+- `npm run release-check`, run automatically before `npm publish`: the version files agree, `dist/` is built from this version, no binary is inside the package, and the GitHub release has a core for every platform.
+- `.github/workflows/ci.yml`: the three test suites on every push and pull request.
+- `SYS.md` rewritten: context and container diagrams, the folder map, seven state machines, a feature table with a check for each.
+
+### Changed
+
+- The version is written in `packages/cli/package.json` and `packages/core/thoth_core/__init__.py` only; `thoth --version`, the install step and the Python package read it from there. The install step downloads the cores of the release with the package's own version.
+- The core's dependencies are pinned: `kerykeion>=5.10,<6`.
+- Local Cloudflare state (`packages/api/.wrangler/`) is no longer tracked.
 
 ## [0.2.28] - 2026-12-03
 

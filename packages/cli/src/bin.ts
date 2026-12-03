@@ -8,6 +8,7 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import { writeFileSync } from 'fs';
+import { createRequire } from 'module';
 import { 
   chart, transit, moon, ephemeris, version,
   solarReturn, lunarReturn, synastry, progressions, ephemerisRange,
@@ -27,8 +28,10 @@ import {
 import { calculateGematria, compareGematria, lookupGematria } from './lib/gematria.js';
 import { calculateNumerology, calculatePersonalCycle } from './lib/numerology.js';
 import { isError } from './types.js';
+import { resolveCore } from './lib/binary.js';
 
-const CLI_VERSION = '0.2.28';
+// The version is written once, in package.json (dist/ sits beside it in the published package).
+const CLI_VERSION: string = createRequire(import.meta.url)('../package.json').version;
 
 const program = new Command();
 
@@ -749,7 +752,11 @@ program
       process.exit(1);
     }
     
-    console.log(chalk.cyan(`thoth-core v${result.version}`));
+    const core = resolveCore();
+    console.log(chalk.cyan(`thoth-core v${result.version}`) + chalk.dim(` (${core.kind}: ${core.command})`));
+    if (result.version !== CLI_VERSION) {
+      console.log(chalk.yellow(`⚠ thoth-cli is v${CLI_VERSION} but its core is v${result.version}. Run "npm rebuild thoth-cli" to fetch the matching core.`));
+    }
   });
 
 // Key command - comprehensive symbol reference with Kabbalistic colors

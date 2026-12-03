@@ -38,17 +38,32 @@ jobs:
         shell: bash
         run: |
           cd packages/core
-          pyinstaller --onefile --name thoth-core --collect-data kerykeion thoth_core/cli.py
+          pyinstaller --onefile --name thoth-core --collect-data kerykeion --copy-metadata kerykeion --copy-metadata pyswisseph thoth_core/cli.py
 
-      # The binary must run on its own platform before it is released: an offline chart for a birth before
-      # standard time, whose Ascendant must be in Cancer (Einstein, Ulm, 14 March 1879, 11:30).
+      # The binary must run on its own platform before it is released. Offline checks only:
+      #   - it carries the version of the tag (the npm package of that version downloads this binary)
+      #   - a birth before standard time: Einstein, Ulm, 14 March 1879, 11:30, Ascendant Cancer 11°39'
+      #   - the modules it loads at run time are inside it (tarot, the complete export's metadata)
       - name: Smoke test the binary
         shell: bash
         run: |
           cd packages/core/dist
-          ./thoth-core chart --year 1879 --month 3 --day 14 --hour 11 --minute 30 --lat 48.4011 --lng 9.9876 --timezone Europe/Berlin --nation DE > chart.json
-          python -c "import json; c=json.load(open('chart.json')); a=c['houses']['1']; assert a['sign']=='Can' and abs(a['position']-11.65)<0.2, a; print('Ascendant', a)"
-          rm chart.json
+          ./thoth-core version > version.json
+          ./thoth-core chart --year 1879 --month 3 --day 14 --hour 11 --minute 30 --lat 48.4011 --lng 9.9876 --timezone Europe/Berlin --nation DE --full > chart.json
+          ./thoth-core tarot-draw > tarot.json
+          python - <<'PY'
+          import json, os
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          version = json.load(open("version.json"))["version"]
+          assert version == tag, f"the binary says {version} but the tag is {tag}"
+          c = json.load(open("chart.json"))
+          a = c["houses"]["1"]
+          assert a["sign"] == "Can" and abs(a["position"] - 11.65) < 0.2, a
+          assert c["clock"] == "local-mean-time" and c["full"]["engine"]["kerykeion"], c["clock"]
+          assert json.load(open("tarot.json"))["cards"], "no cards drawn"
+          print("version", version, "Ascendant", a)
+          PY
+          rm version.json chart.json tarot.json
 
       - name: Rename and compress binary (Unix)
         if: matrix.os != 'windows-latest'
@@ -89,36 +104,6 @@ jobs:
           files: dist/**/*
           generate_release_notes: true
 
-  # NOTE: npm publishing disabled until ready
-  # Uncomment and add NPM_TOKEN secret when ready to publish
-  #
-  # publish-npm:
-  #   name: Publish to npm
-  #   needs: release
-  #   runs-on: ubuntu-latest
-  #
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #
-  #     - name: Setup Node.js
-  #       uses: actions/setup-node@v4
-  #       with:
-  #         node-version: '20'
-  #         registry-url: 'https://registry.npmjs.org'
-  #
-  #     - name: Install dependencies
-  #       run: |
-  #         cd packages/cli
-  #         npm install
-  #
-  #     - name: Build
-  #       run: |
-  #         cd packages/cli
-  #         npm run build
-  #
-  #     - name: Publish
-  #       run: |
-  #         cd packages/cli
-  #         npm publish --access public
-  #       env:
-  #         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+  # npm is published by hand, by a person with the account's second factor:
+  #   cd packages/cli && npm publish --access public
+  # `prepublishOnly` runs scripts/release-check.mjs first, which refuses unless this release has every core.
