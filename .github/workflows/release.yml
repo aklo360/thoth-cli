@@ -16,7 +16,7 @@ jobs:
             target: linux-x64
           - os: macos-latest
             target: darwin-arm64
-          - os: macos-14
+          - os: macos-15-intel          # an Intel runner: macos-14 was Apple silicon and is no longer offered
             target: darwin-x64
           - os: windows-latest
             target: win32-x64
