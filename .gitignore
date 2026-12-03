@@ -37,3 +37,6 @@ coverage/
 .env.local
 cache/
 *.sqlite
+
+# Local Wrangler dev state
+.wrangler/
