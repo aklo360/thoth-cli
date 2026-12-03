@@ -46,7 +46,7 @@ check('clean', strays.length === 0, strays.length ? `remove bin/ first (${strays
 const wanted = PLATFORMS.map((p) => `thoth-core-${p}${p.startsWith('win32') ? '.exe' : ''}.gz`);
 let have = [];
 try {
-  const reply = await fetch(`https://api.github.com/repos/aklo360/thoth/releases/tags/v${version}`, { headers: { 'User-Agent': 'thoth-release-check' } });
+  const reply = await fetch(`https://api.github.com/repos/aklo360/thoth-cli/releases/tags/v${version}`, { headers: { 'User-Agent': 'thoth-release-check' } });
   if (reply.ok) have = (await reply.json()).assets.map((a) => a.name);
 } catch { /* reported below */ }
 const missing = wanted.filter((name) => !have.includes(name));

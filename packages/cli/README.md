@@ -362,8 +362,8 @@ Get a free username at [geonames.org/login](https://www.geonames.org/login)
 ## Development
 
 ```bash
-git clone https://github.com/aklo360/thoth.git
-cd thoth
+git clone https://github.com/aklo360/thoth-cli.git
+cd thoth-cli
 
 # Python core
 cd packages/core

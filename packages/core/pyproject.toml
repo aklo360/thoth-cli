@@ -35,8 +35,8 @@ dependencies = [
 thoth-core = "thoth_core.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/aklo360/thoth"
-Repository = "https://github.com/aklo360/thoth"
+Homepage = "https://github.com/aklo360/thoth-cli"
+Repository = "https://github.com/aklo360/thoth-cli"
 
 [tool.hatch.version]
 path = "thoth_core/__init__.py"

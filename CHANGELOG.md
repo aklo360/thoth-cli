@@ -25,7 +25,7 @@ Engine and API (not part of the `thoth-cli` npm package).
 
 ## [0.2.29] - 2026-12-03
 
-An audit of every place the code kept state without naming it. Each is now explicit, documented in `SYS.md` section 4, and tested. The repository is now `github.com/aklo360/thoth` (old `thoth-cli` links redirect); the npm package is still `thoth-cli`.
+An audit of every place the code kept state without naming it. Each is now explicit, documented in `SYS.md` section 4, and tested.
 
 ### Fixed
 

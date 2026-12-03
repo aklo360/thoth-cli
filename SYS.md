@@ -2,7 +2,7 @@
 
 Thoth is an open-source Hermetic calculation toolkit: astrology, tarot, gematria and numerology. It answers with calculated data and never interprets. This file is the map: what the parts are, how they talk, every state the system can be in, and how to check each feature. Update it in the same commit as the change it describes, and add a line to `CHANGELOG.md`.
 
-- Repository: `github.com/aklo360/thoth` (named `thoth-cli` until 3 December 2026; old links redirect).
+- Repository: `github.com/aklo360/thoth-cli`.
 - npm package: `thoth-cli`, command `thoth`. The name `thoth` on npm belongs to someone else.
 - Licence: AGPL-3.0-or-later from 0.2.28, because the Swiss Ephemeris is AGPL. Versions up to 0.2.27 were MIT.
 

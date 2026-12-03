@@ -48,10 +48,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/aklo360/thoth.git"
+    "url": "https://github.com/aklo360/thoth-cli.git"
   },
-  "homepage": "https://github.com/aklo360/thoth",
+  "homepage": "https://github.com/aklo360/thoth-cli",
   "bugs": {
-    "url": "https://github.com/aklo360/thoth/issues"
+    "url": "https://github.com/aklo360/thoth-cli/issues"
   }
 }

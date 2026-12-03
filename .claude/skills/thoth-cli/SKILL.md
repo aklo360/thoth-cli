@@ -4,7 +4,7 @@ version: 0.2.29
 description: "Hermetic divination CLI: astrology (natal, transits, electional, returns, synastry), tarot (cryptographic random), gematria (Hebrew/Greek/English), numerology (Pythagorean). ALWAYS run CLI first—never fabricate positions or draws."
 author: "aklo360"
 homepage: "https://thothcli.com"
-repository: "https://github.com/aklo360/thoth"
+repository: "https://github.com/aklo360/thoth-cli"
 license: "AGPL-3.0-or-later"
 metadata:
   openclaw:

@@ -26,7 +26,7 @@ import https from 'https';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
-const REPO = 'aklo360/thoth';
+const REPO = 'aklo360/thoth-cli';
 const PLATFORMS = ['darwin-arm64', 'darwin-x64', 'linux-x64', 'win32-x64'];   // src/lib/binary.ts holds the same list
 const SMALLEST_REAL_BINARY = 5 * 1024 * 1024;   // a core binary is 18 MB or more; an error page is a few KB
 

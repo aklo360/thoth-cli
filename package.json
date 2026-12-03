@@ -2,7 +2,7 @@
   "name": "thoth",
   "version": "0.3.0",
   "private": true,
-  "description": "Thoth: open-source Hermetic calculation engine, API and CLI. Install the engine from git: github:aklo360/thoth#<commit>.",
+  "description": "Thoth: open-source Hermetic calculation engine, API and CLI. Install the engine from git: github:aklo360/thoth-cli#<commit>.",
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "exports": {
