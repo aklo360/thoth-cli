@@ -22,7 +22,7 @@ Base URL: `https://thoth-api.aklo.workers.dev`. Licence: AGPL-3.0-or-later.
 - Planet tables use lower-case keys (`sun`, `mean_lilith`, `true_north_lunar_node`). Aspect lists use the names of Kerykeion, the Python astrology library the CLI is built on: `Sun`, `Mean_Lilith`, `True_North_Lunar_Node`, `True_South_Lunar_Node`, `Ascendant`, `Descendant`, `Medium_Coeli` (midheaven), `Imum_Coeli`.
 - Charts are tropical, apparent geocentric, with Placidus houses, the true node, mean Lilith and Chiron. Beyond 66° of latitude the houses are those of 66°, as in the CLI.
 
-Where a command falls back on the clock in the CLI ("today", "now"), the API does the same: a missing date is today and a missing time is the current time, both in the request's timezone (UTC if none is given).
+Where a command falls back on the clock in the CLI, the API does the same. With no date and no time, the moment is now. A date without a time means noon UTC on that date, so a dated question has the same answer whenever it is asked (`ephemeris`, `moon`, `transit`'s `transit_date`). `horary` is the exception: a part left out comes from the present moment on the clock of the place.
 
 ## Endpoints
 
@@ -140,7 +140,7 @@ Mirrors `thoth transit`. The sky on a date against a natal chart, seen from the 
 |---|---|---|
 | `natal_date`, `natal_time`, `timezone` | yes, or `natal_utc` | Birth |
 | `lat`, `lng` | yes | Birthplace |
-| `transit_date` | no | Default today |
+| `transit_date` | no | Noon UTC on that date. Default now |
 | `transit_time` | no | Default the current time. `transit_utc` gives an instant instead |
 | `orb` | no | Degrees, default 3 |
 
@@ -162,7 +162,7 @@ Aspects are sorted by orb. Node, Lilith and angle names are shortened to `NN`, `
 
 ### POST /v1/transit-scan
 
-Mirrors `thoth transit-scan`. Transit aspects over a date range, read at noon on the natal zone's clock.
+Mirrors `thoth transit-scan`. Transit aspects over a date range, read at noon UTC on each day or week.
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -550,15 +550,16 @@ Mirrors `thoth core-version`. The CLI reports the version of its Python calculat
 {"version":"0.1.0","engine":"thoth-engine","swiss_ephemeris":"2.10.03","data":"DE441","years":"1800-2399","chiron":true,"fallback_allowed":false}
 ```
 
-## Differences from CLI 0.2.27
+## Differences from the CLI
+
+Checked against thoth-cli 0.2.29 on 3 December 2026: 26 commands and 6,035 values; planets agree within 0.011°.
 
 The API follows the CLI's rules and JSON shapes. It differs where the CLI depends on the network or on the machine it runs on, and in a few places where the CLI's output is wrong.
 
 - The CLI calculates with a Python core (`packages/core`, Kerykeion on pyswisseph). That core has no planet data files, so Swiss Ephemeris falls back to its built-in Moshier approximation. The API reads DE441. In the engine's tests (see Develop) the two agree within 0.006° on every planet and point compared, and within 2 seconds on returns, on the next phases and on eclipses. The angles of a return chart follow its time, so those 2 seconds show as up to 0.013° on the ascendant.
-- The API does not look places up by name (see the rules above). The CLI, given `--lat` and `--lng` without `--timezone`, replaces them with Greenwich. The API uses the coordinates you send.
+- The API does not look places up by name (see the rules above). The CLI looks up a city, or the zone of bare coordinates, online (GeoNames).
 - For dates before a zone adopted standard time, the API uses the zone's exact local mean time. The CLI rounds it to the minute: Ulm in 1879 is +0:53:28, which the CLI reads as +0:53.
 - In the CLI's `moon --extended`, `last` under `upcoming_phases` is wrong when that phase last happened more than 15 days ago, because the search returns the opposite phase. `age_days` is counted from the last new moon and is wrong with it. The API returns the real last occurrence.
-- The CLI's `ephemeris-range` cuts the end date to the 28th of its month and reads each day at noon London time (11:00 UTC in summer). The API keeps the end date you send and reads noon UTC.
 - `/v1/moon` adds `illuminated_fraction` next to the CLI's `illumination`.
 - `/v1/lunar-return` adds `lat` and `lng` to `location`.
 - `/v1/tarot` reverses one card in seven where the CLI reverses half, and each card carries a `glyph`.

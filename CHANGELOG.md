@@ -4,6 +4,10 @@ All notable changes to Thoth are documented in this file, newest first.
 
 ## Unreleased
 
+### Changed (engine and API)
+
+- A date without a time means noon UTC on that date, as in thoth-cli 0.2.29 (AKLO, 3 December 2026: one source of truth). `/v1/ephemeris`, `/v1/moon` and `/v1/transit`'s `transit_date` used the current time of day, so a dated answer changed through the day; the Moon could differ from the CLI by several degrees. `/v1/transit-scan` reads each day at noon UTC, not noon on the natal zone's clock. `/v1/horary` still takes a missing part from the present moment at its place, as the CLI does. Checked against the CLI: the same Moon to 0.0003°, the same 44 transit aspects, 206 scan hits each for March 2026.
+
 ### Added
 
 - Tarot card study (`packages/engine/src/tarot-study.ts`, data in `tarot-study.json`): for each of the 78 cards, the Rider-Waite-Smith image described symbol by symbol with its meaning (written from the deck art, 462 notes), the upright and reversed meanings, and computed correspondences from fixed Golden Dawn tables: number and its reduction, element, astrology (the decan for small cards 2 to 10), Hebrew letter with its meaning, class and value, path on the Tree of Life and the two sephiroth it joins (trumps) or sephira (small and court cards), Kabbalistic world, and Crowley's Thoth title. `GET /v1/tarot/card` now includes `study` (add `reversed=true` for the reversed reading); `POST /v1/tarot` adds it to every card with `study: true`.
