@@ -104,7 +104,8 @@ Two calculators exist side by side. The CLI uses the Python core. The engine is 
     |   |-- thoth_core/tarot.py     the deck and the draw
     |   `-- tests/
     |-- engine/                `thoth-engine`
-    |   |-- src/astrology.ts, tarot.ts, tarot-study.ts, numerology.ts, gematria.ts, thoth.ts
+    |   |-- src/astrology.ts, tarot.ts, tarot-study.ts, numerology.ts,
+    |   |   gematria.ts, thoth.ts
     |   |-- src/subject.ts     charts, aspects, composites, scores
     |   |-- src/events.ts      returns, lunar phases, eclipses, sunrise
     |   |-- src/commands.ts    one function per CLI command
