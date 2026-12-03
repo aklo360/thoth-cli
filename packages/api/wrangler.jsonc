@@ -1,0 +1,10 @@
+{
+  "name": "thoth-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "2026120301", "simple": { "limit": 60, "period": 60 } }],
+  "rules": [{ "type": "Data", "globs": ["**/*.se1"], "fallthrough": true }]
+}
