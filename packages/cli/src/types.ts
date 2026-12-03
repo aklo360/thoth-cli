@@ -513,8 +513,10 @@ export interface EphemerisOptions {
   day?: number;
 }
 
+/** Why a command gave no data. `kind` names which of the three failures it was (see lib/core.ts). */
 export interface ThothError {
   error: string;
+  kind?: 'calculation' | 'core-missing' | 'bad-output';
 }
 
 export type ThothResult<T> = T | ThothError;

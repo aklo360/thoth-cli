@@ -1,108 +1,55 @@
 /**
- * Binary resolution for thoth-core
+ * Where the calculation core is. The astrology commands run `thoth-core`, a separate program.
  * 𓅝
+ *
+ * The CLI finds it in exactly one of three places, first match wins:
+ *
+ *   dev      a source checkout's own Python core (packages/core/.venv), so the CLI runs the source beside it
+ *   bundled  the binary the install step downloaded into bin/<platform>/ (scripts/postinstall.js writes it)
+ *   path     neither exists: a `thoth-core` on the PATH, if the user installed one; otherwise the call fails
+ *            and core.ts reports the core as missing
  */
 
 import { platform, arch } from 'os';
 import { join, dirname } from 'path';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const here = dirname(fileURLToPath(import.meta.url));
 
-/**
- * Get the platform key for the current system
- */
+/** The platforms a core binary is released for. scripts/postinstall.js holds the same list. */
+export const PLATFORMS = ['darwin-arm64', 'darwin-x64', 'linux-x64', 'win32-x64'] as const;
+
+export type Core =
+  | { kind: 'dev'; command: string }
+  | { kind: 'bundled'; command: string; version: string | null }
+  | { kind: 'path'; command: 'thoth-core' };
+
+/** This machine's platform key, such as darwin-arm64. It may be one no binary is released for. */
 export function getPlatformKey(): string {
-  const p = platform();
-  const a = arch();
-  
-  // Map Node.js platform/arch to our binary names
-  const platformMap: Record<string, string> = {
-    'darwin': 'darwin',
-    'linux': 'linux',
-    'win32': 'win32',
-  };
-  
-  const archMap: Record<string, string> = {
-    'x64': 'x64',
-    'arm64': 'arm64',
-  };
-  
-  const mappedPlatform = platformMap[p];
-  const mappedArch = archMap[a];
-  
-  if (!mappedPlatform || !mappedArch) {
-    throw new Error(`Unsupported platform: ${p}-${a}`);
-  }
-  
-  return `${mappedPlatform}-${mappedArch}`;
+  return `${platform()}-${arch()}`;
 }
 
-/**
- * Get the binary name for the current platform
- */
+export function isSupportedPlatform(key: string = getPlatformKey()): boolean {
+  return (PLATFORMS as readonly string[]).includes(key);
+}
+
 export function getBinaryName(): string {
-  const p = platform();
-  return p === 'win32' ? 'thoth-core.exe' : 'thoth-core';
+  return platform() === 'win32' ? 'thoth-core.exe' : 'thoth-core';
 }
 
-/**
- * Get the path to the thoth-core binary
- */
-export function getBinaryPath(): string {
-  const platformKey = getPlatformKey();
-  const binaryName = getBinaryName();
-  
-  // Look in various locations
-  const possiblePaths = [
-    // Linked development checkout: prefer the local Python core when available.
-    // This keeps the CLI in sync with source-only commands that may not exist in
-    // the last published PyInstaller binary.
-    join(__dirname, '..', '..', 'core', '.venv', 'bin', binaryName),
-    // Installed via npm (production) - dist/ is one level down from package root
-    join(__dirname, '..', 'bin', platformKey, binaryName),
-    // Installed via npm (alt path)
-    join(__dirname, '..', '..', 'bin', platformKey, binaryName),
-    // Development (monorepo)
-    join(__dirname, '..', '..', '..', 'bin', platformKey, binaryName),
-  ];
-  
-  for (const p of possiblePaths) {
-    if (existsSync(p)) {
-      return p;
-    }
+export function resolveCore(): Core {
+  const name = getBinaryName();
+  const dev = join(here, '..', '..', 'core', '.venv', platform() === 'win32' ? 'Scripts' : 'bin', name);
+  if (existsSync(dev)) return { kind: 'dev', command: dev };
+
+  // dist/ sits one level below the package root in the published package.
+  const folder = join(here, '..', 'bin', getPlatformKey());
+  const bundled = join(folder, name);
+  if (existsSync(bundled)) {
+    const stamp = join(folder, 'VERSION');
+    return { kind: 'bundled', command: bundled, version: existsSync(stamp) ? readFileSync(stamp, 'utf8').trim() : null };
   }
-  
-  // Fallback: try to use Python directly (development mode)
-  return 'python';
-}
 
-/**
- * Check if we're using the compiled binary or Python fallback
- */
-export function isUsingBinary(): boolean {
-  const path = getBinaryPath();
-  return path !== 'python' && existsSync(path);
-}
-
-/**
- * Get the command args for running thoth-core
- */
-export function getCommand(): { command: string; args: string[] } {
-  const binaryPath = getBinaryPath();
-  
-  if (binaryPath === 'python') {
-    // Fallback: use thoth-core CLI (installed via uv tool install or pipx)
-    // This is the recommended way for end users
-    return {
-      command: 'thoth-core',
-      args: [],
-    };
-  }
-  
-  return {
-    command: binaryPath,
-    args: [],
-  };
+  return { kind: 'path', command: 'thoth-core' };
 }

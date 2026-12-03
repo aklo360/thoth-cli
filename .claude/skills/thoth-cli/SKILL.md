@@ -1,11 +1,11 @@
 ---
 name: thoth-cli
-version: 0.2.26
+version: 0.2.29
 description: "Hermetic divination CLI: astrology (natal, transits, electional, returns, synastry), tarot (cryptographic random), gematria (Hebrew/Greek/English), numerology (Pythagorean). ALWAYS run CLI first—never fabricate positions or draws."
 author: "aklo360"
 homepage: "https://thothcli.com"
-repository: "https://github.com/aklo360/thoth-cli"
-license: "MIT"
+repository: "https://github.com/aklo360/thoth"
+license: "AGPL-3.0-or-later"
 metadata:
   openclaw:
     emoji: "𓅝"
@@ -22,7 +22,7 @@ metadata:
 
 # thoth-cli — Hermetic Divination Tools
 
-𓅝 **v0.2.26** | Swiss Ephemeris • secrets.SystemRandom • Classical Gematria • Pythagorean Numerology
+𓅝 **v0.2.29** | Swiss Ephemeris • secrets.SystemRandom • Classical Gematria • Pythagorean Numerology
 
 **Source:** https://github.com/aklo360/thoth-cli  
 **npm:** https://www.npmjs.com/package/thoth-cli  

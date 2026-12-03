@@ -37,3 +37,6 @@ coverage/
 .env.local
 cache/
 *.sqlite
+
+# Cloudflare local state
+.wrangler/

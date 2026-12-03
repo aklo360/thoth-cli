@@ -39,6 +39,10 @@ export default {
     try{
       const body=request.method==='GET'?Object.fromEntries(url.searchParams):await request.json().catch(()=>{throw new RangeError('Send a JSON body.');});
       return json(await route(body));
-    }catch(e:any){return json({error:e instanceof RangeError||e?.name==='RangeError'?e.message:'Calculation failed.'},e instanceof RangeError?400:500);}
+    }catch(e:any){
+      // A request the caller can fix is a RangeError: 400 with its message. Anything else is ours: 500, no detail.
+      const bad=e instanceof RangeError||e?.name==='RangeError';
+      return json({error:bad?e.message:'Calculation failed.'},bad?400:500);
+    }
   }
 };

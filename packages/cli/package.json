@@ -1,6 +1,6 @@
 {
   "name": "thoth-cli",
-  "version": "0.2.28",
+  "version": "0.2.29",
   "description": "𓅝 Astrological calculations from the command line. Swiss Ephemeris precision. Built for humans and agents.",
   "author": "AKLO <aklo@aklolabs.com>",
   "license": "AGPL-3.0-or-later",
@@ -19,7 +19,9 @@
     "build": "tsup src/index.ts src/bin.ts --format esm --dts --clean",
     "dev": "tsup src/index.ts src/bin.ts --format esm --dts --watch",
     "postinstall": "node scripts/postinstall.js",
-    "test": "vitest"
+    "test": "vitest",
+    "release-check": "node scripts/release-check.mjs",
+    "prepublishOnly": "npm run build && node scripts/release-check.mjs"
   },
   "dependencies": {
     "chalk": "^5.3.0",
@@ -46,6 +48,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/aklo360/thoth-cli.git"
+    "url": "https://github.com/aklo360/thoth.git"
+  },
+  "homepage": "https://github.com/aklo360/thoth",
+  "bugs": {
+    "url": "https://github.com/aklo360/thoth/issues"
   }
 }

@@ -5,7 +5,11 @@ All commands output JSON to stdout for consumption by thoth-cli
 """
 
 import typer
+
+from thoth_core.subject import (CoreError, GREENWICH, NEW_YORK, Place, PlaceMode, make_subject, moment,
+                      resolve_place, subject_at)
 import json
+import logging
 import sys
 from typing import Optional, List
 from datetime import datetime, timedelta
@@ -15,6 +19,10 @@ app = typer.Typer(
     help="Astrological calculation engine. Outputs JSON.",
     add_completion=False,
 )
+
+
+# The library logs to stderr (its shared GeoNames account, failed lookups). stderr carries one JSON error line only.
+logging.disable(logging.CRITICAL)
 
 
 def output_json(data: dict) -> None:
@@ -28,46 +36,23 @@ def output_error(message: str, code: int = 1) -> None:
     raise typer.Exit(code)
 
 
+def installed_version(package: str) -> Optional[str]:
+    """A dependency's version, or None where its metadata is not shipped."""
+    from importlib.metadata import PackageNotFoundError, version
+    try:
+        return version(package)
+    except PackageNotFoundError:
+        return None
+
+
 def create_subject(name: str, year: int, month: int, day: int, hour: int, minute: int,
                    city: Optional[str] = None, nation: str = "US",
-                   lat: Optional[float] = None, lng: Optional[float] = None):
-    """Helper to create an AstrologicalSubject."""
-    from kerykeion import AstrologicalSubject
-    
-    if city:
-        subject = AstrologicalSubject(name, year, month, day, hour, minute, city=city, nation=nation)
-    elif lat is not None and lng is not None:
-        subject = AstrologicalSubject(name, year, month, day, hour, minute, lat=lat, lng=lng)
-    else:
-        output_error("Must provide either --city or both --lat and --lng")
-    return true_local_time(subject, name, year, month, day, hour, minute)
-
-
-def true_local_time(subject, name: str, year: int, month: int, day: int, hour: int, minute: int):
-    """Use the birthplace's own local mean time for dates before its zone had standard time.
-
-    Before standard time, a town's clocks ran on its own local mean time: four minutes for each degree of
-    longitude. The zone database knows only the local mean time of each zone's reference city (Berlin for all of
-    Germany), so a birth elsewhere in the zone came out minutes off: 14 minutes for Ulm in 1879, which moves the
-    Ascendant about 3 degrees. When the zone was still on local mean time at this date, the chart is recalculated
-    from the birthplace's longitude, to the nearest minute.
-    """
-    from datetime import datetime, timedelta
-    import pytz
-    from kerykeion import AstrologicalSubject
-
-    try:
-        local = pytz.timezone(subject.tz_str).localize(datetime(year, month, day, hour, minute))
-    except Exception:
-        return subject
-    if local.tzname() != "LMT":
-        return subject
-    utc = datetime(year, month, day, hour, minute) - timedelta(seconds=round(subject.lng * 240)) + timedelta(seconds=30)
-    return AstrologicalSubject(
-        name, utc.year, utc.month, utc.day, utc.hour, utc.minute,
-        city=subject.city, nation=subject.nation, lat=subject.lat, lng=subject.lng,
-        tz_str="Etc/UTC", online=False,
-    )
+                   lat: Optional[float] = None, lng: Optional[float] = None,
+                   zone: Optional[str] = None, place: Optional[Place] = None):
+    """A chart for a wall-clock time at a place. Every command builds its charts here (see subject.py)."""
+    subject, _ = make_subject(name, year, month, day, hour, minute,
+                              place or resolve_place(city, nation, lat, lng, zone))
+    return subject
 
 
 def extract_planet_data(subject, planet_name: str) -> Optional[dict]:
@@ -153,18 +138,8 @@ def chart(
     try:
         if full and svg:
             raise ValueError("--full cannot be combined with --svg")
-        if timezone:
-            if lat is None or lng is None:
-                raise ValueError("--timezone requires both --lat and --lng")
-            from kerykeion import AstrologicalSubject
-            subject = AstrologicalSubject(
-                name, year, month, day, hour, minute,
-                city=city or "Coordinates", nation=nation, lat=lat, lng=lng,
-                tz_str=timezone, online=False,
-            )
-            subject = true_local_time(subject, name, year, month, day, hour, minute)
-        else:
-            subject = create_subject(name, year, month, day, hour, minute, city, nation, lat, lng)
+        place = resolve_place(city, nation, lat, lng, timezone)
+        subject, clock = make_subject(name, year, month, day, hour, minute, place)
         
         # If SVG requested, generate and output
         if svg:
@@ -222,11 +197,8 @@ def chart(
                 "hour": hour,
                 "minute": minute,
             },
-            "location": {
-                "lat": subject.lat if hasattr(subject, 'lat') else lat,
-                "lng": subject.lng if hasattr(subject, 'lng') else lng,
-                "city": subject.city if hasattr(subject, 'city') else None,
-            },
+            "location": place.describe(),
+            "clock": clock.value,
             "planets": planets,
             "houses": houses,
             "aspects": aspects,
@@ -243,13 +215,13 @@ def chart(
             },
         }
         if full:
-            from importlib.metadata import version
+            from thoth_core import __version__
             result["full"] = {
                 "schema_version": 1,
                 "engine": {
-                    "thoth_core": version("thoth-core"),
-                    "kerykeion": version("kerykeion"),
-                    "pyswisseph": version("pyswisseph"),
+                    "thoth_core": __version__,
+                    "kerykeion": installed_version("kerykeion"),
+                    "pyswisseph": installed_version("pyswisseph"),
                 },
                 "subject": json.loads(subject.json()),
                 "aspects": [
@@ -288,18 +260,12 @@ def transit(
 ):
     """Calculate transits to natal chart."""
     try:
-        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute,
-                               natal_city, nation, natal_lat, natal_lng)
+        place = resolve_place(natal_city, nation, natal_lat, natal_lng)
+        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute, place=place)
         
-        now = datetime.now()
-        transit_subj = create_subject(
-            "Transit",
-            transit_year or now.year,
-            transit_month or now.month,
-            transit_day or now.day,
-            now.hour, now.minute,
-            natal_city, nation, natal_lat, natal_lng
-        )
+        # The transit moment: now, or noon UTC on the given date. Seen from the natal place.
+        now = moment(transit_year, transit_month, transit_day)
+        transit_subj = subject_at("Transit", now, place)
         
         # If SVG requested
         if svg:
@@ -380,16 +346,14 @@ def solar_return(
     try:
         from kerykeion import PlanetaryReturnFactory
         
-        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute,
-                               natal_city, nation, natal_lat, natal_lng)
+        place = resolve_place(natal_city, nation, natal_lat, natal_lng)
+        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute, place=place)
         
-        # Create return factory
+        # The return is cast for where the person is at the time: --return-city, else the birthplace.
+        there = resolve_place(return_city, nation) if return_city else place
         prf = PlanetaryReturnFactory(
-            natal,
-            city=return_city or natal_city,
-            nation=nation,
-            lat=natal_lat if not (return_city or natal_city) else None,
-            lng=natal_lng if not (return_city or natal_city) else None,
+            natal, city=there.city, nation=there.nation, lat=there.lat, lng=there.lng,
+            tz_str=there.zone, online=False,
         )
         
         # Get solar return
@@ -467,15 +431,14 @@ def lunar_return(
     try:
         from kerykeion import PlanetaryReturnFactory
         
-        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute,
-                               natal_city, nation, natal_lat, natal_lng)
+        place = resolve_place(natal_city, nation, natal_lat, natal_lng)
+        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute, place=place)
         
+        # The return is cast for where the person is at the time: --return-city, else the birthplace.
+        there = resolve_place(return_city, nation) if return_city else place
         prf = PlanetaryReturnFactory(
-            natal,
-            city=return_city or natal_city,
-            nation=nation,
-            lat=natal_lat if not (return_city or natal_city) else None,
-            lng=natal_lng if not (return_city or natal_city) else None,
+            natal, city=there.city, nation=there.nation, lat=there.lat, lng=there.lng,
+            tz_str=there.zone, online=False,
         )
         
         lr = prf.next_return_from_date(from_year, from_month, from_day, return_type="Lunar")
@@ -627,6 +590,7 @@ def progressions(
         progressed_date = birth_date + timedelta(days=years_of_life)
         
         # Create progressed chart
+        place = resolve_place(natal_city, nation, natal_lat, natal_lng)
         progressed = create_subject(
             "Progressed",
             progressed_date.year,
@@ -634,12 +598,11 @@ def progressions(
             progressed_date.day,
             progressed_date.hour,
             progressed_date.minute,
-            natal_city, nation, natal_lat, natal_lng
+            place=place
         )
         
         # Also get natal chart for comparison
-        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute,
-                               natal_city, nation, natal_lat, natal_lng)
+        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute, place=place)
         
         if svg:
             from kerykeion import KerykeionChartSVG
@@ -700,10 +663,8 @@ def ephemeris_range(
 ):
     """Get ephemeris positions over a date range."""
     try:
-        from kerykeion import AstrologicalSubject
-        
         start = datetime(start_year, start_month, start_day)
-        end = datetime(end_year, end_month, min(end_day, 28))  # Safe day
+        end = datetime(end_year, end_month, end_day)
         
         step_delta = {
             "day": timedelta(days=1),
@@ -715,12 +676,7 @@ def ephemeris_range(
         current = start
         
         while current <= end:
-            subject = AstrologicalSubject(
-                "Ephemeris",
-                current.year, current.month, current.day,
-                12, 0,
-                lat=0, lng=0,
-            )
+            subject = subject_at("Ephemeris", current.replace(hour=12, minute=0))   # noon UTC
             
             planet = getattr(subject, body.lower(), None)
             if planet:
@@ -781,18 +737,9 @@ def moon(
 ):
     """Get moon phase and position."""
     try:
-        from kerykeion import AstrologicalSubject
-        
-        now = datetime.now()
-        subject = AstrologicalSubject(
-            "Moon",
-            year or now.year,
-            month or now.month,
-            day or now.day,
-            now.hour, now.minute,
-            lat=lat,
-            lng=lng,
-        )
+        # Now, or noon UTC on the given date. The Moon's place in the zodiac does not depend on where you stand.
+        now = moment(year, month, day)
+        subject = subject_at("Moon", now, Place(PlaceMode.DEFAULT, lat, lng, "Etc/UTC", "Coordinates", "US"))
         
         sun_pos = subject.sun.abs_pos
         moon_pos = subject.moon.abs_pos
@@ -842,21 +789,12 @@ def ephemeris(
 ):
     """Get ephemeris position for a celestial body."""
     try:
-        from kerykeion import AstrologicalSubject
-        
-        now = datetime.now()
-        subject = AstrologicalSubject(
-            "Ephemeris",
-            year or now.year,
-            month or now.month,
-            day or now.day,
-            now.hour, now.minute,
-            lat=0, lng=0,
-        )
+        now = moment(year, month, day)   # now, or noon UTC on the given date
+        subject = subject_at("Ephemeris", now)
         
         planet = getattr(subject, body.lower(), None)
         if not planet:
-            output_error(f"Unknown body: {body}")
+            raise CoreError(f"Unknown body: {body}")
             return
         
         output_json({
@@ -978,8 +916,8 @@ def solar_arc(
     """Calculate solar arc directions (all planets move by Sun's arc)."""
     try:
         # Get natal chart
-        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute,
-                               natal_city, nation, natal_lat, natal_lng)
+        place = resolve_place(natal_city, nation, natal_lat, natal_lng)
+        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute, place=place)
         
         # Calculate the arc: current Sun position - natal Sun position
         # For solar arc, we calculate the progressed Sun position using secondary progression
@@ -999,7 +937,7 @@ def solar_arc(
             "Progressed",
             progressed_date.year, progressed_date.month, progressed_date.day,
             progressed_date.hour, progressed_date.minute,
-            natal_city, nation, natal_lat, natal_lng
+            place=place
         )
         
         # Solar arc = progressed Sun position - natal Sun position
@@ -1120,37 +1058,17 @@ def horary(
     try:
         from kerykeion import AstrologicalSubject, NatalAspects
         
-        # Use current time if not specified
-        now = datetime.now()
+        # Where the question is asked: the place given, else New York (stated in the output).
+        place = resolve_place(city, nation, lat, lng, default=NEW_YORK)
+        # When: the wall-clock time given at that place; any part left out is taken from the present moment there.
+        import pytz
+        now = datetime.now(pytz.timezone(place.zone))
         chart_year = year or now.year
         chart_month = month or now.month
         chart_day = day or now.day
         chart_hour = hour if hour is not None else now.hour
         chart_minute = minute if minute is not None else now.minute
-        
-        # Create the horary chart
-        if city:
-            chart = AstrologicalSubject(
-                "Horary",
-                chart_year, chart_month, chart_day,
-                chart_hour, chart_minute,
-                city=city, nation=nation,
-            )
-        elif lat is not None and lng is not None:
-            chart = AstrologicalSubject(
-                "Horary",
-                chart_year, chart_month, chart_day,
-                chart_hour, chart_minute,
-                lat=lat, lng=lng,
-            )
-        else:
-            # Default to NYC if no location specified
-            chart = AstrologicalSubject(
-                "Horary",
-                chart_year, chart_month, chart_day,
-                chart_hour, chart_minute,
-                city="New York", nation="US",
-            )
+        chart = create_subject("Horary", chart_year, chart_month, chart_day, chart_hour, chart_minute, place=place)
         
         # Traditional rulers for horary
         traditional_rulers = {
@@ -1371,29 +1289,15 @@ def score(
 ):
     """Calculate relationship compatibility score."""
     try:
-        from kerykeion import AstrologicalSubjectFactory, RelationshipScoreFactory
+        from kerykeion import RelationshipScoreFactory
         
-        p1 = AstrologicalSubjectFactory.from_birth_data(
-            name1, year1, month1, day1, hour1, minute1,
-            city=city1 if city1 else None,
-            nation=nation1,
-            lat=lat1 if lat1 else 51.4769,
-            lng=lng1 if lng1 else 0.0005,
-            tz_str="UTC",
-            online=bool(city1),
-        )
+        # A birth with no place given is read at Greenwich on UTC (stated here; give a place for a real score).
+        p1 = create_subject(name1, year1, month1, day1, hour1, minute1,
+                            place=resolve_place(city1, nation1, lat1, lng1, default=GREENWICH))
+        p2 = create_subject(name2, year2, month2, day2, hour2, minute2,
+                            place=resolve_place(city2, nation2, lat2, lng2, default=GREENWICH))
         
-        p2 = AstrologicalSubjectFactory.from_birth_data(
-            name2, year2, month2, day2, hour2, minute2,
-            city=city2 if city2 else None,
-            nation=nation2,
-            lat=lat2 if lat2 else 51.4769,
-            lng=lng2 if lng2 else 0.0005,
-            tz_str="UTC",
-            online=bool(city2),
-        )
-        
-        factory = RelationshipScoreFactory(p1, p2)
+        factory = RelationshipScoreFactory(p1.model(), p2.model())
         result = factory.get_relationship_score()
         
         output_json({
@@ -1454,10 +1358,14 @@ def moon_extended(
     try:
         from kerykeion import AstrologicalSubjectFactory, MoonPhaseDetailsFactory
         
-        now = datetime.now()
-        y = year or now.year
-        m = month or now.month
-        d = day or now.day
+        # Now, or noon UTC on the given date, expressed as wall-clock time in the zone asked for.
+        import pytz
+        try:
+            zone = pytz.timezone(tz)
+        except Exception:
+            raise CoreError(f"Unknown time zone '{tz}'. Use an IANA name such as America/New_York.")
+        now = pytz.utc.localize(moment(year, month, day)).astimezone(zone)
+        y, m, d = now.year, now.month, now.day
         
         subject = AstrologicalSubjectFactory.from_birth_data(
             "Moon", y, m, d, now.hour, now.minute,
@@ -1536,8 +1444,8 @@ def transit_scan(
 ):
     """Scan for transit aspects over a date range."""
     try:
-        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute,
-                               natal_city, nation, natal_lat, natal_lng)
+        place = resolve_place(natal_city, nation, natal_lat, natal_lng)
+        natal = create_subject("Natal", natal_year, natal_month, natal_day, natal_hour, natal_minute, place=place)
         
         from kerykeion import SynastryAspects
         
@@ -1551,11 +1459,7 @@ def transit_scan(
         seen_aspects = set()
         
         while current <= end:
-            transit_subj = create_subject(
-                "Transit",
-                current.year, current.month, current.day, 12, 0,
-                natal_city, nation, natal_lat, natal_lng
-            )
+            transit_subj = subject_at("Transit", current.replace(hour=12, minute=0), place)   # noon UTC
             
             synastry = SynastryAspects(transit_subj, natal)
             
@@ -1718,7 +1622,7 @@ def tarot_card(
         
         card = get_card(identifier)
         if card is None:
-            output_error(f"Card not found: {identifier}")
+            raise CoreError(f"Card not found: {identifier}")
             return
         
         output_json(card)
@@ -1775,7 +1679,7 @@ def tarot_spreads():
 @app.command()
 def version():
     """Show version."""
-    from . import __version__
+    from thoth_core import __version__
     output_json({"version": __version__})
 
 
