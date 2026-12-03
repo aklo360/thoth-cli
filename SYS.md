@@ -153,7 +153,7 @@ Same file (`read_clock`, `Clock`, `moment`).
 - "Now" is the present instant in UTC. The machine's own zone plays no part.
 - A date with no time (`moon --date`, `ephemeris --date`, `transit --transit-date`, each step of `ephemeris-range` and `transit-scan`) means noon UTC, so a dated question has one answer whenever it is asked.
 - `horary` reads a given time as wall-clock time at the place of the question; parts left out come from the present moment at that place.
-- The engine has the same rule in `zonedTimeToUtc(date, time, zone, longitude)`; the longitude is optional and callers must pass it to get local mean time for the birthplace.
+- The engine and the API read times the same way (since 3 December 2026, AKLO: one source of truth): noon UTC for a date with no time, the present moment at its place for horary. Local mean time is in `zonedTimeToUtc(date, time, zone, longitude)`; the longitude is optional and callers must pass it to get local mean time for the birthplace.
 
 ### 4.3 Core: where the calculator is
 
@@ -265,10 +265,9 @@ All 26 CLI commands have a TypeScript implementation in the engine and a route i
 - Chiron needs the asteroid file `seas_18.se1` (223 KB, from the same Swiss Ephemeris commit as the other data, hash in `vendor/manifest.json`). It is optional in `createAstrology`; without it charts leave Chiron out. The API loads it.
 - The API takes latitude, longitude and an IANA timezone (or a UTC instant) where the CLI takes a city. It makes no network calls. Routes, fields and examples: `packages/api/README.md`.
 - Checked against the Python core (Kerykeion 5.10.0, pyswisseph 2.10.3.2) and thoth-cli 0.2.27 with `npm test` in `packages/engine`. The reference output and the scripts that produce it are in `packages/engine/tests/fixtures/`. Planets agree within 0.006°, event times within 2 seconds. The Python core has no planet files and runs on the Moshier fallback; the engine reads DE441.
-- Differences from the CLI are listed in `packages/api/README.md` under "Differences from CLI 0.2.27". Several are CLI faults the engine does not copy. The two that change results most: `moon --extended` reports the wrong last phase when it was more than 15 days ago, and coordinates given without `--timezone` are replaced by Greenwich.
+- Differences from the CLI are listed in `packages/api/README.md` under "Differences from the CLI". Checked against thoth-cli 0.2.29 on 3 December 2026: 26 commands, 6,035 values, planets within 0.011°. The one that changes results most: the CLI's `moon --extended` reports the wrong last phase when it was more than 15 days ago; the engine does not copy it.
 - SVG chart output: the seven commands that take `--svg` in the CLI (`chart`, `transit`, `solar-return`, `lunar-return`, `synastry`, `composite`, `progressions`) return an `svg` field when the request has `svg: true`. The API also returns the image alone when the request has `Accept: image/svg+xml`. The image is the engine's own drawing and differs from the CLI's, which Kerykeion draws. `svg_file` is refused, and so is `svg` on any other command. Details: `packages/api/README.md`, Chart images.
 - Heaviest requests, measured in Node on an Apple M4: a one-year daily transit scan about 45 ms of CPU, the largest allowed scan (4000 days) about 430 ms, a year of hourly positions for ten bodies about 180 ms. Cloudflare's free plan allows 10 ms of CPU a request and the paid plan 30 s by default. Which plan this Worker is on was not checked.
-- That list of differences was written against CLI 0.2.27. Version 0.2.29 fixes two of them in the core: coordinates without `--timezone`, and `ephemeris-range` ending on the 28th and reading noon in London. Update the list once 0.2.29 is released.
 
 ## 7. Run the checks
 
