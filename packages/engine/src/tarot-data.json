@@ -1,0 +1,1712 @@
+{
+  "deck": [
+    {
+      "number": 0,
+      "name": "The Fool",
+      "arcana": "major",
+      "hebrew": "א (Aleph)",
+      "path": 11,
+      "element": "Air",
+      "keywords_upright": [
+        "beginnings",
+        "innocence",
+        "spontaneity",
+        "free spirit",
+        "leap of faith"
+      ],
+      "keywords_reversed": [
+        "recklessness",
+        "risk-taking",
+        "holding back",
+        "foolishness"
+      ]
+    },
+    {
+      "number": 1,
+      "name": "The Magician",
+      "arcana": "major",
+      "hebrew": "ב (Beth)",
+      "path": 12,
+      "planet": "Mercury",
+      "keywords_upright": [
+        "manifestation",
+        "willpower",
+        "skill",
+        "resourcefulness",
+        "power"
+      ],
+      "keywords_reversed": [
+        "manipulation",
+        "poor planning",
+        "untapped talents",
+        "trickery"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "The High Priestess",
+      "arcana": "major",
+      "hebrew": "ג (Gimel)",
+      "path": 13,
+      "planet": "Moon",
+      "keywords_upright": [
+        "intuition",
+        "mystery",
+        "unconscious",
+        "inner voice",
+        "divine feminine"
+      ],
+      "keywords_reversed": [
+        "secrets",
+        "withdrawal",
+        "silence",
+        "blocked intuition"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "The Empress",
+      "arcana": "major",
+      "hebrew": "ד (Daleth)",
+      "path": 14,
+      "planet": "Venus",
+      "keywords_upright": [
+        "fertility",
+        "abundance",
+        "nature",
+        "nurturing",
+        "sensuality"
+      ],
+      "keywords_reversed": [
+        "creative block",
+        "dependence",
+        "emptiness",
+        "smothering"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "The Emperor",
+      "arcana": "major",
+      "hebrew": "ה (Heh)",
+      "path": 15,
+      "zodiac": "Aries",
+      "keywords_upright": [
+        "authority",
+        "structure",
+        "control",
+        "fatherhood",
+        "stability"
+      ],
+      "keywords_reversed": [
+        "domination",
+        "rigidity",
+        "lack of discipline",
+        "tyranny"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "The Hierophant",
+      "arcana": "major",
+      "hebrew": "ו (Vav)",
+      "path": 16,
+      "zodiac": "Taurus",
+      "keywords_upright": [
+        "tradition",
+        "conformity",
+        "teaching",
+        "institution",
+        "spiritual wisdom"
+      ],
+      "keywords_reversed": [
+        "rebellion",
+        "subversion",
+        "new approaches",
+        "freedom"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "The Lovers",
+      "arcana": "major",
+      "hebrew": "ז (Zayin)",
+      "path": 17,
+      "zodiac": "Gemini",
+      "keywords_upright": [
+        "love",
+        "harmony",
+        "relationships",
+        "choices",
+        "alignment"
+      ],
+      "keywords_reversed": [
+        "disharmony",
+        "imbalance",
+        "misalignment",
+        "bad choices"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "The Chariot",
+      "arcana": "major",
+      "hebrew": "ח (Cheth)",
+      "path": 18,
+      "zodiac": "Cancer",
+      "keywords_upright": [
+        "control",
+        "willpower",
+        "victory",
+        "determination",
+        "direction"
+      ],
+      "keywords_reversed": [
+        "lack of control",
+        "opposition",
+        "aggression",
+        "no direction"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Strength",
+      "arcana": "major",
+      "hebrew": "ט (Teth)",
+      "path": 19,
+      "zodiac": "Leo",
+      "keywords_upright": [
+        "courage",
+        "patience",
+        "inner strength",
+        "compassion",
+        "influence"
+      ],
+      "keywords_reversed": [
+        "self-doubt",
+        "weakness",
+        "insecurity",
+        "raw emotion"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "The Hermit",
+      "arcana": "major",
+      "hebrew": "י (Yod)",
+      "path": 20,
+      "zodiac": "Virgo",
+      "keywords_upright": [
+        "soul-searching",
+        "introspection",
+        "inner guidance",
+        "solitude",
+        "wisdom"
+      ],
+      "keywords_reversed": [
+        "isolation",
+        "loneliness",
+        "withdrawal",
+        "lost"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Wheel of Fortune",
+      "arcana": "major",
+      "hebrew": "כ (Kaph)",
+      "path": 21,
+      "planet": "Jupiter",
+      "keywords_upright": [
+        "change",
+        "cycles",
+        "fate",
+        "destiny",
+        "turning point",
+        "luck"
+      ],
+      "keywords_reversed": [
+        "bad luck",
+        "resistance to change",
+        "breaking cycles"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Justice",
+      "arcana": "major",
+      "hebrew": "ל (Lamed)",
+      "path": 22,
+      "zodiac": "Libra",
+      "keywords_upright": [
+        "fairness",
+        "truth",
+        "cause and effect",
+        "law",
+        "clarity"
+      ],
+      "keywords_reversed": [
+        "unfairness",
+        "dishonesty",
+        "lack of accountability"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "The Hanged Man",
+      "arcana": "major",
+      "hebrew": "מ (Mem)",
+      "path": 23,
+      "element": "Water",
+      "keywords_upright": [
+        "pause",
+        "surrender",
+        "new perspective",
+        "letting go",
+        "sacrifice"
+      ],
+      "keywords_reversed": [
+        "delays",
+        "resistance",
+        "stalling",
+        "indecision"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Death",
+      "arcana": "major",
+      "hebrew": "נ (Nun)",
+      "path": 24,
+      "zodiac": "Scorpio",
+      "keywords_upright": [
+        "endings",
+        "change",
+        "transformation",
+        "transition",
+        "release"
+      ],
+      "keywords_reversed": [
+        "resistance to change",
+        "inability to move on",
+        "stagnation"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Temperance",
+      "arcana": "major",
+      "hebrew": "ס (Samekh)",
+      "path": 25,
+      "zodiac": "Sagittarius",
+      "keywords_upright": [
+        "balance",
+        "moderation",
+        "patience",
+        "purpose",
+        "alchemy"
+      ],
+      "keywords_reversed": [
+        "imbalance",
+        "excess",
+        "lack of long-term vision"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "The Devil",
+      "arcana": "major",
+      "hebrew": "ע (Ayin)",
+      "path": 26,
+      "zodiac": "Capricorn",
+      "keywords_upright": [
+        "shadow self",
+        "attachment",
+        "addiction",
+        "materialism",
+        "bondage"
+      ],
+      "keywords_reversed": [
+        "releasing limiting beliefs",
+        "breaking free",
+        "detachment"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "The Tower",
+      "arcana": "major",
+      "hebrew": "פ (Peh)",
+      "path": 27,
+      "planet": "Mars",
+      "keywords_upright": [
+        "sudden change",
+        "upheaval",
+        "revelation",
+        "chaos",
+        "awakening"
+      ],
+      "keywords_reversed": [
+        "fear of change",
+        "avoiding disaster",
+        "delaying inevitable"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "The Star",
+      "arcana": "major",
+      "hebrew": "צ (Tzaddi)",
+      "path": 28,
+      "zodiac": "Aquarius",
+      "keywords_upright": [
+        "hope",
+        "faith",
+        "renewal",
+        "serenity",
+        "inspiration",
+        "healing"
+      ],
+      "keywords_reversed": [
+        "lack of faith",
+        "despair",
+        "disconnection"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "The Moon",
+      "arcana": "major",
+      "hebrew": "ק (Qoph)",
+      "path": 29,
+      "zodiac": "Pisces",
+      "keywords_upright": [
+        "illusion",
+        "fear",
+        "anxiety",
+        "intuition",
+        "unconscious",
+        "dreams"
+      ],
+      "keywords_reversed": [
+        "release of fear",
+        "repressed emotion",
+        "clarity"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "The Sun",
+      "arcana": "major",
+      "hebrew": "ר (Resh)",
+      "path": 30,
+      "planet": "Sun",
+      "keywords_upright": [
+        "joy",
+        "success",
+        "positivity",
+        "vitality",
+        "celebration",
+        "truth"
+      ],
+      "keywords_reversed": [
+        "inner child",
+        "sadness",
+        "overly optimistic"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Judgement",
+      "arcana": "major",
+      "hebrew": "ש (Shin)",
+      "path": 31,
+      "element": "Fire",
+      "keywords_upright": [
+        "reflection",
+        "reckoning",
+        "awakening",
+        "rebirth",
+        "calling"
+      ],
+      "keywords_reversed": [
+        "self-doubt",
+        "refusal of self-examination",
+        "ignoring call"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "The World",
+      "arcana": "major",
+      "hebrew": "ת (Tau)",
+      "path": 32,
+      "planet": "Saturn",
+      "keywords_upright": [
+        "completion",
+        "integration",
+        "accomplishment",
+        "travel",
+        "wholeness"
+      ],
+      "keywords_reversed": [
+        "lack of completion",
+        "lack of closure",
+        "stagnation"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Ace of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "ace",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Kether",
+      "theme": "source, potential, seed",
+      "keywords_upright": [
+        "inspiration",
+        "new opportunity",
+        "potential",
+        "power"
+      ],
+      "keywords_reversed": [
+        "delays",
+        "lack of motivation"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Two of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "two",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Chokmah",
+      "theme": "duality, balance, choice",
+      "keywords_upright": [
+        "planning",
+        "decisions",
+        "discovery",
+        "progress"
+      ],
+      "keywords_reversed": [
+        "fear of unknown",
+        "lack of planning"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Three of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "three",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Binah",
+      "theme": "growth, creativity, expression",
+      "keywords_upright": [
+        "expansion",
+        "foresight",
+        "enterprise",
+        "growth"
+      ],
+      "keywords_reversed": [
+        "obstacles",
+        "delays",
+        "frustration"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Four of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "four",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Chesed",
+      "theme": "stability, foundation, structure",
+      "keywords_upright": [
+        "celebration",
+        "harmony",
+        "homecoming",
+        "prosperity"
+      ],
+      "keywords_reversed": [
+        "lack of support",
+        "transience"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Five of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "five",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Geburah",
+      "theme": "conflict, loss, challenge",
+      "keywords_upright": [
+        "competition",
+        "conflict",
+        "tension",
+        "diversity"
+      ],
+      "keywords_reversed": [
+        "avoiding conflict",
+        "inner conflict"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Six of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "six",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Tiphareth",
+      "theme": "harmony, success, balance",
+      "keywords_upright": [
+        "victory",
+        "recognition",
+        "success",
+        "pride"
+      ],
+      "keywords_reversed": [
+        "fall from grace",
+        "ego"
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Seven of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "seven",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Netzach",
+      "theme": "assessment, reflection, perseverance",
+      "keywords_upright": [
+        "defense",
+        "perseverance",
+        "standing ground"
+      ],
+      "keywords_reversed": [
+        "giving up",
+        "overwhelmed"
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Eight of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "eight",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Hod",
+      "theme": "movement, speed, change",
+      "keywords_upright": [
+        "speed",
+        "movement",
+        "swift action",
+        "travel"
+      ],
+      "keywords_reversed": [
+        "delays",
+        "frustration",
+        "waiting"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Nine of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "nine",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Yesod",
+      "theme": "fruition, attainment, near-completion",
+      "keywords_upright": [
+        "resilience",
+        "persistence",
+        "last stand",
+        "boundaries"
+      ],
+      "keywords_reversed": [
+        "exhaustion",
+        "paranoia"
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Ten of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "ten",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": "Malkuth",
+      "theme": "completion, ending, manifestation",
+      "keywords_upright": [
+        "burden",
+        "responsibility",
+        "hard work",
+        "completion"
+      ],
+      "keywords_reversed": [
+        "carrying too much",
+        "breakdown"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Page of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "page",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": null,
+      "theme": "student, message, new energy",
+      "keywords_upright": [
+        "enthusiasm",
+        "exploration",
+        "discovery",
+        "potential"
+      ],
+      "keywords_reversed": [
+        "lack of direction",
+        "procrastination"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Knight of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "knight",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": null,
+      "theme": "action, movement, quest",
+      "keywords_upright": [
+        "energy",
+        "passion",
+        "adventure",
+        "impulsiveness"
+      ],
+      "keywords_reversed": [
+        "haste",
+        "scattered energy"
+      ]
+    },
+    {
+      "number": 34,
+      "name": "Queen of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "queen",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": null,
+      "theme": "mastery, nurturing, inward",
+      "keywords_upright": [
+        "courage",
+        "confidence",
+        "determination",
+        "independence"
+      ],
+      "keywords_reversed": [
+        "jealousy",
+        "selfishness"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "King of Wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "king",
+      "element": "Fire",
+      "domain": "will, creativity, passion, enterprise",
+      "sephira": null,
+      "theme": "authority, command, outward",
+      "keywords_upright": [
+        "leadership",
+        "vision",
+        "entrepreneur",
+        "honor"
+      ],
+      "keywords_reversed": [
+        "impulsiveness",
+        "ruthlessness"
+      ]
+    },
+    {
+      "number": 36,
+      "name": "Ace of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "ace",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Kether",
+      "theme": "source, potential, seed",
+      "keywords_upright": [
+        "new love",
+        "compassion",
+        "creativity",
+        "emotion"
+      ],
+      "keywords_reversed": [
+        "blocked emotions",
+        "emptiness"
+      ]
+    },
+    {
+      "number": 37,
+      "name": "Two of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "two",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Chokmah",
+      "theme": "duality, balance, choice",
+      "keywords_upright": [
+        "partnership",
+        "unity",
+        "attraction",
+        "connection"
+      ],
+      "keywords_reversed": [
+        "imbalance",
+        "broken communication"
+      ]
+    },
+    {
+      "number": 38,
+      "name": "Three of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "three",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Binah",
+      "theme": "growth, creativity, expression",
+      "keywords_upright": [
+        "celebration",
+        "friendship",
+        "creativity",
+        "community"
+      ],
+      "keywords_reversed": [
+        "overindulgence",
+        "gossip"
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Four of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "four",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Chesed",
+      "theme": "stability, foundation, structure",
+      "keywords_upright": [
+        "apathy",
+        "contemplation",
+        "disconnection",
+        "meditation"
+      ],
+      "keywords_reversed": [
+        "retreat",
+        "depression"
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Five of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "five",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Geburah",
+      "theme": "conflict, loss, challenge",
+      "keywords_upright": [
+        "loss",
+        "grief",
+        "disappointment",
+        "regret"
+      ],
+      "keywords_reversed": [
+        "acceptance",
+        "moving on"
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Six of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "six",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Tiphareth",
+      "theme": "harmony, success, balance",
+      "keywords_upright": [
+        "nostalgia",
+        "memories",
+        "childhood",
+        "innocence"
+      ],
+      "keywords_reversed": [
+        "living in past",
+        "unrealistic"
+      ]
+    },
+    {
+      "number": 42,
+      "name": "Seven of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "seven",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Netzach",
+      "theme": "assessment, reflection, perseverance",
+      "keywords_upright": [
+        "illusion",
+        "choices",
+        "fantasy",
+        "wishful thinking"
+      ],
+      "keywords_reversed": [
+        "clarity",
+        "reality check"
+      ]
+    },
+    {
+      "number": 43,
+      "name": "Eight of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "eight",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Hod",
+      "theme": "movement, speed, change",
+      "keywords_upright": [
+        "abandonment",
+        "walking away",
+        "seeking truth"
+      ],
+      "keywords_reversed": [
+        "fear of change",
+        "stagnation"
+      ]
+    },
+    {
+      "number": 44,
+      "name": "Nine of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "nine",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Yesod",
+      "theme": "fruition, attainment, near-completion",
+      "keywords_upright": [
+        "contentment",
+        "satisfaction",
+        "wish fulfilled",
+        "gratitude"
+      ],
+      "keywords_reversed": [
+        "dissatisfaction",
+        "greed"
+      ]
+    },
+    {
+      "number": 45,
+      "name": "Ten of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "ten",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": "Malkuth",
+      "theme": "completion, ending, manifestation",
+      "keywords_upright": [
+        "harmony",
+        "family",
+        "fulfillment",
+        "alignment"
+      ],
+      "keywords_reversed": [
+        "dysfunction",
+        "broken home"
+      ]
+    },
+    {
+      "number": 46,
+      "name": "Page of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "page",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": null,
+      "theme": "student, message, new energy",
+      "keywords_upright": [
+        "creative opportunity",
+        "curiosity",
+        "intuition"
+      ],
+      "keywords_reversed": [
+        "emotional immaturity",
+        "escapism"
+      ]
+    },
+    {
+      "number": 47,
+      "name": "Knight of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "knight",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": null,
+      "theme": "action, movement, quest",
+      "keywords_upright": [
+        "romance",
+        "imagination",
+        "charm",
+        "idealism"
+      ],
+      "keywords_reversed": [
+        "moodiness",
+        "unrealistic"
+      ]
+    },
+    {
+      "number": 48,
+      "name": "Queen of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "queen",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": null,
+      "theme": "mastery, nurturing, inward",
+      "keywords_upright": [
+        "compassion",
+        "calm",
+        "comfort",
+        "intuitive"
+      ],
+      "keywords_reversed": [
+        "insecurity",
+        "dependence"
+      ]
+    },
+    {
+      "number": 49,
+      "name": "King of Cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "king",
+      "element": "Water",
+      "domain": "emotions, relationships, intuition",
+      "sephira": null,
+      "theme": "authority, command, outward",
+      "keywords_upright": [
+        "emotional balance",
+        "diplomacy",
+        "devotion"
+      ],
+      "keywords_reversed": [
+        "manipulation",
+        "moodiness"
+      ]
+    },
+    {
+      "number": 50,
+      "name": "Ace of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "ace",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Kether",
+      "theme": "source, potential, seed",
+      "keywords_upright": [
+        "clarity",
+        "breakthrough",
+        "new idea",
+        "truth"
+      ],
+      "keywords_reversed": [
+        "confusion",
+        "chaos",
+        "brutality"
+      ]
+    },
+    {
+      "number": 51,
+      "name": "Two of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "two",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Chokmah",
+      "theme": "duality, balance, choice",
+      "keywords_upright": [
+        "difficult decision",
+        "stalemate",
+        "denial",
+        "blocked"
+      ],
+      "keywords_reversed": [
+        "indecision",
+        "information overload"
+      ]
+    },
+    {
+      "number": 52,
+      "name": "Three of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "three",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Binah",
+      "theme": "growth, creativity, expression",
+      "keywords_upright": [
+        "heartbreak",
+        "sorrow",
+        "grief",
+        "separation"
+      ],
+      "keywords_reversed": [
+        "recovery",
+        "forgiveness"
+      ]
+    },
+    {
+      "number": 53,
+      "name": "Four of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "four",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Chesed",
+      "theme": "stability, foundation, structure",
+      "keywords_upright": [
+        "rest",
+        "recovery",
+        "contemplation",
+        "restoration"
+      ],
+      "keywords_reversed": [
+        "restlessness",
+        "burnout"
+      ]
+    },
+    {
+      "number": 54,
+      "name": "Five of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "five",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Geburah",
+      "theme": "conflict, loss, challenge",
+      "keywords_upright": [
+        "conflict",
+        "defeat",
+        "hostility",
+        "tension"
+      ],
+      "keywords_reversed": [
+        "reconciliation",
+        "moving on"
+      ]
+    },
+    {
+      "number": 55,
+      "name": "Six of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "six",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Tiphareth",
+      "theme": "harmony, success, balance",
+      "keywords_upright": [
+        "transition",
+        "leaving behind",
+        "moving on",
+        "travel"
+      ],
+      "keywords_reversed": [
+        "resistance",
+        "unfinished business"
+      ]
+    },
+    {
+      "number": 56,
+      "name": "Seven of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "seven",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Netzach",
+      "theme": "assessment, reflection, perseverance",
+      "keywords_upright": [
+        "deception",
+        "strategy",
+        "resourcefulness",
+        "cunning"
+      ],
+      "keywords_reversed": [
+        "confession",
+        "conscience"
+      ]
+    },
+    {
+      "number": 57,
+      "name": "Eight of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "eight",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Hod",
+      "theme": "movement, speed, change",
+      "keywords_upright": [
+        "restriction",
+        "imprisonment",
+        "victim mentality"
+      ],
+      "keywords_reversed": [
+        "freedom",
+        "release",
+        "new perspective"
+      ]
+    },
+    {
+      "number": 58,
+      "name": "Nine of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "nine",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Yesod",
+      "theme": "fruition, attainment, near-completion",
+      "keywords_upright": [
+        "anxiety",
+        "worry",
+        "fear",
+        "nightmares",
+        "despair"
+      ],
+      "keywords_reversed": [
+        "hope",
+        "reaching out"
+      ]
+    },
+    {
+      "number": 59,
+      "name": "Ten of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "ten",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": "Malkuth",
+      "theme": "completion, ending, manifestation",
+      "keywords_upright": [
+        "painful ending",
+        "betrayal",
+        "crisis",
+        "rock bottom"
+      ],
+      "keywords_reversed": [
+        "recovery",
+        "regeneration"
+      ]
+    },
+    {
+      "number": 60,
+      "name": "Page of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "page",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": null,
+      "theme": "student, message, new energy",
+      "keywords_upright": [
+        "curiosity",
+        "new ideas",
+        "thirst for knowledge"
+      ],
+      "keywords_reversed": [
+        "scattered thoughts",
+        "cynicism"
+      ]
+    },
+    {
+      "number": 61,
+      "name": "Knight of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "knight",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": null,
+      "theme": "action, movement, quest",
+      "keywords_upright": [
+        "ambition",
+        "action",
+        "drive",
+        "fast thinking"
+      ],
+      "keywords_reversed": [
+        "impatience",
+        "recklessness"
+      ]
+    },
+    {
+      "number": 62,
+      "name": "Queen of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "queen",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": null,
+      "theme": "mastery, nurturing, inward",
+      "keywords_upright": [
+        "independence",
+        "perception",
+        "clear boundaries"
+      ],
+      "keywords_reversed": [
+        "cold",
+        "bitter",
+        "cruel"
+      ]
+    },
+    {
+      "number": 63,
+      "name": "King of Swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "king",
+      "element": "Air",
+      "domain": "thought, conflict, truth, intellect",
+      "sephira": null,
+      "theme": "authority, command, outward",
+      "keywords_upright": [
+        "intellectual power",
+        "authority",
+        "truth",
+        "ethics"
+      ],
+      "keywords_reversed": [
+        "manipulation",
+        "tyranny"
+      ]
+    },
+    {
+      "number": 64,
+      "name": "Ace of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "ace",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Kether",
+      "theme": "source, potential, seed",
+      "keywords_upright": [
+        "opportunity",
+        "prosperity",
+        "new venture",
+        "manifestation"
+      ],
+      "keywords_reversed": [
+        "lost opportunity",
+        "scarcity"
+      ]
+    },
+    {
+      "number": 65,
+      "name": "Two of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "two",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Chokmah",
+      "theme": "duality, balance, choice",
+      "keywords_upright": [
+        "balance",
+        "adaptability",
+        "time management",
+        "juggling"
+      ],
+      "keywords_reversed": [
+        "imbalance",
+        "disorganization"
+      ]
+    },
+    {
+      "number": 66,
+      "name": "Three of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "three",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Binah",
+      "theme": "growth, creativity, expression",
+      "keywords_upright": [
+        "teamwork",
+        "collaboration",
+        "learning",
+        "building"
+      ],
+      "keywords_reversed": [
+        "lack of teamwork",
+        "mediocrity"
+      ]
+    },
+    {
+      "number": 67,
+      "name": "Four of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "four",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Chesed",
+      "theme": "stability, foundation, structure",
+      "keywords_upright": [
+        "security",
+        "conservation",
+        "control",
+        "stability"
+      ],
+      "keywords_reversed": [
+        "greed",
+        "materialism",
+        "possessiveness"
+      ]
+    },
+    {
+      "number": 68,
+      "name": "Five of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "five",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Geburah",
+      "theme": "conflict, loss, challenge",
+      "keywords_upright": [
+        "hardship",
+        "loss",
+        "isolation",
+        "worry",
+        "poverty"
+      ],
+      "keywords_reversed": [
+        "recovery",
+        "improvement"
+      ]
+    },
+    {
+      "number": 69,
+      "name": "Six of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "six",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Tiphareth",
+      "theme": "harmony, success, balance",
+      "keywords_upright": [
+        "generosity",
+        "giving",
+        "sharing",
+        "charity",
+        "prosperity"
+      ],
+      "keywords_reversed": [
+        "debt",
+        "selfishness"
+      ]
+    },
+    {
+      "number": 70,
+      "name": "Seven of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "seven",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Netzach",
+      "theme": "assessment, reflection, perseverance",
+      "keywords_upright": [
+        "patience",
+        "investment",
+        "perseverance",
+        "reward"
+      ],
+      "keywords_reversed": [
+        "impatience",
+        "lack of reward"
+      ]
+    },
+    {
+      "number": 71,
+      "name": "Eight of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "eight",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Hod",
+      "theme": "movement, speed, change",
+      "keywords_upright": [
+        "skill",
+        "craftsmanship",
+        "diligence",
+        "mastery"
+      ],
+      "keywords_reversed": [
+        "perfectionism",
+        "lack of ambition"
+      ]
+    },
+    {
+      "number": 72,
+      "name": "Nine of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "nine",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Yesod",
+      "theme": "fruition, attainment, near-completion",
+      "keywords_upright": [
+        "luxury",
+        "self-sufficiency",
+        "abundance",
+        "discipline"
+      ],
+      "keywords_reversed": [
+        "overindulgence",
+        "superficiality"
+      ]
+    },
+    {
+      "number": 73,
+      "name": "Ten of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "ten",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": "Malkuth",
+      "theme": "completion, ending, manifestation",
+      "keywords_upright": [
+        "wealth",
+        "inheritance",
+        "family",
+        "legacy",
+        "establishment"
+      ],
+      "keywords_reversed": [
+        "financial failure",
+        "loss"
+      ]
+    },
+    {
+      "number": 74,
+      "name": "Page of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "page",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": null,
+      "theme": "student, message, new energy",
+      "keywords_upright": [
+        "manifestation",
+        "new skill",
+        "scholarship"
+      ],
+      "keywords_reversed": [
+        "lack of progress",
+        "procrastination"
+      ]
+    },
+    {
+      "number": 75,
+      "name": "Knight of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "knight",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": null,
+      "theme": "action, movement, quest",
+      "keywords_upright": [
+        "hard work",
+        "productivity",
+        "routine",
+        "efficiency"
+      ],
+      "keywords_reversed": [
+        "boredom",
+        "laziness"
+      ]
+    },
+    {
+      "number": 76,
+      "name": "Queen of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "queen",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": null,
+      "theme": "mastery, nurturing, inward",
+      "keywords_upright": [
+        "practicality",
+        "nurturing",
+        "financial security"
+      ],
+      "keywords_reversed": [
+        "self-centeredness",
+        "jealousy"
+      ]
+    },
+    {
+      "number": 77,
+      "name": "King of Pentacles",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "king",
+      "element": "Earth",
+      "domain": "material, work, body, resources",
+      "sephira": null,
+      "theme": "authority, command, outward",
+      "keywords_upright": [
+        "abundance",
+        "security",
+        "discipline",
+        "leadership"
+      ],
+      "keywords_reversed": [
+        "greed",
+        "materialism"
+      ]
+    }
+  ],
+  "spreads": {
+    "single": {
+      "name": "Single Card",
+      "count": 1,
+      "positions": [
+        "The Card"
+      ],
+      "description": "A single card for quick insight or daily guidance."
+    },
+    "3-card": {
+      "name": "Three Card Spread",
+      "count": 3,
+      "positions": [
+        "Past",
+        "Present",
+        "Future"
+      ],
+      "description": "Past influences, present situation, future direction."
+    },
+    "celtic": {
+      "name": "Celtic Cross",
+      "count": 10,
+      "positions": [
+        "Significator (Present)",
+        "Crossing (Challenge)",
+        "Foundation (Root)",
+        "Recent Past",
+        "Crown (Potential)",
+        "Near Future",
+        "Self (Attitude)",
+        "Environment",
+        "Hopes & Fears",
+        "Outcome"
+      ],
+      "description": "The classic comprehensive spread for deep questions."
+    },
+    "horseshoe": {
+      "name": "Horseshoe Spread",
+      "count": 7,
+      "positions": [
+        "Past",
+        "Present",
+        "Hidden Influences",
+        "Obstacles",
+        "External Influences",
+        "Advice",
+        "Outcome"
+      ],
+      "description": "A versatile spread for situation analysis."
+    },
+    "relationship": {
+      "name": "Relationship Spread",
+      "count": 6,
+      "positions": [
+        "You",
+        "The Other",
+        "The Connection",
+        "Challenges",
+        "Strengths",
+        "Potential"
+      ],
+      "description": "Insight into a relationship dynamic."
+    },
+    "decision": {
+      "name": "Decision Spread",
+      "count": 5,
+      "positions": [
+        "The Situation",
+        "Option A",
+        "Option B",
+        "What You Need to Know",
+        "Advice"
+      ],
+      "description": "Help with a choice between two paths."
+    }
+  }
+}

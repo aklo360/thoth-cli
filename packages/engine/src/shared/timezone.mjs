@@ -1,0 +1,36 @@
+import history from './tz-history.json' with {type:'json'};
+// Before 1970 the runtime's own tz data is not trusted: it merges zones that agree since 1970, so Oslo in 1960 would run on Berlin's clock.
+// The table holds each zone's own history from the IANA `backzone` file (scripts/build-tz-history.py). Times are seconds.
+const SEVENTY=Date.UTC(1970,0,1);
+function earlyUtc(names,wall){
+  const id=names.find(name=>typeof name==='string'&&Object.hasOwn(history.zones,name));if(id===undefined)return null;
+  // A table is the first offset, then (start, offset) pairs. Walk it for the stretch in which the local clock read `wall`.
+  const t=history.tables[history.zones[id]],local=wall/1000;
+  for(let k=0;;k++){
+    const utc=local-t[2*k],end=2*k+1<t.length?t[2*k+1]:Infinity;if(utc>=end)continue;
+    // A time the clocks skipped over is read as if they had not yet changed. A time that came twice is the first of the two.
+    return k&&utc<t[2*k-1]?local-t[2*k-2]:utc;
+  }
+}
+export function resolveTimeZone(value){
+  if(value===undefined||value===null||value==='')return null;
+  if(typeof value!=='string'||value.length>100)throw new RangeError('Invalid timezone');
+  return new Intl.DateTimeFormat('en-US',{timeZone:value}).resolvedOptions().timeZone;
+}
+export function localTime(date,timeZone){
+  return new Intl.DateTimeFormat('en-US',{timeZone,year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(date);
+}
+// A clock time in a named timezone, as a UTC instant. Uses the timezone's own history, so daylight time in 1991 is right,
+// and before 1970 each country's own clock rather than the merged one.
+export function zonedTimeToUtc(date,time,timeZone){
+  const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date||''),t=/^(\d{1,2}):(\d{2})$/.exec(time||'');
+  if(!d||!t||+d[2]<1||+d[2]>12||+d[3]<1||+d[3]>31||+t[1]>23||+t[2]>59)throw new RangeError('Give the birth date as YYYY-MM-DD and the time as HH:MM on a 24-hour clock.');
+  const zone=resolveTimeZone(timeZone);if(!zone)throw new RangeError('Give the birthplace timezone, such as America/New_York.');
+  const wall=Date.UTC(+d[1],+d[2]-1,+d[3],+t[1],+t[2]);
+  if(new Date(wall).getUTCDate()!==+d[3])throw new RangeError('That date does not exist.');
+  if(wall<SEVENTY){const early=earlyUtc([timeZone,zone],wall);if(early!==null)return new Date(early*1000);}
+  const format=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+  const offset=at=>{const p=Object.fromEntries(format.formatToParts(new Date(at)).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-at;};
+  let utc=wall-offset(wall);utc=wall-offset(utc);
+  return new Date(utc);
+}

@@ -466,7 +466,7 @@ The skill file includes:
 
 ## License
 
-**MIT** — Use it for anything. Free forever.
+**AGPL-3.0-or-later** (from the next release; versions up to 0.2.27 were published under MIT). Thoth uses the official Swiss Ephemeris, which is licensed under the AGPL, so Thoth is too. Free to use, study, change and share. If you run a changed version as a network service, you must offer its source to the people who use it.
 
 ---
 

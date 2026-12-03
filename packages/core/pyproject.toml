@@ -7,7 +7,7 @@ name = "thoth-core"
 version = "0.1.0"
 description = "Astrological calculation engine built on Swiss Ephemeris"
 readme = "README.md"
-license = "MIT"
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.9"
 authors = [
     { name = "AKLO", email = "aklo@aklolabs.com" },
@@ -16,7 +16,7 @@ keywords = ["astrology", "ephemeris", "swiss-ephemeris", "horoscope", "natal-cha
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
