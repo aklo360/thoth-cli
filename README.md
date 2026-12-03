@@ -4,7 +4,7 @@
 
 # 𓅝 thoth-cli
 
-**Hermetic divination from the command line. v0.2.27**
+**Hermetic divination from the command line. v0.2.28**
 
 [![npm version](https://img.shields.io/npm/v/thoth-cli.svg)](https://www.npmjs.com/package/thoth-cli)
 [![license](https://img.shields.io/npm/l/thoth-cli.svg)](https://github.com/aklo360/thoth-cli/blob/main/LICENSE)
@@ -466,7 +466,7 @@ The skill file includes:
 
 ## License
 
-**AGPL-3.0-or-later** (from the next release; versions up to 0.2.27 were published under MIT). Thoth uses the official Swiss Ephemeris, which is licensed under the AGPL, so Thoth is too. Free to use, study, change and share. If you run a changed version as a network service, you must offer its source to the people who use it.
+**AGPL-3.0-or-later** (from 0.2.28; versions up to 0.2.27 were published under MIT). Thoth uses the official Swiss Ephemeris, which is licensed under the AGPL, so Thoth is too. Free to use, study, change and share. If you run a changed version as a network service, you must offer its source to the people who use it.
 
 ---
 

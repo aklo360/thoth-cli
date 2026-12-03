@@ -28,7 +28,7 @@ import { calculateGematria, compareGematria, lookupGematria } from './lib/gematr
 import { calculateNumerology, calculatePersonalCycle } from './lib/numerology.js';
 import { isError } from './types.js';
 
-const CLI_VERSION = '0.2.27';
+const CLI_VERSION = '0.2.28';
 
 const program = new Command();
 

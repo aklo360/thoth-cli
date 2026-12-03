@@ -4,6 +4,12 @@ All notable changes to thoth-cli will be documented in this file.
 
 ## Unreleased
 
+## [0.2.28] - 2026-12-03
+
+The npm package now downloads core binaries built from this release (0.2.27 still used the 0.2.17 binaries).
+
+First release under AGPL-3.0-or-later; versions up to 0.2.27 were MIT. The npm package now carries the licence text.
+
 ### Fixed
 
 - Births before standard time now use the birthplace's own local mean time (four minutes for each degree of longitude) where the zone database only has the zone's reference city. Einstein (Ulm, 14 March 1879, 11:30) had his Ascendant at Cancer 8°55'; it is now Cancer 11°38', against 11°39' in the published chart. Modern births are unchanged. Applies to the Python core that the `thoth` CLI runs.

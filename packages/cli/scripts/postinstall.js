@@ -14,7 +14,7 @@ import https from 'https';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const VERSION = '0.2.17';
+const VERSION = '0.2.28';   // the release whose core binaries this package downloads
 const REPO = 'aklo360/thoth-cli';
 
 // Use jsDelivr CDN for faster downloads (mirrors GitHub releases)

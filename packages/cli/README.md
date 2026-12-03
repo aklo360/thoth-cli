@@ -382,7 +382,7 @@ node dist/bin.js chart --date 1879-03-14 --time 11:30 --city "New York"
 
 ## License
 
-**MIT** — Use it for anything. Free forever.
+**AGPL-3.0-or-later** (from 0.2.28; versions up to 0.2.27 were published under MIT). Thoth uses the official Swiss Ephemeris, which is licensed under the AGPL, so Thoth is too. Free to use, study, change and share. If you run a changed version as a network service, you must offer its source to the people who use it.
 
 ---
 

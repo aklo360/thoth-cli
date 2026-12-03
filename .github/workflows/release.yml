@@ -40,6 +40,16 @@ jobs:
           cd packages/core
           pyinstaller --onefile --name thoth-core --collect-data kerykeion thoth_core/cli.py
 
+      # The binary must run on its own platform before it is released: an offline chart for a birth before
+      # standard time, whose Ascendant must be in Cancer (Einstein, Ulm, 14 March 1879, 11:30).
+      - name: Smoke test the binary
+        shell: bash
+        run: |
+          cd packages/core/dist
+          ./thoth-core chart --year 1879 --month 3 --day 14 --hour 11 --minute 30 --lat 48.4011 --lng 9.9876 --timezone Europe/Berlin --nation DE > chart.json
+          python -c "import json; c=json.load(open('chart.json')); a=c['houses']['1']; assert a['sign']=='Can' and abs(a['position']-11.65)<0.2, a; print('Ascendant', a)"
+          rm chart.json
+
       - name: Rename and compress binary (Unix)
         if: matrix.os != 'windows-latest'
         run: |
