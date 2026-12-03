@@ -15,6 +15,7 @@
     "./subject": "./packages/engine/src/subject.ts",
     "./events": "./packages/engine/src/events.ts",
     "./key": "./packages/engine/src/key.ts",
+    "./svg": "./packages/engine/src/svg.ts",
     "./tarot-data.json": "./packages/engine/src/tarot-data.json",
     "./tarot-glyphs": "./packages/engine/src/shared/tarot-glyphs.mjs",
     "./swisseph.wasm": "./packages/engine/src/vendor/swisseph.wasm",

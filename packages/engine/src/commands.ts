@@ -3,8 +3,9 @@
 // The CLI finds places by name online. Nothing here uses the network: give `lat`/`lng` (or `latitude`/`longitude`) and either
 // a clock time with an IANA `timezone`, or a UTC instant. Bad input throws RangeError.
 import type {createAstrology} from './astrology.ts';
-import {createSubjects,moonPhase,norm,SIGNS,type Subject,type Point} from './subject.ts';
+import {createSubjects,moonPhase,norm,SIGNS,type Subject,type Point,type Aspect} from './subject.ts';
 import {createEvents} from './events.ts';
+import {chartSvg,clip,type WheelInput} from './svg.ts';
 import {zonedTimeToUtc,utcToZoned,resolveTimeZone} from './shared/timezone.mjs';
 
 type In=Record<string,any>;
@@ -48,7 +49,13 @@ function day(value:unknown,label:string){
   return ms;
 }
 const step=(value:unknown,allowed:string[],fallback:string)=>{const s=given(value)?String(value):fallback;return allowed.includes(s)?s:bad(`step must be one of: ${allowed.join(', ')}.`);};
-const noSvg=(b:In)=>{if(b.svg||b.svg_file)bad('SVG output is not available from the engine or the API; use the thoth CLI for charts as images.');};
+// `svg` asks for the chart as an image, on the seven commands that draw one in the CLI. `svg_file` names a file for the CLI to write; the engine writes no files.
+function wantsSvg(b:In){
+  if(given(b.svg_file))bad('svg_file is not available: the engine and the API do not write files. Where a command draws a chart, send svg: true and save the svg field of the result.');
+  if([true,'true','1',1].includes(b.svg))return true;
+  if(given(b.svg)&&![false,'false','0',0].includes(b.svg))bad('svg must be true or false.');
+  return false;
+}
 
 // One chart's moment and place. `p` prefixes the date, time and utc fields ("natal_"); `s` suffixes every field ("1").
 // Births need a timezone or a UTC instant. Where the CLI falls back on the clock ("today", "now"), `now` allows the same.
@@ -86,6 +93,15 @@ export function createCommands(astro:Astro){
   const phase=(s:Subject)=>({name:s.lunar_phase.moon_phase_name,emoji:s.lunar_phase.moon_emoji});
   const byOrb=<T extends {orb:number}>(list:T[])=>list.sort((a,b)=>a.orb-b.orb);
   const label=(b:In,key='city')=>given(b[key])?text(b[key],key,100):null;
+  // What a wheel shows of a chart: its fourteen points and twelve cusps, with the Ascendant and Midheaven named on the rim.
+  // An aspect gets a line when the wheel shows both of its ends. In a bi-wheel the outer chart's angles are not shown;
+  // `outer` says which end of each aspect is the outer chart's.
+  const wheel=(s:Subject)=>({points:POINTS.filter(n=>s.points[n]).map(n=>s.points[n]),cusps:s.houses.map(h=>h.abs_pos)});
+  const shown=(name:string,outer:boolean)=>POINTS.includes(name.toLowerCase())||(!outer&&(name==='Ascendant'||name==='Medium_Coeli'));
+  const lines=(list:Aspect[],outer?:'p1_name'|'p2_name')=>list.filter(a=>shown(a.p1_name,outer==='p1_name')&&shown(a.p2_name,outer==='p2_name')).map(a=>({from:a.p1_abs_pos,to:a.p2_abs_pos,aspect:a.aspect}));
+  const own=(s:Subject)=>lines(S.single(s).filter(a=>a.orbit<=8));
+  const drawn=(wanted:boolean,make:()=>WheelInput)=>wanted?{svg:chartSvg(make())}:{};
+  const nick=(name:string)=>clip(name,16);
 
   // One named body at an instant, without casting a whole chart.
   function bodyAt(jd:number,name:string,place?:[number,number]){
@@ -107,14 +123,14 @@ export function createCommands(astro:Astro){
 
   // thoth chart
   function chart(b:In){
-    noSvg(b);
-    const w=read(b),name=text(b.name,'name',200,'Subject'),s=cast(name,w,Boolean(b.full)),all=S.single(s);
+    const image=wantsSvg(b),w=read(b),name=text(b.name,'name',200,'Subject'),s=cast(name,w,Boolean(b.full)),all=S.single(s);
     const elements:In={Fire:0,Earth:0,Air:0,Water:0},modes:In={Cardinal:0,Fixed:0,Mutable:0};
     for(const n of PLANETS.slice(0,7)){elements[s.points[n].element]++;modes[s.points[n].quality]++;}
     const result:In={name,datetime:{year:w.local.year,month:w.local.month,day:w.local.day,hour:w.local.hour,minute:w.local.minute},
       location:{lat:s.lat,lng:s.lng,city:label(b)},planets:table(s,POINTS,planet),houses:cusps(s),
       aspects:all.filter(a=>a.orbit<=8).map(a=>({planet1:a.p1_name,planet2:a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})),
-      elements,modes,lunar_phase:phase(s),ascendant:spot(s.houses[0]),midheaven:spot(s.houses[9])};
+      elements,modes,lunar_phase:phase(s),ascendant:spot(s.houses[0]),midheaven:spot(s.houses[9]),
+      ...drawn(image,()=>({title:name,subtitle:`Natal chart · ${w.local.date} ${w.local.time}`,inner:wheel(s),aspects:lines(all.filter(a=>a.orbit<=8))}))};
     // --full: every point and aspect unrounded, with Kerykeion's field names. Not the whole Kerykeion model.
     if(b.full)result.full={schema_version:1,
       engine:{thoth_engine:ENGINE_VERSION,swiss_ephemeris:astro.version,data:'DE441',fallback_allowed:false},
@@ -128,36 +144,36 @@ export function createCommands(astro:Astro){
   }
   // thoth transit
   function transit(b:In){
-    noSvg(b);
-    const n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n),orb=number(b.orb,'orb',0,30,3);
+    const image=wantsSvg(b),n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n),orb=number(b.orb,'orb',0,30,3);
     const t=read(b,{p:'transit_',zone:n.zone,now:true}),sky=cast('Transit',t);
     const short:In={True_North_Lunar_Node:'NN',True_South_Lunar_Node:'SN',Mean_Lilith:'Lilith',Medium_Coeli:'MC',Imum_Coeli:'IC',Ascendant:'ASC',Descendant:'DSC'};
-    const aspects=byOrb(S.dual(sky,natal).filter(a=>a.orbit<=orb).map(a=>({transit_planet:short[a.p1_name]??a.p1_name,natal_planet:short[a.p2_name]??a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})));
-    return {natal:{datetime:n.local.date,city:label(b)},transit:{datetime:t.local.date,planets:table(sky,PLANETS,planet),lunar_phase:phase(sky)},aspects};
+    const found=S.dual(sky,natal).filter(a=>a.orbit<=orb),aspects=byOrb(found.map(a=>({transit_planet:short[a.p1_name]??a.p1_name,natal_planet:short[a.p2_name]??a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})));
+    return {natal:{datetime:n.local.date,city:label(b)},transit:{datetime:t.local.date,planets:table(sky,PLANETS,planet),lunar_phase:phase(sky)},aspects,
+      ...drawn(image,()=>({title:'Transits',subtitle:`Inner: natal ${n.local.date} · Outer: transit ${t.local.date}`,inner:wheel(natal),outer:wheel(sky),aspects:lines(found,'p1_name')}))};
   }
   // The chart for the moment a return is exact. Kerykeion casts it on the whole second.
   function returnChart(b:In,body:0|1,from:number){
-    noSvg(b);
-    const n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n);
+    const image=wantsSvg(b),n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n);
     const moved=given(b.return_lat??b.return_latitude)||given(b.return_lng??b.return_longitude);
     const lat=moved?number(b.return_lat??b.return_latitude,'return_lat',-90,90):n.lat,lng=moved?number(b.return_lng??b.return_longitude,'return_lng',-180,180):n.lng;
     let zone:string|null=n.zone;
     if(given(b.return_timezone)){try{zone=resolveTimeZone(b.return_timezone);}catch{bad('return_timezone must be an IANA name such as America/New_York.');}}
     const jd=E.crossing(body,natal.points[body?'moon':'sun'].abs_pos,jdOf(from)),utc=new Date(Math.floor(msOf(jd)/1000)*1000);
-    return {n,natal,chart:cast('Return',{utc,lat,lng}),exact_datetime:utcToZoned(utc,zone!).iso,city:label(b,'return_city')??label(b)};
+    const chart=cast('Return',{utc,lat,lng}),exact_datetime=utcToZoned(utc,zone!).iso;
+    return {n,natal,chart,exact_datetime,city:label(b,'return_city')??label(b),picture:(title:string)=>drawn(image,()=>({title,subtitle:`Exact ${exact_datetime} · natal ${n.local.date}`,inner:wheel(chart),aspects:own(chart)}))};
   }
   // thoth solar-return
   function solarReturn(b:In){
     const year=number(b.year??b.return_year,'year',1800,2399);if(!Number.isInteger(year))bad('year must be a whole number.');
-    const{n,chart:c,exact_datetime,city}=returnChart(b,0,Date.UTC(year,0,1));
+    const{n,chart:c,exact_datetime,city,picture}=returnChart(b,0,Date.UTC(year,0,1));
     return {type:'Solar Return',natal_date:n.local.date,return_year:year,exact_datetime,location:{city,lat:c.lat,lng:c.lng},planets:table(c,[...PLANETS,'chiron'],brief),houses:cusps(c),
-      ascendant:spot(c.points.ascendant),midheaven:spot(c.points.medium_coeli),lunar_phase:phase(c)};
+      ascendant:spot(c.points.ascendant),midheaven:spot(c.points.medium_coeli),lunar_phase:phase(c),...picture(`Solar Return ${year}`)};
   }
   // thoth lunar-return
   function lunarReturn(b:In){
-    const from=day(b.from,'from'),{n,natal,chart:c,exact_datetime,city}=returnChart(b,1,from);
+    const from=day(b.from,'from'),{n,natal,chart:c,exact_datetime,city,picture}=returnChart(b,1,from);
     return {type:'Lunar Return',natal_date:n.local.date,natal_moon:spot(natal.points.moon),search_from:ymd(from),exact_datetime,location:{city,lat:c.lat,lng:c.lng},planets:table(c,PLANETS,brief),houses:cusps(c),
-      ascendant:spot(c.points.ascendant),midheaven:spot(c.points.medium_coeli)};
+      ascendant:spot(c.points.ascendant),midheaven:spot(c.points.medium_coeli),...picture('Lunar Return')};
   }
   const pair=(b:In,births=true)=>[1,2].map(i=>{
     const w=read(b,{s:String(i),label:'person '+i,...(births?{}:{zone:'UTC',place:GREENWICH})}),name=text(b['name'+i],'name'+i,200,'Person '+i);
@@ -165,18 +181,18 @@ export function createCommands(astro:Astro){
   });
   // thoth synastry
   function synastry(b:In){
-    noSvg(b);
-    const[one,other]=pair(b),orb=number(b.orb,'orb',0,30,6);
-    const aspects=byOrb(S.dual(one.chart,other.chart).filter(a=>a.orbit<=orb).map(a=>({planet1:a.p1_name,planet2:a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})));
+    const image=wantsSvg(b),[one,other]=pair(b),orb=number(b.orb,'orb',0,30,6);
+    const found=S.dual(one.chart,other.chart).filter(a=>a.orbit<=orb),aspects=byOrb(found.map(a=>({planet1:a.p1_name,planet2:a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})));
     const person=(p:typeof one)=>({name:p.name,date:p.w.local.date,planets:table(p.chart,POINTS,planet)});
-    return {type:'Synastry',person1:person(one),person2:person(other),aspects,aspect_count:aspects.length};
+    return {type:'Synastry',person1:person(one),person2:person(other),aspects,aspect_count:aspects.length,
+      ...drawn(image,()=>({title:'Synastry',subtitle:`Inner: ${nick(one.name)}, ${one.w.local.date} · Outer: ${nick(other.name)}, ${other.w.local.date}`,inner:wheel(one.chart),outer:wheel(other.chart),aspects:lines(found,'p2_name')}))};
   }
   // thoth composite
   function composite(b:In){
-    noSvg(b);
-    const[one,other]=pair(b),name=`${one.name} + ${other.name}`,c=S.composite(one.chart,other.chart,name);
+    const image=wantsSvg(b),[one,other]=pair(b),name=`${one.name} + ${other.name}`,c=S.composite(one.chart,other.chart,name);
     return {type:'Composite',method:'midpoint',person1:{name:one.name,date:one.w.local.date},person2:{name:other.name,date:other.w.local.date},name,
-      planets:table(c,[...PLANETS,'chiron'],p=>({sign:p.sign,position:r(p.position,4),abs_position:r(p.abs_pos,4),house:title(p.house)})),houses:cusps(c),ascendant:spot(c.houses[0]),midheaven:spot(c.houses[9])};
+      planets:table(c,[...PLANETS,'chiron'],p=>({sign:p.sign,position:r(p.position,4),abs_position:r(p.abs_pos,4),house:title(p.house)})),houses:cusps(c),ascendant:spot(c.houses[0]),midheaven:spot(c.houses[9]),
+      ...drawn(image,()=>({title:`${nick(one.name)} + ${nick(other.name)}`,subtitle:`Composite chart (midpoints) · ${one.w.local.date} and ${other.w.local.date}`,inner:wheel(c),aspects:own(c)}))};
   }
   // thoth score. Like the CLI without a city, a person with no place or zone is read as UTC at Greenwich.
   function score(b:In){
@@ -196,11 +212,12 @@ export function createCommands(astro:Astro){
   }
   // thoth progressions
   function progressions(b:In){
-    noSvg(b);
-    const{n,natal,chart:c,target,years,progressed_date}=progressed(b);
+    const image=wantsSvg(b),{n,natal,chart:c,target,years,progressed_date}=progressed(b);
     const aspects=byOrb(S.dual(c,natal).filter(a=>a.orbit<=2).map(a=>({progressed:a.p1_name,natal:a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})));
+    // As in the CLI, the picture is the progressed chart on its own, with its own aspects; the natal chart is not in it.
     return {type:'Secondary Progressions',method:'day-for-a-year',natal_date:n.local.date,target_date:target,age_at_target:r(years,2),progressed_date,
-      progressed_planets:table(c,POINTS,planet),natal_planets:table(natal,POINTS,planet),progressed_to_natal_aspects:aspects,progressed_ascendant:spot(c.houses[0]),progressed_midheaven:spot(c.houses[9])};
+      progressed_planets:table(c,POINTS,planet),natal_planets:table(natal,POINTS,planet),progressed_to_natal_aspects:aspects,progressed_ascendant:spot(c.houses[0]),progressed_midheaven:spot(c.houses[9]),
+      ...drawn(image,()=>({title:'Secondary Progressions',subtitle:`Natal ${n.local.date} · progressed to ${target}`,inner:wheel(c),aspects:own(c)}))};
   }
   // thoth solar-arc: every natal point moved by the progressed Sun's distance from the natal Sun.
   function solarArc(b:In){
@@ -366,5 +383,8 @@ export function createCommands(astro:Astro){
   // thoth core-version
   const version=()=>({version:ENGINE_VERSION,engine:'thoth-engine',swiss_ephemeris:astro.version,data:'DE441',years:'1800-2399',chiron:astro.asteroids,fallback_allowed:false});
 
-  return {chart,transit,solarReturn,lunarReturn,synastry,composite,score,progressions,solarArc,transitScan,horary,ephemeris,ephemerisRange,ephemerisMulti,electional,moon,version};
+  // The other commands draw nothing in the CLI either. Asking one of them for an image is refused, never ignored.
+  const plain=<T>(run:(b:In)=>T)=>(b:In)=>{if(wantsSvg(b))bad('This command has no SVG output. Only chart, transit, solar-return, lunar-return, synastry, composite and progressions draw a chart.');return run(b);};
+  return {chart,transit,solarReturn,lunarReturn,synastry,composite,score:plain(score),progressions,solarArc:plain(solarArc),transitScan:plain(transitScan),horary:plain(horary),
+    ephemeris:plain(ephemeris),ephemerisRange:plain(ephemerisRange),ephemerisMulti:plain(ephemerisMulti),electional:plain(electional),moon:plain(moon),version};
 }

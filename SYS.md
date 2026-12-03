@@ -108,6 +108,7 @@ Two calculators exist side by side. The CLI uses the Python core. The engine is 
     |   |-- src/subject.ts     charts, aspects, composites, scores
     |   |-- src/events.ts      returns, lunar phases, eclipses, sunrise
     |   |-- src/commands.ts    one function per CLI command
+    |   |-- src/svg.ts         chart wheels as SVG text
     |   |-- src/key.ts         the `thoth key` reference as data
     |   |-- src/shared/timezone.mjs   wall-clock time to UTC, 1800 onward
     |   |-- src/vendor/        Swiss Ephemeris as WebAssembly
@@ -224,6 +225,8 @@ Lives in `packages/api/src/index.ts`.
            --> over 60 a minute from this address ---> 429
            --> body is not JSON, or a value is bad --> 400 with the reason
            --> the calculation throws ---------------> 500, no detail
+           --> asked for image/svg+xml: a chart route -> 200 with the SVG alone
+                                 any other route -> 400
            --> otherwise ----------------------------> 200 with the data
 ```
 
@@ -246,6 +249,7 @@ The engine inside the Worker is `not loaded`, `loading` or `ready`. It loads on 
 | Symbol key | `key` in `bin.ts` | `thoth key` | |
 | Core state | `core-version` | `thoth core-version` | section 4.3 |
 | Engine | `packages/engine/src` | `npm test` in `packages/engine` (compiles the C reference and compares; compares each command with reference output of the CLI) | needs Node 22.6 and a C compiler |
+| Chart images | `packages/engine/src/svg.ts`, called from `commands.ts` | `curl -X POST .../v1/chart -H 'Accept: image/svg+xml' -d '{...}' -o chart.svg`, then open the file | seven commands only; the symbols are Unicode text, drawn with the viewer's fonts |
 | API | `packages/api/src/index.ts` | `curl https://thoth-api.aklo.workers.dev/v1/health` and `/v1/version` | a route per CLI command, listed in `packages/api/README.md`; it takes coordinates and a zone, never a city, and makes no network calls |
 
 ## 6. Engine and API
@@ -256,12 +260,13 @@ All 26 CLI commands have a TypeScript implementation in the engine and a route i
   - `subject.ts`: charts, aspects, composites and relationship scores with Kerykeion's rules.
   - `events.ts`: solar and lunar returns, lunar phases, sunrise and sunset, solar and lunar eclipses. The WebAssembly build exports only positions and houses, so these searches are ported from the Swiss Ephemeris C sources and run in TypeScript over `swe_calc_ut`. The WebAssembly file was not rebuilt.
   - `commands.ts`: one function per CLI command, taking the CLI's flags as fields and returning the CLI's JSON.
+  - `svg.ts`: the chart image. One wheel for one chart, two for transit and synastry. It builds an SVG string from plain shapes and Unicode astrological characters, with no dependency and no artwork taken from Kerykeion.
   - `key.ts`: the `thoth key` reference as data.
 - Chiron needs the asteroid file `seas_18.se1` (223 KB, from the same Swiss Ephemeris commit as the other data, hash in `vendor/manifest.json`). It is optional in `createAstrology`; without it charts leave Chiron out. The API loads it.
 - The API takes latitude, longitude and an IANA timezone (or a UTC instant) where the CLI takes a city. It makes no network calls. Routes, fields and examples: `packages/api/README.md`.
 - Checked against the Python core (Kerykeion 5.10.0, pyswisseph 2.10.3.2) and thoth-cli 0.2.27 with `npm test` in `packages/engine`. The reference output and the scripts that produce it are in `packages/engine/tests/fixtures/`. Planets agree within 0.006°, event times within 2 seconds. The Python core has no planet files and runs on the Moshier fallback; the engine reads DE441.
 - Differences from the CLI are listed in `packages/api/README.md` under "Differences from CLI 0.2.27". Several are CLI faults the engine does not copy. The two that change results most: `moon --extended` reports the wrong last phase when it was more than 15 days ago, and coordinates given without `--timezone` are replaced by Greenwich.
-- Not in the engine or the API: SVG chart output. A request with `svg` gets an error.
+- SVG chart output: the seven commands that take `--svg` in the CLI (`chart`, `transit`, `solar-return`, `lunar-return`, `synastry`, `composite`, `progressions`) return an `svg` field when the request has `svg: true`. The API also returns the image alone when the request has `Accept: image/svg+xml`. The image is the engine's own drawing and differs from the CLI's, which Kerykeion draws. `svg_file` is refused, and so is `svg` on any other command. Details: `packages/api/README.md`, Chart images.
 - Heaviest requests, measured in Node on an Apple M4: a one-year daily transit scan about 45 ms of CPU, the largest allowed scan (4000 days) about 430 ms, a year of hourly positions for ten bodies about 180 ms. Cloudflare's free plan allows 10 ms of CPU a request and the paid plan 30 s by default. Which plan this Worker is on was not checked.
 - That list of differences was written against CLI 0.2.27. Version 0.2.29 fixes two of them in the core: coordinates without `--timezone`, and `ephemeris-range` ending on the 28th and reading noon in London. Update the list once 0.2.29 is released.
 
@@ -270,7 +275,7 @@ All 26 CLI commands have a TypeScript implementation in the engine and a route i
 ```bash
 cd packages/core && uv sync && uv run --with pytest pytest -q tests   # 19 tests, offline
 cd packages/cli && npm ci && npm run build && npx vitest run          # 3 tests, uses the dev core
-cd packages/engine && npm test                                        # 34 tests
+cd packages/engine && npm test                                        # 43 tests
 cd packages/cli && npm run release-check                              # before a publish
 ```
 

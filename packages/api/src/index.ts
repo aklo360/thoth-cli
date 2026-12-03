@@ -1,5 +1,6 @@
 // Thoth API: stateless calculations over thoth-engine. No accounts, no storage, no AI.
 // Every thoth CLI command has a route here; README.md lists them. The public route is rate-limited.
+// Seven chart routes can draw the chart: `svg: true` adds it to the JSON, and `Accept: image/svg+xml` returns the image alone.
 import wasm from '../../engine/src/vendor/swisseph.wasm';
 import planetsData from '../../engine/vendor/swisseph/ephe/sepl_18.se1';
 import moonData from '../../engine/vendor/swisseph/ephe/semo_18.se1';
@@ -19,6 +20,8 @@ let commands:ReturnType<typeof createCommands>|undefined;
 const cmd=async()=>commands??=createCommands(await astro());
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Cache-Control':'no-store'};
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers});
+// The image is text we built and escaped. The extra headers also stop a browser that opens it from running or loading anything.
+const image=(svg:string)=>new Response(svg,{headers:{...headers,'Content-Type':'image/svg+xml; charset=utf-8','Content-Security-Policy':"default-src 'none'",'X-Content-Type-Options':'nosniff'}});
 const when=(value:unknown)=>{if(value==null)return new Date();const at=new Date(String(value));if(!Number.isFinite(at.getTime()))throw new RangeError('Invalid date.');return at;};
 const place=(b:any)=>({latitude:Number(b.latitude),longitude:Number(b.longitude),altitude:b.altitude==null?undefined:Number(b.altitude)});
 const text=(value:unknown,max=200)=>{const s=String(value??'').trim();if(!s||s.length>max)throw new RangeError(`Text must be 1 to ${max} characters.`);return s;};
@@ -70,7 +73,12 @@ export default {
     try{
       const body=request.method==='GET'?Object.fromEntries(url.searchParams):await request.json().catch(()=>{throw new RangeError('Send a JSON body.');});
       if(!body||typeof body!=='object'||Array.isArray(body))throw new RangeError('Send a JSON object.');
-      return json(await route(body));
+      const picture=(request.headers.get('Accept')||'').toLowerCase().includes('image/svg+xml');
+      if(picture)body.svg=true;
+      const result:any=await route(body);
+      if(!picture)return json(result);
+      if(typeof result?.svg!=='string')throw new RangeError('This route has no SVG output.');
+      return image(result.svg);
     }catch(e:any){
       // A request the caller can fix is a RangeError: 400 with its message. Anything else is ours: 500, no detail.
       const bad=e instanceof RangeError||e?.name==='RangeError';

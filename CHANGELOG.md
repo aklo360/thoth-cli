@@ -13,10 +13,15 @@ Engine and API (not part of the `thoth-cli` npm package).
 - Chiron in the engine, from the Swiss Ephemeris asteroid file `seas_18.se1`.
 - Engine tests that compare each command with output of the Python core and of thoth-cli 0.2.27 (`packages/engine/tests/commands.test.mjs`, reference data in `tests/fixtures/`).
 - SYS.md: container diagram.
+- Engine: chart images. New file `svg.ts` draws a chart as an SVG string: one wheel, or two for a pair of charts. `chart`, `transit`, `solar-return`, `lunar-return`, `synastry`, `composite` and `progressions` return it in a new `svg` field when called with `svg: true`. These are the seven commands that take `--svg` in the CLI. The drawing is the engine's own, in plain shapes and Unicode astrological characters; it is not Kerykeion's.
+- API: `"svg": true` on those seven routes adds `svg` to the JSON. `Accept: image/svg+xml` returns the image alone. Documented in `packages/api/README.md` under Chart images.
+- Engine tests for the image (`packages/engine/tests/svg.test.mjs`).
 
 ### Changed
 
 - Engine: the new commands refuse instants before 06:00 UT on 1 January 1800, where the planet data does not reach. `sky`, `horizon`, `natal` and `transits` behave as before.
+- Engine and API: `svg` no longer fails on the seven chart commands. `svg_file` still fails, on every command. `svg: true` on a command with no chart image (`moon`, `score`, `horary` and the rest) is now refused with `400`; before, those commands ignored it. `svg` must be true or false.
+- API: a request with `Accept: image/svg+xml` to a route with no chart image gets `400`. Before, the header was ignored.
 
 ### Fixed
 

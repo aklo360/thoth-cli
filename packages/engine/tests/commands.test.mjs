@@ -211,7 +211,7 @@ test('bad input and dates outside 1800-2399 fail with a clear error; nothing fal
   assert.throws(()=>cmd.progressions({natal_date:'1800-01-01',natal_time:'00:00',timezone:'UTC',lat:0,lng:0,target_date:'1799-01-01'}),/1800/);
   assert.throws(()=>cmd.chart({date:'1990-06-15',time:'14:30',lat:40,lng:-74}),/timezone/);assert.throws(()=>cmd.chart({date:'1990-06-15',time:'14:30',timezone:'Mars/Olympus',lat:40,lng:-74}),/timezone/);
   assert.throws(()=>cmd.chart({date:'1990-02-30',time:'14:30',timezone:'UTC',lat:40,lng:-74}),RangeError);assert.throws(()=>cmd.chart({date:'1990-06-15',time:'14:30',timezone:'UTC',lat:91,lng:0}),/lat/);
-  assert.throws(()=>cmd.chart({date:'1990-06-15',time:'14:30',timezone:'UTC'}),/lat/);assert.throws(()=>cmd.chart({...born,date:'1990-06-15',svg:true}),/SVG/);
+  assert.throws(()=>cmd.chart({date:'1990-06-15',time:'14:30',timezone:'UTC'}),/lat/);assert.throws(()=>cmd.chart({...born,date:'1990-06-15',svg_file:'chart.svg'}),/svg_file/);
   assert.throws(()=>cmd.chart({utc:'yesterday',lat:0,lng:0}),/ISO instant/);
   // Without the asteroid file Chiron is left out of charts and refused by name; the planets still come from Swiss Ephemeris files.
   const bare=createCommands(await createAstrology(wasm,{'sepl_18.se1':files['sepl_18.se1'],'semo_18.se1':files['semo_18.se1']}));

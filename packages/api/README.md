@@ -6,7 +6,7 @@ Base URL: `https://thoth-api.aklo.workers.dev`. Licence: AGPL-3.0-or-later.
 
 ## Rules for every route
 
-- `POST` routes take a JSON object. `GET` routes take query parameters. Responses are JSON.
+- `POST` routes take a JSON object. `GET` routes take query parameters. Responses are JSON. The one exception is a chart image asked for with `Accept: image/svg+xml` (see Chart images).
 - Errors are `{"error": "..."}`. Bad input is `400`, an unknown route `404`, more than 60 requests a minute from one address `429`, anything else `500`.
 - CORS is open (`Access-Control-Allow-Origin: *`). Responses are not cached.
 - Request fields are the CLI's flags with underscores: `--natal-date` is `natal_date`.
@@ -17,7 +17,7 @@ Base URL: `https://thoth-api.aklo.workers.dev`. Licence: AGPL-3.0-or-later.
   - Or skip the clock time and zone and give a UTC instant: `utc` (or `natal_utc`, `utc1`, `utc2`, `transit_utc`), for example `1990-06-15T18:30:00Z`.
 - `city` and `return_city` are optional labels. They are echoed back and never looked up.
 - Dates before 06:00 UT on 1 January 1800 or after 31 December 2399 fail with `400 Installed ephemeris covers 1800–2399.` The planet data covers those 600 years (the first six hours are lost to Pluto's light-time), and the API does not switch to a lower-precision ephemeris outside them.
-- SVG output (`--svg`, `--svg-file`) is not available. Sending `svg` returns `400`. Use the CLI for chart images.
+- The seven routes whose CLI command takes `--svg` can return the chart as an SVG image: send `"svg": true`. See Chart images. `svg_file` (`--svg-file`) returns `400`, because the API cannot write a file for you.
 - Signs are three-letter codes (`Ari` to `Pis`). `position` is degrees within the sign, `abs_position` degrees from 0° Aries.
 - Planet tables use lower-case keys (`sun`, `mean_lilith`, `true_north_lunar_node`). Aspect lists use the names of Kerykeion, the Python astrology library the CLI is built on: `Sun`, `Mean_Lilith`, `True_North_Lunar_Node`, `True_South_Lunar_Node`, `Ascendant`, `Descendant`, `Medium_Coeli` (midheaven), `Imum_Coeli`.
 - Charts are tropical, apparent geocentric, with Placidus houses, the true node, mean Lilith and Chiron. Beyond 66° of latitude the houses are those of 66°, as in the CLI.
@@ -59,6 +59,48 @@ Routes that predate this table and are not CLI commands: `GET /v1/health`, `GET 
 
 In the examples, `…` marks output cut for length.
 
+## Chart images
+
+Seven routes can draw their chart as an SVG image. They are the seven commands that take `--svg` in the CLI.
+
+| Route | Drawing |
+|---|---|
+| `/v1/chart` | One wheel: the natal chart |
+| `/v1/transit` | Two wheels: the natal chart inside, the transit sky outside |
+| `/v1/solar-return`, `/v1/lunar-return` | One wheel: the return chart |
+| `/v1/synastry` | Two wheels: person 1 inside, person 2 outside |
+| `/v1/composite` | One wheel: the composite chart |
+| `/v1/progressions` | One wheel: the progressed chart on its own, as in the CLI |
+
+There are two ways to ask for it.
+
+- Send `"svg": true` in the body. The response is the usual JSON with one more field, `svg`: the image as a string.
+- Send the header `Accept: image/svg+xml`. The response is the image alone, with `Content-Type: image/svg+xml; charset=utf-8`. You do not need `svg` in the body. Errors are still JSON.
+
+```sh
+curl -X POST https://thoth-api.aklo.workers.dev/v1/chart -H 'Content-Type: application/json' -H 'Accept: image/svg+xml' -o chart.svg \
+  -d '{"date":"1990-06-15","time":"14:30","timezone":"America/New_York","lat":40.7128,"lng":-74.006,"name":"A"}'
+```
+
+What the image shows:
+
+- The zodiac ring with the twelve signs. The Ascendant is on the left and the signs run counter-clockwise.
+- The Placidus house cusps and house numbers of the inner (or only) chart. Its four angles are named on the rim: `AC`, `MC`, `DC`, `IC`.
+- Fourteen points for each chart: Sun to Pluto, Chiron, mean Lilith and the two nodes. Each has a tick at its exact longitude, its symbol, its whole degrees within the sign, and `℞` when retrograde. Symbols that would overlap are moved apart; a thin line joins each one to its tick.
+- Aspect lines in the centre, coloured by aspect: conjunction pale grey, sextile green, quintile violet, square amber, trine blue, opposition red.
+- A title and one line of dates. Names are escaped, and long names are cut short.
+
+Which aspects get a line:
+
+- `/v1/chart`: the aspects in `aspects` (within 8°).
+- `/v1/transit` and `/v1/synastry`: the aspects between the two charts, within `orb`.
+- The return, composite and progressed charts: that chart's own aspects within 8°. These are not in the JSON.
+- A line is drawn only when the image shows both of its ends. Those are the fourteen points, and the Ascendant and Midheaven of the inner chart. Aspects to the Descendant or the IC, and aspects from the angles of the outer chart, are in the JSON and have no line.
+
+The image is 800 by 840 units on a dark background and scales to any size. It is 8 to 13 KB. It has no script, style sheet or link in it, and it loads nothing from outside. The symbols are Unicode characters drawn with the viewer's own fonts (`Noto Sans Symbols 2`, `Apple Symbols`, `Segoe UI Symbol`, `DejaVu Sans`), so their shapes differ a little from one device to another. The same request always gives the same image.
+
+On any other route, `"svg": true` or `Accept: image/svg+xml` returns `400`.
+
 ### POST /v1/chart
 
 Mirrors `thoth chart`. A natal chart.
@@ -70,6 +112,7 @@ Mirrors `thoth chart`. A natal chart.
 | `name` | no | Default `Subject` |
 | `city` | no | Label echoed in `location.city` |
 | `full` | no | `true` adds `full`: every point and house unrounded with speed and declination, all aspects with `aspect_movement` (`Applying`, `Separating` or `Static`), and the settings used. Field names are Kerykeion's |
+| `svg` | no | `true` adds `svg`, the chart as an image. See Chart images. The same field works on the six other routes listed there |
 
 ```sh
 curl -X POST https://thoth-api.aklo.workers.dev/v1/chart -H 'Content-Type: application/json' \
@@ -514,7 +557,10 @@ The API follows the CLI's rules and JSON shapes. It differs where the CLI depend
 - `/v1/tarot` reverses one card in seven where the CLI reverses half, and each card carries a `glyph`.
 - The true node's speed passes through zero twice a month. Near those moments `retrograde` for the nodes can differ from the CLI.
 - `/v1/ephemeris-range` and `/v1/ephemeris-multi` return `400` for a body name they do not know. The CLI leaves the body out of the output.
-- SVG output is not available.
+- Chart images are drawn by the API itself. The CLI's images come from Kerykeion, so the two look different. The same seven commands have one.
+- With `--svg` the CLI prints only `svg` and `type` in place of the chart data. The API returns the chart data and adds `svg`.
+- `--svg-file` writes a file. The API returns `400` for `svg_file`; save the `svg` field or the image response yourself.
+- The CLI refuses `--full` together with `--svg`. The API accepts both.
 
 ## Other routes
 
