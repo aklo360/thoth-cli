@@ -59,7 +59,9 @@ function wantsSvg(b:In){
 
 // One chart's moment and place. `p` prefixes the date, time and utc fields ("natal_"); `s` suffixes every field ("1").
 // Births need a timezone or a UTC instant. Where the CLI falls back on the clock ("today", "now"), `now` allows the same.
-function read(b:In,{p='',s='',zone,place,now=false,label='the chart'}:{p?:string;s?:string;zone?:string;place?:[number,number];now?:boolean;label?:string}={}):Who{
+// `noon`: a date given without a time means noon UTC on that date, so a dated question has one answer whenever it is asked
+// (thoth-cli 0.2.29, SYS.md 4.2). Horary is the exception: its parts left out come from the present moment at its place.
+function read(b:In,{p='',s='',zone,place,now=false,noon=false,label='the chart'}:{p?:string;s?:string;zone?:string;place?:[number,number];now?:boolean;noon?:boolean;label?:string}={}):Who{
   const lat=b['lat'+s]??b['latitude'+s],lng=b['lng'+s]??b['longitude'+s],located=given(lat)||given(lng);
   if(!located&&!place)bad(`Give lat${s} and lng${s} for ${label}.`);
   const where:[number,number]=located?[number(lat,'lat'+s,-90,90),number(lng,'lng'+s,-180,180)]:place!;
@@ -73,6 +75,10 @@ function read(b:In,{p='',s='',zone,place,now=false,label='the chart'}:{p?:string
   }else{
     tz??=zone??bad(`Give timezone${s} (IANA, such as America/New_York) or ${p}utc${s} for ${label}.`);
     if(!now&&(!given(date)||!given(time)))bad(`Give ${p}date${s} (YYYY-MM-DD) and ${p}time${s} (HH:MM) for ${label}.`);
+    if(noon&&given(date)&&!given(time)){
+      utc=zonedTimeToUtc(String(date),'12:00','UTC');
+      return {utc,zone:tz,lat:where[0],lng:where[1],local:utcToZoned(utc,tz)};
+    }
     const clock=utcToZoned(new Date(),tz),d=given(date)?date:clock.date,t=given(time)?time:clock.time;
     // Before the zone had standard time the place ran on its own local mean time (thoth-cli 0.2.28): four minutes a degree.
     utc=zonedTimeToUtc(d,t,tz,where[1]);
@@ -145,7 +151,7 @@ export function createCommands(astro:Astro){
   // thoth transit
   function transit(b:In){
     const image=wantsSvg(b),n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n),orb=number(b.orb,'orb',0,30,3);
-    const t=read(b,{p:'transit_',zone:n.zone,now:true}),sky=cast('Transit',t);
+    const t=read(b,{p:'transit_',zone:n.zone,now:true,noon:true}),sky=cast('Transit',t);
     const short:In={True_North_Lunar_Node:'NN',True_South_Lunar_Node:'SN',Mean_Lilith:'Lilith',Medium_Coeli:'MC',Imum_Coeli:'IC',Ascendant:'ASC',Descendant:'DSC'};
     const found=S.dual(sky,natal).filter(a=>a.orbit<=orb),aspects=byOrb(found.map(a=>({transit_planet:short[a.p1_name]??a.p1_name,natal_planet:short[a.p2_name]??a.p2_name,aspect:a.aspect,orb:r(a.orbit,2)})));
     return {natal:{datetime:n.local.date,city:label(b)},transit:{datetime:t.local.date,planets:table(sky,PLANETS,planet),lunar_phase:phase(sky)},aspects,
@@ -234,13 +240,13 @@ export function createCommands(astro:Astro){
     return {type:'Solar Arc Directions',method:'Naibod (1°/year)',natal_date:n.local.date,target_date:target,age_at_target:r(years,2),solar_arc:r(arc,4),directed_planets:directed,
       directed_ascendant:direct(natal.houses[0]),directed_midheaven:direct(natal.houses[9]),directed_to_natal_aspects:byOrb(aspects).slice(0,20)};
   }
-  // thoth transit-scan: noon on the natal zone's clock each day or week; an aspect is listed the first time it comes within orb.
+  // thoth transit-scan: noon UTC each day or week, as in thoth-cli 0.2.29; an aspect is listed the first time it comes within orb.
   function transitScan(b:In){
     const n=read(b,{p:'natal_',label:'the natal chart'}),natal=cast('Natal',n),from=day(b.from,'from'),to=day(b.to,'to'),orb=number(b.orb,'orb',0,30,1),by=step(b.step,['day','week'],'day'),stride=by==='week'?7:1;
     if((to-from)/DAY/stride>4000)bad('Scan at most 4000 steps at a time.');
     const hits=[],seen=new Set<string>();
     for(let at=from;at<=to;at+=stride*DAY){
-      const date=ymd(at),sky=cast('Transit',{utc:zonedTimeToUtc(date,'12:00',n.zone),lat:n.lat,lng:n.lng});
+      const date=ymd(at),sky=cast('Transit',{utc:zonedTimeToUtc(date,'12:00','UTC'),lat:n.lat,lng:n.lng});
       for(const a of S.dual(sky,natal)){
         const key=`${a.p1_name}-${a.aspect}-${a.p2_name}`;
         if(a.orbit<=orb&&!seen.has(key)){hits.push({date,transit_planet:a.p1_name,aspect:a.aspect,natal_planet:a.p2_name,orb:r(a.orbit,3)});seen.add(key);}
@@ -279,7 +285,7 @@ export function createCommands(astro:Astro){
   }
   // thoth ephemeris
   function ephemeris(b:In){
-    const body=bodyName(b.body),w=read(b,{now:true,zone:'UTC',place:[0,0]});
+    const body=bodyName(b.body),w=read(b,{now:true,noon:true,zone:'UTC',place:[0,0]});
     return {body,datetime:w.local.date,...bodyAt(jdOf(w.utc.getTime()),body)};
   }
   // thoth ephemeris-range: noon UTC at each step, then the steps where the sign or the direction changed.
@@ -355,14 +361,14 @@ export function createCommands(astro:Astro){
   // thoth moon, and with `extended` thoth moon --extended.
   function moon(b:In){
     if(b.extended===true||b.extended==='true'||b.extended==='1')return moonExtended(b);
-    const w=read(b,{now:true,zone:'UTC',place:NEW_YORK}),jd=jdOf(w.utc.getTime()),sun=astro.calc(jd,0)[0],at=bodyAt(jd,'moon'),lead=norm(astro.calc(jd,1)[0]-sun);
+    const w=read(b,{now:true,noon:true,zone:'UTC',place:NEW_YORK}),jd=jdOf(w.utc.getTime()),sun=astro.calc(jd,0)[0],at=bodyAt(jd,'moon'),lead=norm(astro.calc(jd,1)[0]-sun);
     // `illumination` is the CLI's figure, |180 − angle| / 180, which runs backwards (100 at new moon). `illuminated_fraction` is the lit share of the disc.
     return {datetime:w.local.date,moon:{sign:at.sign,position:at.position,abs_position:at.abs_position},
       phase:{name:['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'][Math.floor(lead/45)],angle:r(lead,2),illumination:r(Math.abs(180-lead)/180*100,1),illuminated_fraction:r((1-Math.cos(lead*Math.PI/180))*50,1)}};
   }
   // Kerykeion's MoonPhaseDetailsFactory as cli.py: moon_extended prints it. Moonrise and moonset are null there too.
   function moonExtended(b:In){
-    const w=read(b,{now:true,zone:'UTC',place:NEW_YORK}),at=Math.floor(w.utc.getTime()/60000)*60000,jd=jdOf(at),sun=astro.calc(jd,0)[0],moonAt=astro.calc(jd,1)[0],lead=norm(moonAt-sun),lit=0.5*(1-Math.cos(lead*Math.PI/180));
+    const w=read(b,{now:true,noon:true,zone:'UTC',place:NEW_YORK}),at=Math.floor(w.utc.getTime()/60000)*60000,jd=jdOf(at),sun=astro.calc(jd,0)[0],moonAt=astro.calc(jd,1)[0],lead=norm(moonAt-sun),lit=0.5*(1-Math.cos(lead*Math.PI/180));
     const lunar=moonPhase(moonAt,sun);
     // strftime('%a, %d %b %Y %H:%M:%S %z') in UTC.
     const stamp=(t:number)=>new Date(Math.floor(msOf(t)/1000)*1000).toUTCString().replace('GMT','+0000');

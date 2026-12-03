@@ -5,7 +5,10 @@ for fixed inputs. The engine tests compare the TypeScript commands with this fil
 Run from packages/core:  uv run python ../engine/tests/fixtures/make-core-reference.py
 
 The CLI geocodes place names online. Here every subject is built offline from coordinates and an
-IANA zone, and the clock is frozen, so the file is reproducible."""
+IANA zone, and the clock is frozen, so the file is reproducible.
+
+Written for thoth-core 0.2.27. The `transit_scan` entry was replaced on 3 December 2026 with the output of
+thoth-core 0.2.29, which reads each day at noon UTC (`thoth-core transit-scan` with the arguments stored in the entry)."""
 import json, sys, warnings
 from datetime import datetime
 from pathlib import Path

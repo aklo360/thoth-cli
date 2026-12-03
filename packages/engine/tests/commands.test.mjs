@@ -105,7 +105,7 @@ test('solar-arc matches the Python core',()=>{
 });
 test('transit-scan matches the Python core',()=>{
   const got=cmd.transitScan({...A,from:'2026-01-01',to:'2026-02-28',orb:1,step:'day'}),want=ref('transit_scan');
-  same(got,want,'transit_scan');assert.equal(got.total_hits,344);
+  same(got,want,'transit_scan');assert.equal(got.total_hits,370);   // noon UTC each day, as in thoth-cli 0.2.29
   assert.throws(()=>cmd.transitScan({...A,from:'2000-01-01',to:'2020-01-01'}),/4000 steps/);
 });
 test('horary matches the Python core',()=>{
