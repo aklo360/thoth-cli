@@ -4,6 +4,11 @@ All notable changes to Thoth are documented in this file, newest first.
 
 ## Unreleased
 
+### Fixed
+
+- Horary: the void-of-course Moon and "applying" were wrong. The old rule only asked which body was ahead in the zodiac and ignored the aspect angle, so it misread squares and trines; for example it called the Moon at 29° Taurus on Dec 21, 2026, 3:50 pm New York "applying" to a Jupiter square that had already been exact at about 12:25 pm. Now an aspect is applying when the gap to exact is shrinking (from both bodies' speeds), and the Moon is void of course when it perfects no conjunction, sextile, square, trine or opposition to the Sun, Mercury, Venus, Mars, Jupiter or Saturn before it leaves its sign. Horary output adds `moon.next_aspect` (planet, aspect, hours until exact; null when void). Same rule in the Python core (`thoth_core/cli.py`) and the engine (`commands.ts`).
+- Engine electional: `vocMoon` for each day now uses the same rule at the sample instant (00:00 UTC) instead of "no Moon aspect within 3°". The CLI's own electional (`packages/cli/src/bin.ts`) still uses the old guess: its daily rows carry no speeds.
+
 ### Changed (engine and API)
 
 - A date without a time means noon UTC on that date, as in thoth-cli 0.2.29 (AKLO, 3 December 2026: one source of truth). `/v1/ephemeris`, `/v1/moon` and `/v1/transit`'s `transit_date` used the current time of day, so a dated answer changed through the day; the Moon could differ from the CLI by several degrees. `/v1/transit-scan` reads each day at noon UTC, not noon on the natal zone's clock. `/v1/horary` still takes a missing part from the present moment at its place, as the CLI does. Checked against the CLI: the same Moon to 0.0003°, the same 44 transit aspects, 206 scan hits each for March 2026.

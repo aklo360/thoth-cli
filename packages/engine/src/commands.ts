@@ -27,6 +27,22 @@ const given=(v:unknown)=>v!==undefined&&v!==null&&v!=='';
 const two=(n:number)=>String(n).padStart(2,'0');
 // Python's round(): toFixed rounds the exact binary value the same way.
 const r=(x:number,places:number)=>Number(x.toFixed(places));
+// The Moon's next Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or
+// Saturn before it leaves its sign, with motion linear from each body's daily speed. None means the Moon is void of course.
+const PTOLEMAIC:[string,number][]=[['conjunction',0],['sextile',60],['square',90],['trine',120],['opposition',180]];
+function nextMoonAspect(moon:{lon:number;speed:number},bodies:{name:string;lon:number;speed:number}[]){
+  if(!(moon.speed>0))return null;
+  const hoursLeft=(30-moon.lon%30)/moon.speed*24;let next:{planet:string;aspect:string;in_hours:number}|null=null;
+  for(const b of bodies){
+    const closing=moon.speed-b.speed;if(!(closing>0))continue;
+    const relative=((moon.lon-b.lon)%360+360)%360;
+    for(const[aspect,degree]of PTOLEMAIC)for(const target of new Set([degree%360,(360-degree)%360])){
+      const hours=((target-relative)%360+360)%360/closing*24;
+      if(hours<=hoursLeft&&(!next||hours<next.in_hours))next={planet:b.name,aspect,in_hours:r(hours,1)};
+    }
+  }
+  return next;
+}
 const title=(house?:string)=>house?house.replace(/_/g,' '):null;
 const capital=(s:string)=>s[0].toUpperCase()+s.slice(1);
 const jdOf=(ms:number)=>ms/DAY+2440587.5,msOf=(jd:number)=>(jd-2440587.5)*DAY;
@@ -261,16 +277,21 @@ export function createCommands(astro:Astro){
     const question=text(b.question,'question',500),placed=given(b.lat??b.latitude)||given(b.lng??b.longitude);
     const w=placed?read(b,{now:true}):read(b,{now:true,place:NEW_YORK,zone:'America/New_York'}),c=cast('Horary',w),moon=c.points.moon,asc=c.houses[0];
     const sequence=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon'],day_ruler=['Moon','Mars','Mercury','Jupiter','Venus','Saturn','Sun'][(w.local.weekday+6)%7];
+    // Moon aspects and void of course, as the Python core: motion is linear over the hours left in the Moon's sign, from each
+    // body's daily speed. Applying means the gap to exact is shrinking. Void of course means the Moon perfects no Ptolemaic aspect
+    // to the Sun, Mercury, Venus, Mars, Jupiter or Saturn before it leaves its sign.
     const moonAspects:{planet:string;aspect:string;orb:number;applying:boolean}[]=[];
-    for(const name of ['sun','mercury','venus','mars','jupiter','saturn']){
-      const at=c.points[name].abs_pos;let apart=Math.abs(moon.abs_pos-at);if(apart>180)apart=360-apart;
+    const moonSpeed=moon.speed??0,traditional=['sun','mercury','venus','mars','jupiter','saturn'];
+    const next_aspect=nextMoonAspect({lon:moon.abs_pos,speed:moonSpeed},traditional.map(n=>({name:capital(n),lon:c.points[n].abs_pos,speed:c.points[n].speed??0})));
+    for(const name of traditional){
+      const p=c.points[name],relative=norm(moon.abs_pos-p.abs_pos),apart=relative<=180?relative:360-relative,closing=moonSpeed-(p.speed??0),widening=relative<=180?closing:-closing;
       for(const[aspect,degree,orb]of [['conjunction',0,8],['sextile',60,6],['square',90,8],['trine',120,8],['opposition',180,8]] as [string,number,number][]){
         const off=Math.abs(apart-degree);
-        if(off<=orb)moonAspects.push({planet:capital(name),aspect,orb:r(off,2),applying:norm(at-moon.abs_pos)<180?moon.abs_pos<at:moon.abs_pos>at});
+        if(off<=orb)moonAspects.push({planet:capital(name),aspect,orb:r(off,2),applying:(apart-degree)*widening<0});
       }
     }
     byOrb(moonAspects);
-    const void_of_course=!moonAspects.some(a=>a.applying),planets=table(c,PLANETS,brief),strictures:string[]=[];
+    const void_of_course=next_aspect===null,planets=table(c,PLANETS,brief),strictures:string[]=[];
     if(asc.position<3)strictures.push('Early Ascendant (< 3°) — Question may be premature or poorly formulated');
     if(asc.position>27)strictures.push('Late Ascendant (> 27°) — The matter may be already decided or too late');
     if(void_of_course)strictures.push('Moon void of course — Nothing may come of the matter (or: outcome already fated)');
@@ -280,7 +301,7 @@ export function createCommands(astro:Astro){
     return {type:'Horary Chart',question,cast_time:{datetime:`${w.local.date} ${w.local.time}`,city:label(b)??(placed?null:'New York')},
       planetary_hour:sequence[(sequence.indexOf(day_ruler)+w.local.hour)%7],day_ruler,
       querent:{house:1,sign:asc.sign,ruler:RULERS[asc.sign],ruler_position:planets[RULERS[asc.sign].toLowerCase()]??{}},
-      moon:{sign:moon.sign,position:r(moon.position,4),house:title(moon.house),void_of_course,degrees_until_sign_change:r(30-moon.position,2),aspects:moonAspects.slice(0,10)},
+      moon:{sign:moon.sign,position:r(moon.position,4),house:title(moon.house),void_of_course,next_aspect,degrees_until_sign_change:r(30-moon.position,2),aspects:moonAspects.slice(0,10)},
       strictures,houses:Object.fromEntries(c.houses.map((h,i)=>[String(i+1),{...spot(h),ruler:RULERS[h.sign],topic:HOUSE_TOPICS[i]}])),planets,ascendant:spot(asc),midheaven:spot(c.houses[9])};
   }
   // thoth ephemeris
@@ -344,7 +365,9 @@ export function createCommands(astro:Astro){
         const gap=Math.abs(bodies[i].at-bodies[j].at),separation=gap>180?360-gap:gap,kind=KINDS.find(k=>Math.abs(separation-k[2])<=k[3]);
         if(kind)aspects.push({planet1:bodies[i].name,planet2:bodies[j].name,aspect:kind[0],symbol:kind[1],orb:Math.round(Math.abs(separation-kind[2])*10)/10});
       }
-      const vocMoon=!aspects.some(a=>(a.planet1==='moon'||a.planet2==='moon')&&a.orb<3);
+      // Void of course at this sample instant, by the same rule as horary. (thoth-cli 0.2.27 guessed it from "no Moon aspect within 3°".)
+      const jd=jdOf(Date.parse(row.datetime)),speedOf=(id:number)=>astro.calc(jd,id);
+      const lunar=speedOf(1),vocMoon=nextMoonAspect({lon:lunar[0],speed:lunar[3]},[0,2,3,4,5,6].map(id=>{const x=speedOf(id);return {name:String(id),lon:x[0],speed:x[3]};}))===null;
       let points=0;
       for(const a of aspects){
         const soft=a.aspect==='trine'||a.aspect==='sextile',has=(name:string)=>a.planet1===name||a.planet2===name;

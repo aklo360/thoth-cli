@@ -1121,19 +1121,25 @@ def horary(
         moon_sign = moon.sign
         moon_pos = moon.abs_pos
         
-        # Calculate Moon aspects for void of course detection
+        # Moon aspects and void of course. Motion is linear over the hours left in the Moon's sign, from each body's daily speed.
+        # An aspect is applying when the gap to exact is shrinking. The Moon is void of course when it perfects no Ptolemaic
+        # aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn before it
+        # leaves its sign. The old rule here (which body is ahead) ignored the aspect angle and misread squares and trines.
         moon_aspects = []
+        next_aspect = None
         planet_names = ['sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn']
-        
+        moon_speed = moon.speed
+        hours_left_in_sign = (30 - moon.position) / moon_speed * 24 if moon_speed > 0 else 0
+
         for p_name in planet_names:
             planet = getattr(chart, p_name, None)
             if planet:
                 p_pos = planet.abs_pos
-                angle = abs(moon_pos - p_pos)
-                if angle > 180:
-                    angle = 360 - angle
-                
-                # Check major aspects
+                relative = (moon_pos - p_pos) % 360
+                angle = relative if relative <= 180 else 360 - relative
+                closing = moon_speed - planet.speed
+                widening = closing if relative <= 180 else -closing
+
                 aspects_to_check = [
                     ('conjunction', 0, 8),
                     ('sextile', 60, 6),
@@ -1141,31 +1147,30 @@ def horary(
                     ('trine', 120, 8),
                     ('opposition', 180, 8),
                 ]
-                
+
                 for asp_name, asp_angle, orb in aspects_to_check:
                     diff = abs(angle - asp_angle)
                     if diff <= orb:
-                        # Determine if applying or separating
-                        # Simplified: if moon is behind in zodiac, it's applying
-                        is_applying = (moon_pos < p_pos) if (p_pos - moon_pos) % 360 < 180 else (moon_pos > p_pos)
-                        
+                        is_applying = (angle - asp_angle) * widening < 0
                         moon_aspects.append({
                             "planet": p_name.capitalize(),
                             "aspect": asp_name,
                             "orb": round(diff, 2),
                             "applying": is_applying,
                         })
-        
+                    if closing > 0:
+                        for target in {asp_angle % 360, (-asp_angle) % 360}:
+                            hours = ((target - relative) % 360) / closing * 24
+                            if hours <= hours_left_in_sign and (next_aspect is None or hours < next_aspect["in_hours"]):
+                                next_aspect = {"planet": p_name.capitalize(), "aspect": asp_name, "in_hours": round(hours, 1)}
+
         # Sort by orb
         moon_aspects.sort(key=lambda x: x['orb'])
-        
-        # Check for void of course Moon
-        # Moon is void of course if it makes no more applying aspects before leaving its sign
+
         moon_in_sign_degrees = moon.position
         degrees_until_sign_change = 30 - moon_in_sign_degrees
-        applying_aspects = [a for a in moon_aspects if a['applying']]
-        void_of_course = len(applying_aspects) == 0
-        
+        void_of_course = next_aspect is None
+
         # Extract planet positions
         planets = {}
         for p in ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']:
@@ -1244,6 +1249,7 @@ def horary(
                 "position": round(moon.position, 4),
                 "house": moon.house.replace('_', ' ').title() if moon.house else None,
                 "void_of_course": void_of_course,
+                "next_aspect": next_aspect,
                 "degrees_until_sign_change": round(degrees_until_sign_change, 2),
                 "aspects": moon_aspects[:10],  # Top 10 tightest
             },

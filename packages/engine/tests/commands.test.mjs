@@ -108,6 +108,21 @@ test('transit-scan matches the Python core',()=>{
   same(got,want,'transit_scan');assert.equal(got.total_hits,370);   // noon UTC each day, as in thoth-cli 0.2.29
   assert.throws(()=>cmd.transitScan({...A,from:'2000-01-01',to:'2020-01-01'}),/4000 steps/);
 });
+test('void of course Moon: the solstice of 2026',()=>{
+  // Dec 21, 2026, New York. The Moon squares Jupiter exactly near 12:25 pm, then perfects nothing more in Taurus before it enters Gemini
+  // near 5:27 pm. So it is applying at noon and void at 3:50 pm, the moment the Sun reaches 0° Capricorn.
+  const at=time=>cmd.horary({question:'Launch?',date:'2026-12-21',time,timezone:'America/New_York',lat:40.7128,lng:-74.006}).moon;
+  const noon=at('12:00'),solstice=at('15:50');
+  assert.equal(noon.void_of_course,false);assert.deepEqual(noon.next_aspect,{planet:'Jupiter',aspect:'square',in_hours:0.4});
+  assert.equal(noon.aspects.find(a=>a.planet==='Jupiter').applying,true);
+  assert.equal(solstice.void_of_course,true);assert.equal(solstice.next_aspect,null);
+  assert.equal(solstice.aspects.find(a=>a.planet==='Jupiter').applying,false);
+  assert.ok(cmd.horary({question:'x',date:'2026-12-21',time:'15:50',timezone:'America/New_York',lat:40.7128,lng:-74.006}).strictures.some(s=>/void of course/.test(s)));
+  // Electional samples 00:00 UTC. Dec 10 (Moon 28° Sagittarius) and Dec 11 (10° Capricorn) are void: nothing left to the Sun through
+  // Saturn in the sign. Dec 21 (16° Taurus, the Jupiter square ahead) and Dec 22 (1° Gemini) are not.
+  const day=date=>cmd.electional({start:'2026-12-01',end:'2026-12-31'}).dailyData.find(d=>d.date===date).vocMoon;
+  assert.equal(day('2026-12-10'),true);assert.equal(day('2026-12-11'),true);assert.equal(day('2026-12-21'),false);assert.equal(day('2026-12-22'),false);
+});
 test('horary matches the Python core',()=>{
   const got=cmd.horary({question:'Will the work ship?',date:'2026-03-10',time:'14:45',timezone:'America/New_York',lat:40.7128,lng:-74.006});
   same(got,ref('horary'),'horary',{skip:['city']});
@@ -180,7 +195,8 @@ test('returns and phases land where they should (first principles, not compared)
 test('electional matches thoth-cli 0.2.27',()=>{
   // Orbs are rounded to a tenth here, so an arcsecond can move one by a whole tenth.
   const got=cmd.electional({start:'2026-03-01',end:'2026-03-14'}),want=cli.electional.output;
-  same(got,want,'electional',{tolerance:0.1});
+  // vocMoon is calculated here and only guessed in 0.27 ("no Moon aspect within 3°"), so it is checked in its own test below.
+  same(got,want,'electional',{tolerance:0.1,skip:['vocMoon','vocMoonDays']});
   assert.throws(()=>cmd.electional({start:'2026-03-02',end:'2026-03-02'}),/after start/);
   assert.equal(cmd.electional({start:'2026-03-01',end:'2026-03-03',lat:40.7,lng:-74}).range.location,'40.7°, -74°');
 });
